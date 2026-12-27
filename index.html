@@ -78,7 +78,7 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
 
 <script>
 {
-const T=30,W=32,H=14,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const T=30,H=14,VW=960;let W=32,camX=0;const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=id=>document.getElementById(id);
 
@@ -110,6 +110,32 @@ const LV=[
  {name:'النهاية',start:[1,11],door:[30,11],fake:[[27,11]],
   ops:[['#',0,0,32,1],['h',4,11],['c',7,12,2,1],['f',7,13,2,1],['B',11,1],['.',14,12,3,2],['x',15,10],['f',18,12,1,2],['h',22,11],['B',25,1]],
   hints:['كل الفخاخ مع بعض: شوكة، أرض بتقع، حجر، حفرة فيها بلوك مخفي، أرض مزيفة.','بعد الحفرة: شوكة مستخبية، حجر، والباب الأول مزيف. الحقيقي آخر واحد.']}
+ ,
+ // ---- مستويات طويلة: أكتر من شاشة، والكاميرا بتمشي ورا بندق ----
+ {name:'الطريق الطويل',w:64,start:[1,11],door:[62,11],
+  ops:[['^',10,11],['h',16,11],['.',21,12,3,2],['c',28,12,2,1],['f',28,13,2,1],['h',34,11],['f',39,12,2,2],['^',45,11,2,1],['c',50,12],['f',50,13],['h',55,11]],
+  hints:['الطريق طويل: شوكتين مستخبيين، أرض بتقع مرتين، وأرض مزيفة بعد التانية.','الأرض المزيفة بعرض بلاطتين بعد الشوكة المستخبية التانية. والشوكة الأخيرة قبل الباب بشوية.']},
+ {name:'سقف ورا سقف',w:64,start:[1,11],door:[62,11],
+  ops:[['#',0,0,64,1],['B',8,1],['B',14,1],['f',15,12,2,2],['B',22,1],['h',26,11],['B',30,1],['B',38,1],['f',38,12,1,2],['h',42,11],['B',46,1],['B',54,1],['h',58,11]],
+  hints:['سبع حجارة في السقف. قرّب من كل واحد واستنى لحد ما يقع.','بعد الحجر التاني أرض مزيفة، والحجر الخامس بيخرم الأرض. وفيه ٣ شوك مستخبي.']},
+ {name:'سلالم وحفر',w:72,start:[1,11],door:[70,11],fake:[[64,11]],
+  ops:[['^',6,11,14,1],['#',7,10,2,1],['#',11,8,2,1],['#',15,10,2,1],['^',26,11,12,1],['#',27,10],['x',30,10],['x',33,10],['#',36,10,2,1],['c',44,12,3,1],['f',44,13,3,1],['h',50,11],['.',55,12,2,2],['h',58,11]],
+  hints:['فوق الشوك التاني فيه بلوكات مش باينة على نفس ارتفاع أول بلوك، كل واحد بعد التاني بخطوتين.','بعدها ٣ بلاطات بتقع مع بعض، والباب الأول مزيف. الحقيقي آخر واحد.']},
+ {name:'النفق',w:64,start:[1,11],door:[60,11],
+  ops:[['#',0,0,64,9],['B',6,8],['c',10,12],['f',10,13],['B',15,8],['c',19,12],['f',19,13],['B',23,8],['h',27,11],['c',31,12],['f',31,13],['B',35,8],['h',39,11],['c',43,12],['f',43,13],['B',47,8],['h',51,11],['c',55,12],['f',55,13]],
+  hints:['نفس النظام بيتكرر: حجر بيقع، بعده أرض بتقع، وبعدين شوكة مستخبية.','السقف واطي، فالنطة قصيرة. نطّ من آخر البلاطة على طول.']},
+ {name:'الأبواب الكدابة',w:72,start:[1,11],door:[68,11],alt:[45,7],trig:3,fake:[[12,11],[25,11],[34,11],[55,11]],
+  ops:[['h',18,11],['c',30,12,2,1],['f',30,13,2,1],['#',40,10,2,1],['#',43,8,5,1],['^',49,11,2,1],['h',60,11]],
+  hints:['كل الأبواب اللي على الأرض مزيفة.','الباب الأخير بيهرب لفوق، للرف العالي اللي في النص. ارجع واطلعله من البلاطتين اللي جنبه.']},
+ {name:'الجسر',w:80,start:[1,11],door:[77,11],fake:[[70,11]],
+  ops:[['.',8,12,50,2],['#',8,12,50,1],['c',14,12,2,1],['f',22,12,1,1],['h',26,11],['c',30,12,3,1],['f',38,12,2,1],['h',43,11],['c',46,12],['f',52,12,1,1],['h',64,11]],
+  hints:['الجسر فيه بلاطات بتقع وبلاطات مزيفة، وتحته مفيش حاجة.','المزيف: بعد أول وقعة، وبعد التالتة ببلاطتين، وقبل آخر الجسر. والباب الأول مزيف.']},
+ {name:'المطر',w:72,start:[1,11],door:[68,11],fake:[[63,11]],
+  ops:[['#',0,0,72,1],['B',6,1],['B',8,1],['B',10,1],['f',12,12,1,2],['B',16,1],['c',20,12,2,1],['f',20,13,2,1],['h',25,11],['B',29,1],['B',31,1],['.',34,12,3,2],['x',35,10],['h',39,11],['B',43,1],['f',46,12,1,2],['c',50,12],['f',50,13],['B',54,1],['h',58,11]],
+  hints:['الحجارة بتقع ورا بعض. استنى كل واحد يقع، واطلع فوقه.','فوق الحفرة بلوك مخفي، والباب اللي قبل الآخر مزيف.']},
+ {name:'آخر الطريق',w:96,start:[1,11],door:[92,11],alt:[94,11],trig:3,fake:[[30,11],[78,11]],
+  ops:[['#',0,0,96,1],['h',5,11],['c',9,12,2,1],['f',9,13,2,1],['B',14,1],['.',17,12,3,2],['x',18,10],['f',22,12,1,2],['h',26,11],['B',34,1],['^',38,11,2,1],['c',43,12],['f',43,13],['h',47,11],['B',51,1],['B',53,1],['.',56,12,3,2],['f',61,12,1,2],['h',65,11],['c',69,12,2,1],['f',69,13,2,1],['B',74,1],['h',82,11]],
+  hints:['تلات شاشات فيها كل الفخاخ. احفظها حتة حتة.','بلوك مخفي فوق أول حفرة، وبابين مزيفين، والباب الأخير بيتنطط خطوتين.']}
 ];
 // ---- الصوت (متولّد بالكود، من غير ملفات) ----
 let AC=null,muted=false;
@@ -144,12 +170,14 @@ function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(
 const TAUNT=['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'];
 
 // ---- الحالة ----
-let S={lvl:0,deaths:Array(8).fill(0),total:0,marks:Array.from({length:8},()=>[]),won:false};
-try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');if(s&&s.deaths&&s.deaths.length===8)S=s}catch(e){}
+const fresh=()=>({lvl:0,deaths:Array(LV.length).fill(0),total:0,marks:Array.from({length:LV.length},()=>[]),won:false});
+const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl===7&&LV.length>8){s.won=false;s.lvl=8}return s};
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');const f=fix(s);if(f)S=f}catch(e){}
 let msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0;
 
 function build(){
-  const L=LV[S.lvl];
+  const L=LV[S.lvl];W=L.w||32;camX=0;
   g=Array.from({length:H},(_,r)=>Array(W).fill(r>=12?'#':'.'));
   for(const [ch,c,r,w=1,h=1] of L.ops)for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)g[y][x]=ch;
   cList=[];hList=[];bList=[];
@@ -270,8 +298,6 @@ function stepEnts(){
 const bg=document.createElement('canvas');bg.width=960;bg.height=420;
 {const b=bg.getContext('2d');b.fillStyle='#ffd6c9';b.fillRect(0,0,960,420);
  b.fillStyle='#ffb3a1';b.beginPath();b.arc(760,120,64,0,7);b.fill();
- b.fillStyle='#f7a08d';b.beginPath();b.moveTo(0,330);for(let x=0;x<=960;x+=40)b.lineTo(x,300-Math.sin(x/110)*40-Math.sin(x/37)*8);b.lineTo(960,420);b.lineTo(0,420);b.fill();
- b.fillStyle='#e9806f';b.beginPath();b.moveTo(0,360);for(let x=0;x<=960;x+=40)b.lineTo(x,335-Math.cos(x/90)*26);b.lineTo(960,420);b.lineTo(0,420);b.fill();
  b.fillStyle='#fff2ec';for(const [x,y,s] of [[140,70,1],[420,50,.8],[600,95,.6]]){b.beginPath();b.ellipse(x,y,46*s,16*s,0,0,7);b.ellipse(x+26*s,y-10*s,28*s,16*s,0,0,7);b.fill()}}
 
 function tile(c,r,dash){
@@ -296,10 +322,20 @@ function drawPlayer(){
   ctx.fillStyle='#3d1832';ctx.beginPath();ctx.arc(ex+p.face*2,y+10+bob,3,0,7);ctx.fill();
   ctx.strokeStyle='#ffcc29';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+p.w/2,y+bob);ctx.quadraticCurveTo(x+p.w/2-p.face*6,y-8+bob,x+p.w/2-p.face*10,y-6+bob);ctx.stroke();
 }
+function hills(col,base,amp,k){
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,420);
+  for(let x=0;x<=VW;x+=20){const w=x+camX*k;ctx.lineTo(x,base-Math.sin(w/110)*amp-Math.sin(w/37)*amp*.2)}
+  ctx.lineTo(VW,420);ctx.fill()}
 function draw(){
+  // الكاميرا بتمشي ورا بندق
+  const goal=Math.max(0,Math.min(W*T-VW,p.x+p.w/2-VW*.4));
+  camX+=(goal-camX)*.15;if(Math.abs(goal-camX)<.5)camX=goal;
   ctx.drawImage(bg,0,0);
+  hills('#f7a08d',300,40,.25);hills('#e9806f',335,26,.5);
   const L=LV[S.lvl],rv=reveal>0;
-  for(let r=0;r<H;r++)for(let c=0;c<W;c++){const t=g[r][c];
+  ctx.save();ctx.translate(-Math.round(camX),0);
+  const c0=Math.max(0,Math.floor(camX/T)-1),c1=Math.min(W,c0+VW/T+3);
+  for(let r=0;r<H;r++)for(let c=c0;c<c1;c++){const t=g[r][c];
     if(t==='#'||t==='B'||t==='c')tile(c,r,rv&&t!=='#');
     else if(t==='f'){tile(c,r,rv);if(rv){ctx.fillStyle='rgba(255,214,201,.55)';ctx.fillRect(c*T,r*T,T,T)}}
     else if(t==='x'&&(shown.has(c+','+r)||rv)){tile(c,r,rv&&!shown.has(c+','+r))}
@@ -312,6 +348,11 @@ function draw(){
   drawDoor(door.c,door.r);
   if(state==='play'||state==='done')drawPlayer();
   for(const q of parts){ctx.fillStyle=q.c||'#25d366';ctx.fillRect(q.x,q.y,5,5)}
+  ctx.restore();
+  // شريط المسافة: فاضل قد إيه على الباب
+  if(W>32){const f=Math.min(1,Math.max(0,(p.x+p.w/2)/(door.c*T+15)));
+    ctx.fillStyle='rgba(61,24,50,.25)';ctx.fillRect(330,14,300,8);ctx.fillStyle='#25d366';ctx.fillRect(330,14,300*f,8);
+    ctx.fillStyle='#ffcc29';ctx.fillRect(624,10,8,16)}
   ctx.textAlign='center';ctx.direction='rtl';
   if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle='#3d1832';ctx.font='40px Lalezar, Cairo';ctx.fillText('المستوى '+ar(S.lvl+1)+': '+L.name,480,150);ctx.globalAlpha=1}
   if(state==='dead'){ctx.fillStyle='#3d1832';ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
@@ -337,14 +378,14 @@ $('bHint').onclick=()=>{const d=S.deaths[S.lvl],L=LV[S.lvl],n=d>=10?2:1;$('hint'
   $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>تلميح '+ar(i+1)+':</strong> '+t).join('<br>');cv.focus()};
 $('bMute').onclick=()=>{setMute(!muted);au();cv.focus()};
 $('bReveal').onclick=()=>{reveal=120;ui();cv.focus()};
-$('bRestart').onclick=()=>{S={lvl:0,deaths:Array(8).fill(0),total:0,marks:Array.from({length:8},()=>[]),won:false};$('hint').dataset.open='';save();build();cv.focus()};
+$('bRestart').onclick=()=>{S=fresh();$('hint').dataset.open='';save();build();cv.focus()};
 
 // ---- اللوب ----
 let last=performance.now(),accT=0;
 function loop(now){accT+=Math.min(100,now-last);last=now;while(accT>=1000/60){step();accT-=1000/60}draw();requestAnimationFrame(loop)}
 window.claude?.hot?.snapshot?.(()=>S);
 setMute(muted);
-const start=d=>{if(d&&d.deaths&&d.deaths.length===8)S=d;build();requestAnimationFrame(loop)};
+const start=d=>{const f=fix(d);if(f)S=f;build();requestAnimationFrame(loop)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
 </script>
