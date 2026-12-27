@@ -223,7 +223,7 @@ try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');const f=fix(s);i
 let msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0;
 
 function build(){
-  const L=LV[S.lvl];W=L.w||32;H=L.h||14;camX=0;camY=H*T-VH;
+  const L=LV[S.lvl];W=L.w||32;H=L.h||14;TH=THEMES[Math.floor(S.lvl/5)%THEMES.length];paintBg();camX=0;camY=H*T-VH;
   g=Array.from({length:H},(_,r)=>Array(W).fill(r>=H-2?'#':'.'));
   for(const [ch,c,r,w=1,h=1] of L.ops)for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)g[y][x]=ch;
   cList=[];hList=[];bList=[];
@@ -341,19 +341,36 @@ function stepEnts(){
 }
 
 // ---- الرسم ----
+// كل ٥ مستويات ليهم ألوان مختلفة (١٠ عوالم)
+// sky سما، sun شمس أو قمر، cloud سحاب، h1 وh2 تلال، tile أرض، inner جوه البلاطة، top حافة الأرض، spike شوك، ink الكلام
+const THEMES=[
+ {name:'الغروب',sky:'#ffd6c9',sun:'#ffb3a1',cloud:'#fff2ec',h1:'#f7a08d',h2:'#e9806f',tile:'#3d1832',inner:'#55223f',top:'#e4472b',spike:'#fff4e6',ink:'#3d1832'},
+ {name:'النهار',sky:'#bfe6ff',sun:'#fff1a8',cloud:'#ffffff',h1:'#9fd0f0',h2:'#7fb6de',tile:'#5a3a22',inner:'#6e4a2e',top:'#4caf2f',spike:'#ffffff',ink:'#1d3557'},
+ {name:'الصحرا',sky:'#ffe7b3',sun:'#fff7d6',cloud:'#fffaf0',h1:'#f4c77d',h2:'#e0a85a',tile:'#7a3f17',inner:'#94511f',top:'#f2a93b',spike:'#fff8e7',ink:'#5a2e0e'},
+ {name:'الليل',sky:'#151a3d',sun:'#f3efd2',cloud:'#262d5e',h1:'#232a5c',h2:'#1b2150',tile:'#0b0d22',inner:'#1a1f45',top:'#8b7cff',spike:'#e8e6ff',ink:'#f3efd2',stars:1},
+ {name:'التلج',sky:'#e1f3ff',sun:'#ffffff',cloud:'#ffffff',h1:'#c4e2f5',h2:'#a7cfe8',tile:'#244e70',inner:'#2f6690',top:'#f2fbff',spike:'#ffffff',ink:'#163a57'},
+ {name:'البركان',sky:'#3a1414',sun:'#ff7a2e',cloud:'#552020',h1:'#5c1d1d',h2:'#481616',tile:'#1b0c0c',inner:'#2b1414',top:'#ff5a1f',spike:'#ffd3b0',ink:'#ffe2cc'},
+ {name:'البنفسجي',sky:'#e8d8ff',sun:'#ffc6e0',cloud:'#f8f0ff',h1:'#c9a9f0',h2:'#a98ad8',tile:'#3a2266',inner:'#4b2f80',top:'#ff5fa8',spike:'#ffffff',ink:'#2a1650'},
+ {name:'الخريف',sky:'#fde6c4',sun:'#ffcf8a',cloud:'#fff6ea',h1:'#d99a5b',h2:'#b8743c',tile:'#3b2414',inner:'#4f3220',top:'#d9541e',spike:'#fff3e2',ink:'#3b2414'},
+ {name:'الفضا',sky:'#0b0b18',sun:'#b48cff',cloud:'#17172e',h1:'#1d1a3a',h2:'#151230',tile:'#262636',inner:'#34344a',top:'#00c8ff',spike:'#e6f7ff',ink:'#e6e6ff',stars:1},
+ {name:'الفجر',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'}
+];
+let TH=THEMES[0];
 const bg=document.createElement('canvas');bg.width=960;bg.height=420;
-{const b=bg.getContext('2d');b.fillStyle='#ffd6c9';b.fillRect(0,0,960,420);
- b.fillStyle='#ffb3a1';b.beginPath();b.arc(760,120,64,0,7);b.fill();
- b.fillStyle='#fff2ec';for(const [x,y,s] of [[140,70,1],[420,50,.8],[600,95,.6]]){b.beginPath();b.ellipse(x,y,46*s,16*s,0,0,7);b.ellipse(x+26*s,y-10*s,28*s,16*s,0,0,7);b.fill()}}
+function paintBg(){const b=bg.getContext('2d');b.fillStyle=TH.sky;b.fillRect(0,0,960,420);
+ if(TH.stars){const R=rng(7);b.fillStyle=TH.sun;for(let i=0;i<70;i++){b.globalAlpha=.3+R()*.7;b.fillRect(R()*960,R()*300,R()<.2?3:2,R()<.2?3:2)}b.globalAlpha=1}
+ b.fillStyle=TH.sun;b.beginPath();b.arc(760,120,64,0,7);b.fill();
+ if(TH.stars){b.fillStyle=TH.sky;b.beginPath();b.arc(786,104,56,0,7);b.fill()}
+ b.fillStyle=TH.cloud;for(const [x,y,s] of [[140,70,1],[420,50,.8],[600,95,.6]]){b.beginPath();b.ellipse(x,y,46*s,16*s,0,0,7);b.ellipse(x+26*s,y-10*s,28*s,16*s,0,0,7);b.fill()}}
 
 function tile(c,r,dash){
   const x=c*T,y=r*T;
-  ctx.fillStyle='#3d1832';ctx.fillRect(x,y,T,T);
-  ctx.fillStyle='#55223f';ctx.fillRect(x+3,y+8,T-6,T-11);
-  if(!solid(c,r-1)&&g[r-1]?.[c]!=='f'){ctx.fillStyle='#e4472b';ctx.fillRect(x,y,T,6)}
+  ctx.fillStyle=TH.tile;ctx.fillRect(x,y,T,T);
+  ctx.fillStyle=TH.inner;ctx.fillRect(x+3,y+8,T-6,T-11);
+  if(!solid(c,r-1)&&g[r-1]?.[c]!=='f'){ctx.fillStyle=TH.top;ctx.fillRect(x,y,T,6)}
   if(dash){ctx.strokeStyle='#ffcc29';ctx.setLineDash([5,4]);ctx.lineWidth=3;ctx.strokeRect(x+2,y+2,T-4,T-4);ctx.setLineDash([])}
 }
-function spikes(c,r,col='#fff4e6'){const x=c*T,y=r*T;ctx.fillStyle=col;ctx.beginPath();
+function spikes(c,r,col=TH.spike){const x=c*T,y=r*T;ctx.fillStyle=col;ctx.beginPath();
   for(let i=0;i<3;i++){ctx.moveTo(x+i*10,y+T);ctx.lineTo(x+i*10+5,y+12);ctx.lineTo(x+i*10+10,y+T)}ctx.fill()}
 function drawDoor(c,r){const x=c*T-2,y=r*T-22;
   ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(x,y+52);ctx.lineTo(x,y+16);ctx.arc(x+17,y+16,17,Math.PI,0);ctx.lineTo(x+34,y+52);ctx.fill();
@@ -380,19 +397,19 @@ function draw(){
   const gy=Math.max(0,Math.min(H*T-VH,p.y+p.h/2-VH*.55));
   camY+=(gy-camY)*.12;if(Math.abs(gy-camY)<.5)camY=gy;
   ctx.drawImage(bg,0,0);
-  hills('#f7a08d',300,40,.25);hills('#e9806f',335,26,.5);
+  hills(TH.h1,300,40,.25);hills(TH.h2,335,26,.5);
   const L=LV[S.lvl],rv=reveal>0;
   ctx.save();ctx.translate(-Math.round(camX),-Math.round(camY));
   const c0=Math.max(0,Math.floor(camX/T)-1),c1=Math.min(W,c0+VW/T+3);
   const r0=Math.max(0,Math.floor(camY/T)-1),r1=Math.min(H,r0+VH/T+3);
   for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){const t=g[r][c];
     if(t==='#'||t==='B'||t==='c')tile(c,r,rv&&t!=='#');
-    else if(t==='f'){tile(c,r,rv);if(rv){ctx.fillStyle='rgba(255,214,201,.55)';ctx.fillRect(c*T,r*T,T,T)}}
+    else if(t==='f'){tile(c,r,rv);if(rv){ctx.globalAlpha=.55;ctx.fillStyle=TH.sky;ctx.fillRect(c*T,r*T,T,T);ctx.globalAlpha=1}}
     else if(t==='x'&&(shown.has(c+','+r)||rv)){tile(c,r,rv&&!shown.has(c+','+r))}
     else if(t==='^')spikes(c,r);
     else if(t==='h'){if(popped.has(c+','+r))spikes(c,r);else if(rv){ctx.globalAlpha=.6;spikes(c,r,'#ffcc29');ctx.globalAlpha=1}}
   }
-  for(const e of ents){ctx.save();ctx.translate(e.x,e.y);ctx.fillStyle='#3d1832';ctx.fillRect(0,0,T,T);ctx.fillStyle='#55223f';ctx.fillRect(3,8,T-6,T-11);ctx.restore()}
+  for(const e of ents){ctx.save();ctx.translate(e.x,e.y);ctx.fillStyle=TH.tile;ctx.fillRect(0,0,T,T);ctx.fillStyle=TH.inner;ctx.fillRect(3,8,T-6,T-11);ctx.restore()}
   if(rv&&L.alt&&!doorMoved){ctx.globalAlpha=.5;drawDoor(L.alt[0],L.alt[1]);ctx.globalAlpha=1}
   for(const [fc,fr] of (L.fake||[])){drawDoor(fc,fr);if(rv){ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fc*T,fr*T-14);ctx.lineTo(fc*T+30,fr*T+24);ctx.moveTo(fc*T+30,fr*T-14);ctx.lineTo(fc*T,fr*T+24);ctx.stroke()}}
   drawDoor(door.c,door.r);
@@ -401,11 +418,11 @@ function draw(){
   ctx.restore();
   // شريط المسافة: فاضل قد إيه على الباب
   if(W>32){const f=Math.min(1,Math.max(0,(p.x+p.w/2)/(door.c*T+15)));
-    ctx.fillStyle='rgba(61,24,50,.25)';ctx.fillRect(330,14,300,8);ctx.fillStyle='#25d366';ctx.fillRect(330,14,300*f,8);
+    ctx.globalAlpha=.3;ctx.fillStyle=TH.ink;ctx.fillRect(330,14,300,8);ctx.globalAlpha=1;ctx.fillStyle='#25d366';ctx.fillRect(330,14,300*f,8);
     ctx.fillStyle='#ffcc29';ctx.fillRect(624,10,8,16)}
   ctx.textAlign='center';ctx.direction='rtl';
-  if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle='#3d1832';ctx.font='40px Lalezar, Cairo';ctx.fillText('المستوى '+ar(S.lvl+1)+': '+L.name,480,150);ctx.globalAlpha=1}
-  if(state==='dead'){ctx.fillStyle='#3d1832';ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
+  if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle=TH.ink;ctx.font='40px Lalezar, Cairo';ctx.fillText('المستوى '+ar(S.lvl+1)+': '+L.name,480,150);ctx.font='22px Cairo';ctx.fillText('عالم '+TH.name,480,186);ctx.globalAlpha=1}
+  if(state==='dead'){ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
   if(state==='done'||state==='end'){
     ctx.fillStyle='rgba(61,24,50,.82)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#ffcc29';ctx.font='52px Lalezar, Cairo';
     if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,190);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,240)}
