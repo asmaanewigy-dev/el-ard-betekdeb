@@ -63,13 +63,14 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
   <div class="btns">
     <button id="bHint" disabled>تلميح</button>
     <button id="bReveal" disabled>كشف الفخاخ</button>
+    <button id="bMute">الصوت: شغّال</button>
     <button id="bRestart">من الأول</button>
   </div>
 </div>
 <div id="hint" aria-live="polite"></div>
 
 <section class="help">
-  <div><h2>التحكم</h2><p><kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى. على الموبايل استخدم الأزرار.</p></div>
+  <div><h2>التحكم</h2><p><kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.</p></div>
   <div><h2>الذاكرة</h2><p>مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.</p></div>
   <div><h2>المساعدات</h2><p>بعد ٥ موتات يفتح لك تلميح بالكلام، وبعد ١٠ موتات تلميح تاني وتقدر تكشف كل الفخاخ ثانيتين بس.</p></div>
 </section>
@@ -110,6 +111,36 @@ const LV=[
   ops:[['#',0,0,32,1],['h',4,11],['c',7,12,2,1],['f',7,13,2,1],['B',11,1],['.',14,12,3,2],['x',15,10],['f',18,12,1,2],['h',22,11],['B',25,1]],
   hints:['كل الفخاخ مع بعض: شوكة، أرض بتقع، حجر، حفرة فيها بلوك مخفي، أرض مزيفة.','بعد الحفرة: شوكة مستخبية، حجر، والباب الأول مزيف. الحقيقي آخر واحد.']}
 ];
+// ---- الصوت (متولّد بالكود، من غير ملفات) ----
+let AC=null,muted=false;
+try{muted=localStorage.getItem('ardMute')==='1'}catch(e){}
+function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}}if(AC.state==='suspended')AC.resume().catch(()=>{})}
+addEventListener('keydown',au);addEventListener('pointerdown',au);
+function tone(f1,f2,dur,type='square',vol=.1,delay=0){
+  if(muted||!AC)return;const t=AC.currentTime+delay,o=AC.createOscillator(),v=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(v).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
+function noise(dur,vol=.2,freq=800,delay=0){
+  if(muted||!AC)return;const t=AC.currentTime+delay,n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=freq;
+  v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);
+  src.connect(f).connect(v).connect(AC.destination);src.start(t)}
+const SFX={
+  jump:()=>tone(300,620,.12,'square',.06),
+  die:()=>{tone(420,55,.45,'sawtooth',.12);noise(.25,.15,900)},
+  crumble:()=>{noise(.4,.2,450);tone(140,70,.3,'triangle',.08)},
+  spike:()=>{tone(1400,500,.07,'triangle',.12);noise(.06,.1,3000)},
+  rock:()=>tone(220,90,.35,'sawtooth',.06),
+  thud:()=>{noise(.2,.35,180);tone(90,45,.2,'sine',.25)},
+  bonk:()=>tone(160,95,.12,'square',.1),
+  door:()=>[0,.07,.14].forEach((d,i)=>tone(500+i*220,560+i*220,.06,'square',.05,d)),
+  fake:()=>[0,.13,.26,.39].forEach((d,i)=>tone(340-i*30,240-i*30,.1,'square',.07,d)),
+  win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f*1.01,.16,'square',.07,i*.1))
+};
+function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(e){}$('bMute').textContent=m?'الصوت: مقفول':'الصوت: شغّال';$('bMute').setAttribute('aria-pressed',String(m))}
+
 const TAUNT=['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'];
 
 // ---- الحالة ----
@@ -145,6 +176,7 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')K.r=1;
   if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W'){if(!K.j)p.buf=8;K.j=1}
   if(e.key==='r'||e.key==='R')build();
+  if(e.key==='m'||e.key==='M')setMute(!muted);
   if(e.key==='Enter'&&state==='done')next();
 });
 addEventListener('keyup',e=>{
@@ -162,6 +194,7 @@ cv.addEventListener('pointerdown',()=>{cv.focus();if(state==='done')next()});
 function die(){
   if(state!=='play')return;
   state='dead';timer=55;
+  msg2?SFX.fake():SFX.die();
   S.deaths[S.lvl]++;S.total++;
   S.marks[S.lvl].push([Math.round(p.x+p.w/2),Math.round(p.y+p.h/2)]);
   if(S.marks[S.lvl].length>40)S.marks[S.lvl].shift();
@@ -169,7 +202,7 @@ function die(){
   for(let i=0;i<22;i++)parts.push({x:p.x+11,y:p.y+13,vx:(Math.random()-.5)*7,vy:-Math.random()*7,l:45});
   save();ui();
 }
-function win(){state='done';save();ui()}
+function win(){state='done';SFX.win();save();ui()}
 function next(){
   if(S.lvl<LV.length-1){S.lvl++;build();save()}
   else{S.won=true;state='end';ui()}
@@ -190,26 +223,26 @@ function step(){
   if(Math.abs(p.vx)<.05)p.vx=0;
   if(p.on)p.coy=6;else if(p.coy>0)p.coy--;
   if(p.buf>0)p.buf--;
-  if(p.buf>0&&p.coy>0){p.vy=-9.5;p.buf=0;p.coy=0;p.on=false}
+  if(p.buf>0&&p.coy>0){p.vy=-9.5;p.buf=0;p.coy=0;p.on=false;SFX.jump()}
   if(!K.j&&p.vy<-3)p.vy+=.6;
   p.vy=Math.min(p.vy+.5,12);
 
   p.x+=p.vx;
   hitTiles(p,(c,r)=>{if(g[r]?.[c]==='x')shown.add(c+','+r);p.x=p.vx>0?c*T-p.w:(c+1)*T;p.vx=0});
   p.y+=p.vy;p.on=false;
-  hitTiles(p,(c,r)=>{if(g[r]?.[c]==='x')shown.add(c+','+r);if(p.vy>0){p.y=r*T-p.h;p.on=true}else p.y=(r+1)*T;p.vy=0});
+  hitTiles(p,(c,r)=>{if(g[r]?.[c]==='x')shown.add(c+','+r);if(p.vy<-1)SFX.bonk();if(p.vy>0){p.y=r*T-p.h;p.on=true}else p.y=(r+1)*T;p.vy=0});
   if(p.on&&p.vx)p.walk+=Math.abs(p.vx);
 
   const cx=p.x+p.w/2,feet=p.y+p.h;
   // أرض بتقع
-  for(const [c,r] of cList)if(g[r][c]==='c'&&Math.abs(feet-r*T)<4&&cx>c*T-24&&cx<c*T+T+18){g[r][c]='.';if(g[r+1]?.[c]==='f')g[r+1][c]='.';ents.push({k:'c',x:c*T,y:r*T,vy:0})}
+  for(const [c,r] of cList)if(g[r][c]==='c'&&Math.abs(feet-r*T)<4&&cx>c*T-24&&cx<c*T+T+18){g[r][c]='.';if(g[r+1]?.[c]==='f')g[r+1][c]='.';ents.push({k:'c',x:c*T,y:r*T,vy:0});SFX.crumble()}
   // شوك مستخبي
-  for(const [c,r] of hList){const key=c+','+r;if(!popped.has(key)&&Math.abs(cx-(c*T+15))<44&&Math.abs(feet-(r+1)*T)<46)popped.add(key)}
+  for(const [c,r] of hList){const key=c+','+r;if(!popped.has(key)&&Math.abs(cx-(c*T+15))<44&&Math.abs(feet-(r+1)*T)<46){popped.add(key);SFX.spike()}}
   // حجر السقف
-  for(const [c,r] of bList)if(g[r][c]==='B'&&cx>c*T-46&&cx<c*T+T+6&&p.y>r*T){g[r][c]='.';ents.push({k:'B',x:c*T,y:r*T,vy:0})}
+  for(const [c,r] of bList)if(g[r][c]==='B'&&cx>c*T-46&&cx<c*T+T+6&&p.y>r*T){g[r][c]='.';ents.push({k:'B',x:c*T,y:r*T,vy:0});SFX.rock()}
   // الباب بيهرب
   const L=LV[S.lvl];
-  if(L.alt&&!doorMoved&&Math.abs(cx-(door.c*T+15))<L.trig*T&&Math.abs(feet-(door.r+1)*T)<60){doorMoved=true;door={c:L.alt[0],r:L.alt[1]};for(let i=0;i<12;i++)parts.push({x:L.door[0]*T+15,y:L.door[1]*T+10,vx:(Math.random()-.5)*5,vy:-Math.random()*4,l:30,c:'#ffcc29'})}
+  if(L.alt&&!doorMoved&&Math.abs(cx-(door.c*T+15))<L.trig*T&&Math.abs(feet-(door.r+1)*T)<60){doorMoved=true;door={c:L.alt[0],r:L.alt[1]};SFX.door();for(let i=0;i<12;i++)parts.push({x:L.door[0]*T+15,y:L.door[1]*T+10,vx:(Math.random()-.5)*5,vy:-Math.random()*4,l:30,c:'#ffcc29'})}
 
   // الموت
   if(p.y>H*T+20)return die();
@@ -227,7 +260,7 @@ function stepEnts(){
     if(e.vy===null)continue;
     e.vy=Math.min(e.vy+(e.k==='B'?.7:.45),14);e.y+=e.vy;
     if(e.k==='B'){const c=Math.round(e.x/T),r=Math.floor((e.y+T)/T);
-      if(r<H&&solid(c,r)){e.y=(r-1)*T;e.vy=null;g[r-1][c]='#';e.dead=1}}
+      if(r<H&&solid(c,r)){e.y=(r-1)*T;e.vy=null;g[r-1][c]='#';e.dead=1;SFX.thud()}}
     if(e.y>H*T+40)e.dead=1;
   }
   ents=ents.filter(e=>!e.dead);
@@ -302,6 +335,7 @@ function ui(){
 }
 $('bHint').onclick=()=>{const d=S.deaths[S.lvl],L=LV[S.lvl],n=d>=10?2:1;$('hint').dataset.open=S.lvl+':'+n;
   $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>تلميح '+ar(i+1)+':</strong> '+t).join('<br>');cv.focus()};
+$('bMute').onclick=()=>{setMute(!muted);au();cv.focus()};
 $('bReveal').onclick=()=>{reveal=120;ui();cv.focus()};
 $('bRestart').onclick=()=>{S={lvl:0,deaths:Array(8).fill(0),total:0,marks:Array.from({length:8},()=>[]),won:false};$('hint').dataset.open='';save();build();cv.focus()};
 
@@ -309,6 +343,7 @@ $('bRestart').onclick=()=>{S={lvl:0,deaths:Array(8).fill(0),total:0,marks:Array.
 let last=performance.now(),accT=0;
 function loop(now){accT+=Math.min(100,now-last);last=now;while(accT>=1000/60){step();accT-=1000/60}draw();requestAnimationFrame(loop)}
 window.claude?.hot?.snapshot?.(()=>S);
+setMute(muted);
 const start=d=>{if(d&&d.deaths&&d.deaths.length===8)S=d;build();requestAnimationFrame(loop)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
