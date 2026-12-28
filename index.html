@@ -64,6 +64,7 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
     <button id="bHint" disabled>تلميح</button>
     <button id="bReveal" disabled>كشف الفخاخ</button>
     <button id="bMute">الصوت: شغّال</button>
+    <button id="bShare">شارك نتيجتك</button>
     <button id="bRestart">من الأول</button>
   </div>
 </div>
@@ -480,8 +481,8 @@ function draw(){
   if(state==='dead'){ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(200,112,560,56,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
   if(state==='done'||state==='end'){
     ctx.fillStyle='rgba(61,24,50,.82)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#ffcc29';ctx.font='52px Lalezar, Cairo';
-    if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,190);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,240)}
-    else{ctx.fillText('خلّصت اللعبة!',480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText('إجمالي الموتات: '+ar(S.total)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',480,232)}
+    if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,190);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,240);ctx.fillStyle='#ffcc29';ctx.font='20px Cairo';ctx.fillText('أو اضغط «شارك نتيجتك» تحت وتحدّى صحابك',480,280)}
+    else{ctx.fillText('خلّصت اللعبة!',480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText('إجمالي الموتات: '+ar(S.total)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',480,232);ctx.fillStyle='#ffcc29';ctx.font='22px Cairo';ctx.fillText('اضغط «شارك نتيجتك» وتحدّى صحابك',480,280)}
   }
 }
 
@@ -490,12 +491,32 @@ function ui(){
   const d=S.deaths[S.lvl],L=LV[S.lvl];
   $('sLvl').textContent=ar(S.lvl+1)+'/'+ar(LV.length);$('sDeaths').textContent=ar(d);$('sTotal').textContent=ar(S.total);
   $('bHint').disabled=d<5;$('bHint').classList.toggle('glow',d>=5);
+  $('bShare').classList.toggle('glow',state==='done'||state==='end');
   $('bReveal').disabled=d<10||reveal>0;$('bReveal').classList.toggle('glow',d>=10);
   const h=$('hint');
   if(state==='end')h.innerHTML='<strong>مبروك!</strong> اضغط «من الأول» لو عايز تجرب تخلّصها بموتات أقل.';
   else if(d<5)h.innerHTML='التلميح يفتح بعد <strong>'+ar(5-d)+'</strong> '+(5-d===1?'موتة':'موتات')+' كمان.';
   else if(!h.dataset.open||h.dataset.open!=S.lvl+':'+(d>=10?2:1))h.innerHTML='فيه تلميح جاهز. اضغط «تلميح» لو محتاجه.';
 }
+// ---- شارك نتيجتك ----
+const GAME_URL='https://asmaanewigy-dev.github.io/el-ard-betekdeb/';
+function shareText(){
+  const n=S.lvl+1,d=S.deaths[S.lvl];
+  let t;
+  if(state==='end')t='خلّصت الـ '+ar(LV.length)+' مستوى في «الأرض بتكدب» بـ '+ar(S.total)+' موتة بس 😈';
+  else if(state==='done')t='عدّيت المستوى '+ar(n)+' في «الأرض بتكدب» بعد '+ar(d)+' موتة 😈';
+  else t='وصلت للمستوى '+ar(n)+' من '+ar(LV.length)+' في «الأرض بتكدب»'+(S.total?'، ومت '+ar(S.total)+' مرة لحد دلوقتي 😅':'، ولسه مامتّش ولا مرة 😎');
+  return t+'\nتقدر تعمل أحسن؟ '+GAME_URL}
+function flash(b,txt){const old=b.dataset.label||b.textContent;b.dataset.label=old;b.textContent=txt;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old},1800)}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+$('bShare').onclick=async()=>{
+  const b=$('bShare'),t=shareText();
+  // على الموبايل: قايمة المشاركة بتاعة الجهاز (واتساب وغيره)
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t})}catch(e){}cv.focus();return}
+  flash(b,await copyText(t)?'اتنسخ ✓':'ماعرفتش أنسخ');cv.focus()};
 $('bHint').onclick=()=>{const d=S.deaths[S.lvl],L=LV[S.lvl],n=d>=10?2:1;$('hint').dataset.open=S.lvl+':'+n;
   $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>تلميح '+ar(i+1)+':</strong> '+t).join('<br>');cv.focus()};
 $('bMute').onclick=()=>{setMute(!muted);au();cv.focus()};
