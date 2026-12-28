@@ -72,7 +72,7 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
 <section class="help">
   <div><h2>التحكم</h2><p><kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.</p></div>
   <div><h2>الذاكرة</h2><p>مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.</p></div>
-  <div><h2>التروس والأدوار</h2><p>من المستوى ١٧ المستوى بقى عمارة: تمشي في الدور لآخره، وتطلع السلم للدور اللي فوق. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.</p></div>
+  <div><h2>التروس والأدوار</h2><p>كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.</p></div>
   <div><h2>المساعدات</h2><p>بعد ٥ موتات يفتح لك تلميح بالكلام، وبعد ١٠ موتات تلميح تاني وتقدر تكشف كل الفخاخ ثانيتين بس.</p></div>
 </section>
 </main>
@@ -86,115 +86,86 @@ const $=id=>document.getElementById(id);
 // ---- المستويات ----
 // op: [حرف, عمود, صف, عرض, ارتفاع]
 // # أرض  c أرض بتقع  f أرض مزيفة  ^ شوك  h شوك مستخبي  B حجر في السقف  x بلوك مخفي
-const LV=[
- {name:'أول خطوة',start:[1,11],door:[29,11],
-  ops:[['^',12,11],['h',18,11],['c',22,12],['f',22,13],['c',26,12,2,1],['f',26,13,2,1]],
-  hints:['بعد الشوكة الباينة فيه شوكة مستخبية، وبعدها بلاطة بتقع لوحدها.','البلاطتين اللي قبل الباب كمان بيقعوا. انطّ أول ما تنزل، متقفش.']},
- {name:'الباب الخجول',start:[6,11],door:[28,11],alt:[2,9],trig:4,
-  ops:[['#',0,0,32,1],['#',1,10,3,1],['c',4,10],['h',10,11],['h',15,11],['B',20,1]],
-  hints:['شوكتين مستخبيين وحجر في السقف في طريقك لليمين.','الباب بيهرب للرف اللي فوق نقطة البداية، وآخر بلاطة في الرف بتقع. اطلع من الناحية التانية.']},
- {name:'السقف بيسمع',start:[1,11],door:[30,11],
-  ops:[['#',0,0,32,1],['B',9,1],['B',14,1],['B',17,1],['B',24,1],['f',10,12,2,2],['f',24,12,1,2],['h',28,11]],
-  hints:['كل حجر في السقف بيقع لما تقرّب. قرّب خطوة واستنى.','الأرض بعد أول حجر مزيفة، آخر حجر هيخرم الأرض، وقبل الباب شوكة مستخبية.']},
- {name:'سلّم الخيانة',start:[1,11],door:[29,1],fake:[[27,3]],
-  ops:[['^',7,11,25,1],['#',3,10,4,1],['#',9,8,5,1],['h',12,7],['f',15,6,1,1],['#',16,6,4,1],['#',22,4,7,1],['h',25,3],['#',29,2,2,1]],
-  hints:['في الرف التاني شوكة مستخبية، وأول بلاطة في الرف التالت مش حقيقية.','الباب اللي فوق على الرف مزيف! الحقيقي أعلى منه على الشمال… قصدي على اليمين.']},
- {name:'الامتحان',start:[1,11],door:[26,11],alt:[30,11],trig:3,
-  ops:[['#',0,0,32,1],['h',5,11],['.',9,12,3,2],['x',10,10],['B',15,1],['c',19,12,2,1],['f',19,13,2,1],['h',23,11]],
-  hints:['فوق الحفرة فيه بلوك مخفي. لو نطّيت من الحافة هتخبط فيه بدماغك.','انطّ من بدري (قبل الحفرة ببلاطتين) وهتقف عليه. وبعد كده: حجر، أرض بتقع، شوكة، وباب بيتنطط.']},
- {name:'متصدّقش الباب',start:[1,11],door:[16,5],fake:[[8,11],[29,11]],
-  ops:[['x',12,10],['x',14,8],['#',16,6,3,1],['h',20,11],['c',24,12],['f',24,13]],
-  hints:['الأبواب اللي على الأرض الاتنين مزيفين.','الباب الحقيقي فوق الرف. السلّم ليه مش باين: نطّ تحت العمود ١٢ هتلاقيه.']},
- {name:'الممر الضيق',start:[1,11],door:[29,11],
-  ops:[['#',0,0,32,9],['B',6,8],['c',9,12],['f',9,13],['B',12,8],['c',15,12],['f',15,13],['B',18,8],['c',21,12],['f',21,13],['h',25,11]],
-  hints:['السقف واطي والحجارة بتقع بسرعة. وقف قبل كل حجر لحد ما يقع.','بعد كل حجر بلاطة بتقع. وقبل الباب شوكة مستخبية.']},
- {name:'النهاية',start:[1,11],door:[30,11],fake:[[27,11]],
-  ops:[['#',0,0,32,1],['h',4,11],['c',7,12,2,1],['f',7,13,2,1],['B',11,1],['.',14,12,3,2],['x',15,10],['f',18,12,1,2],['h',22,11],['B',25,1]],
-  hints:['كل الفخاخ مع بعض: شوكة، أرض بتقع، حجر، حفرة فيها بلوك مخفي، أرض مزيفة.','بعد الحفرة: شوكة مستخبية، حجر، والباب الأول مزيف. الحقيقي آخر واحد.']}
- ,
- // ---- مستويات طويلة: أكتر من شاشة، والكاميرا بتمشي ورا بندق ----
- {name:'الطريق الطويل',w:64,start:[1,11],door:[62,11],
-  ops:[['^',10,11],['h',16,11],['.',21,12,3,2],['c',28,12,2,1],['f',28,13,2,1],['h',34,11],['f',39,12,2,2],['^',45,11,2,1],['c',50,12],['f',50,13],['h',55,11]],saws:[{ax:57*30+15,ay:12*30+4,bx:60*30+15,by:12*30+4,per:110,ph:0,r:16}],
-  hints:['الطريق طويل: شوكتين مستخبيين، أرض بتقع مرتين، وأرض مزيفة بعد التانية.','الأرض المزيفة بعرض بلاطتين بعد الشوكة المستخبية التانية. والشوكة الأخيرة قبل الباب بشوية.']},
- {name:'سقف ورا سقف',w:64,start:[1,11],door:[62,11],
-  ops:[['#',0,0,64,1],['B',8,1],['B',14,1],['f',15,12,2,2],['B',22,1],['h',26,11],['B',30,1],['B',38,1],['f',38,12,1,2],['h',42,11],['B',46,1],['B',54,1],['h',58,11]],saws:[{ax:34*30+15,ay:30-18,bx:34*30+15,by:12*30-16,per:120,ph:.3,r:15}],
-  hints:['سبع حجارة في السقف. قرّب من كل واحد واستنى لحد ما يقع.','بعد الحجر التاني أرض مزيفة، والحجر الخامس بيخرم الأرض. وفيه ٣ شوك مستخبي.']},
- {name:'سلالم وحفر',w:72,start:[1,11],door:[70,11],fake:[[64,11]],
-  ops:[['^',6,11,14,1],['#',7,10,2,1],['#',11,8,2,1],['#',15,10,2,1],['^',26,11,12,1],['#',27,10],['x',30,10],['x',33,10],['#',36,10,2,1],['c',44,12,3,1],['f',44,13,3,1],['h',50,11],['.',55,12,2,2],['h',58,11]],
-  hints:['فوق الشوك التاني فيه بلوكات مش باينة على نفس ارتفاع أول بلوك، كل واحد بعد التاني بخطوتين.','بعدها ٣ بلاطات بتقع مع بعض، والباب الأول مزيف. الحقيقي آخر واحد.']},
- {name:'النفق',w:64,start:[1,11],door:[60,11],
-  ops:[['#',0,0,64,9],['B',6,8],['c',10,12],['f',10,13],['B',15,8],['c',19,12],['f',19,13],['B',23,8],['h',27,11],['c',31,12],['f',31,13],['B',35,8],['h',39,11],['c',43,12],['f',43,13],['B',47,8],['h',51,11],['c',55,12],['f',55,13]],
-  hints:['نفس النظام بيتكرر: حجر بيقع، بعده أرض بتقع، وبعدين شوكة مستخبية.','السقف واطي، فالنطة قصيرة. نطّ من آخر البلاطة على طول.']},
- {name:'الأبواب الكدابة',w:72,start:[1,11],door:[68,11],alt:[45,7],trig:3,fake:[[12,11],[25,11],[34,11],[55,11]],
-  ops:[['h',18,11],['c',30,12,2,1],['f',30,13,2,1],['#',40,10,2,1],['#',43,8,5,1],['^',49,11,2,1],['h',60,11]],
-  hints:['كل الأبواب اللي على الأرض مزيفة.','الباب الأخير بيهرب لفوق، للرف العالي اللي في النص. ارجع واطلعله من البلاطتين اللي جنبه.']},
- {name:'الجسر',w:80,start:[1,11],door:[77,11],fake:[[70,11]],
-  ops:[['.',8,12,50,2],['#',8,12,50,1],['c',14,12,2,1],['f',22,12,1,1],['h',26,11],['c',30,12,3,1],['f',38,12,2,1],['h',43,11],['c',46,12],['f',52,12,1,1],['h',64,11]],
-  hints:['الجسر فيه بلاطات بتقع وبلاطات مزيفة، وتحته مفيش حاجة.','المزيف: بعد أول وقعة، وبعد التالتة ببلاطتين، وقبل آخر الجسر. والباب الأول مزيف.']},
- {name:'المطر',w:72,start:[1,11],door:[68,11],fake:[[63,11]],
-  ops:[['#',0,0,72,1],['B',6,1],['B',8,1],['B',10,1],['f',12,12,1,2],['B',16,1],['c',20,12,2,1],['f',20,13,2,1],['h',25,11],['B',29,1],['B',31,1],['.',34,12,3,2],['x',35,10],['h',39,11],['B',43,1],['f',46,12,1,2],['c',50,12],['f',50,13],['B',54,1],['h',58,11]],
-  hints:['الحجارة بتقع ورا بعض. استنى كل واحد يقع، واطلع فوقه.','فوق الحفرة بلوك مخفي، والباب اللي قبل الآخر مزيف.']},
- {name:'آخر الطريق',w:96,start:[1,11],door:[92,11],alt:[94,11],trig:3,fake:[[30,11],[78,11]],
-  ops:[['#',0,0,96,1],['h',5,11],['c',9,12,2,1],['f',9,13,2,1],['B',14,1],['.',17,12,3,2],['x',18,10],['f',22,12,1,2],['h',26,11],['B',34,1],['^',38,11,2,1],['c',43,12],['f',43,13],['h',47,11],['B',51,1],['B',53,1],['.',56,12,3,2],['f',61,12,1,2],['h',65,11],['c',69,12,2,1],['f',69,13,2,1],['B',74,1],['h',82,11]],
-  hints:['تلات شاشات فيها كل الفخاخ. احفظها حتة حتة.','بلوك مخفي فوق أول حفرة، وبابين مزيفين، والباب الأخير بيتنطط خطوتين.']}
-];
-
-// ---- مستويات ١٧ لـ ٥٠: بتتبني من قطع جاهزة بترتيب ثابت لكل مستوى ----
-// فيها سلالم بتطلع لفوق وكباري عالية وسلالم نازلة، والكاميرا بتمشي فوق وتحت.
+// ---- المستويات: كل مستوى عمارة من دورين أو أكتر ----
+// بتمشي في الدور لآخره، وتطلع للدور اللي فوق (سلم، أو سلم فيه بلاطة ماشية، أو أسانسير، أو صخرة بتطلع بيك)،
+// وتمشي في الاتجاه التاني، وهكذا لحد الباب في آخر دور. الفخاخ بتتختار وتترتب بشكل مختلف في كل مستوى.
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const NAMES=['البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام'];
+const NAMES=['أول خطوة','الباب الخجول','السقف بيسمع','سلّم الخيانة','الامتحان','متصدّقش الباب','الممر الضيق','نص الطريق','الطريق الطويل','سقف ورا سقف','سلالم وحفر','النفق','الأبواب الكدابة','الجسر','المطر','المفترق',
+ 'البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام'];
+// كل فخ: من أنهي مستوى بيظهر، وعرضه بالبلاط، واسمه في التلميح
+const PIECES={
+  spike:[1,3,'شوك'],hidden:[1,1,'شوكة مستخبية'],pit:[1,3,'حفرة'],collapse:[1,3,'أرض بتقع'],fake:[1,2,'أرض مزيفة'],
+  sink:[3,6,'صخرة بتغطس'],mover:[3,7,'صخرة ماشية فوق حفرة'],rock:[4,3,'حجر بيقع'],sawFloor:[4,5,'ترس ماشي في الأرض'],
+  fdoor:[6,1,'باب مزيف'],icicle:[6,3,'شوك نازل من السقف'],delay:[8,3,'أرض بتقع بعد ما تقف عليها'],sawPop:[8,3,'ترس بيطلع من الأرض'],
+  xpit:[10,3,'حفرة فوقها بلوك مخفي'],sawDrop:[10,3,'ترس نازل من السقف'],pillar:[10,1,'عمود شوك بيطلع'],
+  spikeLand:[14,6,'شوك وبعده شوكة مستخبية مكان ما هتنزل'],pitFake:[14,4,'حفرة وبعدها أرض مزيفة'],trickRock:[18,6,'صخرة بتهرب منك']
+};
+const CLIMB={stairs:[1,'سلم'],rock:[1,'صخرة بتطلع بيك لما تقف عليها'],lift:[3,'أسانسير'],moving:[6,'سلم فيه بلاطة ماشية'],rockBack:[12,'صخرة بتطلع بيك وترجع تنزل بسرعة'],liftDrop:[16,'أسانسير بيقع لو فضلت عليه']};
 function gen(k){
-  // المستوى عمارة: كل دور فوق التاني. الدور الأول بيمشي يمين، اللي فوقه شمال، وهكذا.
-  // في آخر كل دور سلم بيطلّعك للدور اللي فوق، والباب في آخر الدور الأخير.
-  const R=rng(k*7919+13),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],d=(k-17)/33;
-  const F=Math.min(5,2+Math.floor(d*3.2+R()*.9)),W=ri(46,54)+Math.floor(d*26),H=8*F+5;
-  const ops=[['#',0,0,1,H],['#',W-1,0,1,H]],late=[],fake=[],saws=[],flags=[],floors=[];
-  const pool=['spike','hidden','pit','collapse','fake','sawFloor','sawPop','rock'];
-  if(k>=20)pool.push('fdoor','sawDrop','sawDrop');if(k>=23)pool.push('xpit','sawPop');
-  const NM={spike:'شوك',hidden:'شوكة مستخبية',pit:'حفرة',collapse:'أرض بتقع',fake:'أرض مزيفة',rock:'حجر بيقع',fdoor:'باب مزيف',xpit:'حفرة فوقها بلوك مخفي',sawFloor:'ترس ماشي في الأرض',sawPop:'ترس بيطلع من الأرض',sawDrop:'ترس نازل من السقف'};
-  let door,alt=null;
+  const R=rng(k*7919+13),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),d=(k-1)/49;
+  const F=Math.min(5,2+Math.floor(d*3.2+R()*.9)),W=34+Math.floor(d*46)+ri(0,8),H=8*F+5;
+  const ops=[['#',0,0,1,H],['#',W-1,0,1,H]],late=[],fake=[],saws=[],movers=[],flags=[],floors=[];
+  const pool=Object.keys(PIECES).filter(t=>PIECES[t][0]<=k),used={};
+  const climbs=Object.keys(CLIMB).filter(t=>CLIMB[t][0]<=k);
+  let door,alt=null,lastClimb='';
   for(let f=0;f<F;f++){
     const dir=f%2?-1:1,gf=H-2-8*f,s=gf-1,top=f===F-1,ceil=top?null:gf-8;
     const C=u=>dir>0?u:W-1-u,span=(u,w)=>dir>0?u:W-1-(u+w-1);
     const put=(ch,u,row,w=1,h=1,arr=ops)=>arr.push([ch,span(u,w),row,w,h]);
-    const X=u=>C(u)*T+15,names=[];
+    const X=u=>C(u)*T+15,PX=(u,w)=>span(u,w)*T,names=[];
+    const hole=(u,w)=>put('.',u,gf,w,f?1:2);
     if(f>0){put('#',9,gf,W-10,1);flags.push([C(10),s])}
-    let u=f===0?4:13;const uEnd=top?W-8:W-13;
-    for(let tries=0;tries<60;tries++){
-      let t=pick(pool);if(t==='sawDrop'&&top)t='sawFloor';
-      const off=ri(1,3),b=u+off;
-      const w={spike:3,hidden:1,pit:3,collapse:3,fake:2,rock:3,fdoor:1,xpit:3,sawFloor:5,sawPop:3,sawDrop:3}[t];
+    let u=f===0?4:13,last='';const uEnd=top?W-8:W-13;
+    for(let tries=0;tries<80;tries++){
+      // اختار فخ مختلف عن اللي قبله، ومايتكررش أكتر من مرتين في المستوى
+      let t=pool[Math.floor(R()*pool.length)];
+      if(t===last||(used[t]||0)>=2)continue;
+      if(top&&(t==='sawDrop'))t='sawFloor';
+      const off=ri(1,3),b=u+off,w=PIECES[t][1];
       if(b+w+2>uEnd)break;
-      if(t==='spike'){const n=ri(1,d>.4?3:2);put('^',b,s,n,1)}
-      else if(t==='hidden'){put('h',b,s);if(d>.5&&R()<.4){put('h',b+3,s);u+=3}}
-      else if(t==='pit'){const n=ri(2,3);put('.',b,gf,n,f?1:2)}
+      if(t==='spike'){put('^',b,s,ri(1,d>.4?3:2),1)}
+      else if(t==='hidden'){put('h',b,s)}
+      else if(t==='pit')hole(b,ri(2,3));
       else if(t==='collapse'){const n=ri(1,3);put('c',b,gf,n,1);if(!f)put('f',b,gf+1,n,1)}
-      else if(t==='fake'){const n=ri(1,2);put('f',b,gf,n,f?1:2)}
-      else if(t==='rock'){if(top){put('#',b,s-5,3,1);put('B',b+1,s-5,1,1,late)}else put('B',b+1,ceil,1,1,late)}
+      else if(t==='fake')put('f',b,gf,ri(1,2),f?1:2);
+      else if(t==='sink'){hole(b,6);movers.push({kind:'sink',x:PX(b+2,2),y:gf*T,w:2*T,look:'rock'})}
+      else if(t==='mover'){hole(b,7);movers.push({kind:'loop',ax:PX(b,2),ay:gf*T,bx:PX(b+5,2),by:gf*T,w:2*T,per:ri(130,190),ph:R(),look:'rock'})}
+      else if(t==='trickRock'){hole(b,6);movers.push({kind:'flee',ax:PX(b+1,2),ay:gf*T,bx:PX(b+3,2),by:gf*T+40,w:2*T,look:'rock',dist:2.2*T,dir})}
+      else if(t==='rock'){if(top){put('#',b,s-5,3,1);put('B',b+1,s-5,1,1,late)}else late.push(['B',span(b+1,1),ceil,1,1,'ceil'])}
+      else if(t==='icicle'){const row=top?s-5:ceil+1;if(top)put('#',b,s-6,3,1);late.push(['v',span(b+1,1),row,1,1,'ceil'])}
+      else if(t==='delay'){const n=ri(2,3);put('d',b,gf,n,1);if(!f)put('f',b,gf+1,n,1)}
       else if(t==='fdoor')fake.push([C(b),s]);
-      else if(t==='xpit'){put('.',b,gf,3,f?1:2);put('x',b+1,s-1)}
+      else if(t==='xpit'){hole(b,3);put('x',b+1,s-1)}
       else if(t==='sawFloor')saws.push({ax:X(b),ay:gf*T+4,bx:X(b+4),by:gf*T+4,per:ri(80,130),ph:R(),r:16});
       else if(t==='sawPop')saws.push({ax:X(b+1),ay:gf*T+22,bx:X(b+1),by:gf*T-15,per:10,ph:0,r:15,trig:2.3*T,fy:gf*T});
       else if(t==='sawDrop')saws.push({ax:X(b+1),ay:(ceil+1)*T-18,bx:X(b+1),by:gf*T-16,per:ri(100,150),ph:R(),r:15});
-      names.push(NM[t]);u=b+w+ri(2,4);
+      else if(t==='pillar')saws.push({pil:1,ax:X(b),ay:gf*T,bx:X(b),by:gf*T-2*T,per:8,ph:0,r:0,trig:2.4*T,fy:gf*T});
+      else if(t==='spikeLand'){put('^',b,s,2,1);put('h',b+4,s)}
+      else if(t==='pitFake'){hole(b,2);put('f',b+2,gf,1,f?1:2)}
+      names.push(PIECES[t][2]);used[t]=(used[t]||0)+1;last=t;u=b+w+ri(2,4);
     }
     if(!top){
-      put('#',W-3,gf-2,2,1);put('#',W-6,gf-4,2,1);put('#',W-9,gf-6,2,1);
-      let h='سلم للدور اللي فوق';
-      if(d>.1&&R()<.35+d*.6){saws.push({ax:X(W-1),ay:(gf-5)*T+15,bx:X(W-5),by:(gf-5)*T+15,per:ri(90,140),ph:R(),r:15});h+=' وترس بيطلع من الحيطة جنبه'}
+      // طريقة الطلوع: مختلفة عن الدور اللي قبله
+      let cl;do cl=climbs[Math.floor(R()*climbs.length)];while(cl===lastClimb&&climbs.length>1);lastClimb=cl;
+      if(cl==='stairs'){put('#',W-3,gf-2,2,1);put('#',W-6,gf-4,2,1);put('#',W-9,gf-6,2,1)}
+      else if(cl==='moving'){put('#',W-3,gf-2,2,1);put('#',W-9,gf-6,2,1);movers.push({kind:'loop',ax:PX(W-7,2),ay:(gf-4)*T,bx:PX(W-4,2),by:(gf-4)*T,w:2*T,per:ri(120,170),ph:R(),look:'rock'})}
+      else if(cl==='lift'||cl==='liftDrop')movers.push({kind:cl==='lift'?'loop':'drop',ax:PX(W-9,3),ay:gf*T,bx:PX(W-9,3),by:(gf-8)*T,w:3*T,per:ri(200,260),ph:R(),look:'lift'});
+      else{hole(W-9,2);movers.push({kind:cl==='rock'?'ride':'back',ax:PX(W-9,2),ay:gf*T,bx:PX(W-9,2),by:(gf-8)*T,w:2*T,look:'rock'})}
+      let h=CLIMB[cl][1]+' للدور اللي فوق';
+      if(d>.1&&R()<.3+d*.6){saws.push({ax:X(W-1),ay:(gf-5)*T+15,bx:X(W-5),by:(gf-5)*T+15,per:ri(90,140),ph:R(),r:15});h+='، وترس بيطلع من الحيطة جنبه'}
       names.push(h);
     }else{
       door=[C(W-4),s];
-      if(d>.5&&R()<.4){alt=[C(W-2),s];names.push('والباب بيتنطط')}
+      if(d>.4&&R()<.4){alt=[C(W-2),s];names.push('والباب بيتنطط')}
     }
     floors.push('الدور '+ar(f+1)+': '+names.join('، '));
   }
   ops.push(...late);
   const half=Math.ceil(floors.length/2);
-  return{name:NAMES[k-17],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,flags,
+  return{name:NAMES[k-1],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,movers,flags,
     hints:[floors.slice(0,half).join('. ')+'.',floors.slice(half).join('. ')+'.']};
 }
-for(let k=17;k<=50;k++)LV.push(gen(k));
+const LV=[];for(let k=1;k<=50;k++)LV.push(gen(k));
 // ---- الصوت (متولّد بالكود، من غير ملفات) ----
 let AC=null,muted=false;
 try{muted=localStorage.getItem('ardMute')==='1'}catch(e){}
@@ -230,30 +201,34 @@ function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(
 const TAUNT=['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'];
 
 // ---- الحالة ----
-const fresh=()=>({lvl:0,deaths:Array(LV.length).fill(0),total:0,marks:Array.from({length:LV.length},()=>[]),won:false});
-const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl<LV.length-1){s.won=false;s.lvl++}return s};
+const fresh=()=>({v:3,lvl:0,deaths:Array(LV.length).fill(0),total:0,marks:Array.from({length:LV.length},()=>[]),won:false});
+const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;if(s.v!==3){s.cp=null;s.v=3}while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl<LV.length-1){s.won=false;s.lvl++}return s};
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');const f=fix(s);if(f)S=f}catch(e){}
-let SW=[],tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0;
+let vList=[],SW=[],MV=[],delayT=new Map(),tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0;
 
 function build(){
   const L=LV[S.lvl];W=L.w||32;H=L.h||14;TH=THEMES[Math.floor(S.lvl/5)%THEMES.length];paintBg();camX=0;camY=H*T-VH;
   g=Array.from({length:H},(_,r)=>Array(W).fill(r>=H-2?'#':'.'));
-  for(const [ch,c,r,w=1,h=1] of L.ops)for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)g[y][x]=ch;
-  cList=[];hList=[];bList=[];
-  g.forEach((row,r)=>row.forEach((t,c)=>{if(t==='c')cList.push([c,r]);if(t==='h')hList.push([c,r]);if(t==='B')bList.push([c,r])}));
+  for(const [ch,c,r,w=1,h=1,only] of L.ops)for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++){
+    // حجر أو شوك في السقف: بس لو السقف موجود فعلاً هنا
+    if(only==='ceil'&&!(ch==='B'?g[y][x]==='#':g[y-1]?.[x]==='#'||g[y-1]?.[x]==='B'))continue;
+    g[y][x]=ch}
+  cList=[];hList=[];bList=[];vList=[];
+  g.forEach((row,r)=>row.forEach((t,c)=>{if(t==='c')cList.push([c,r]);if(t==='h')hList.push([c,r]);if(t==='B')bList.push([c,r]);if(t==='v')vList.push([c,r])}));
   popped=new Set();shown=new Set();ents=[];parts=[];
   door={c:L.door[0],r:L.door[1]};doorMoved=false;
   p={x:L.start[0]*T+4,y:L.start[1]*T+4,w:22,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,walk:0};
   if(S.cp&&S.cp.lvl===S.lvl){p.x=S.cp.c*T+4;p.y=S.cp.r*T+4;camX=Math.max(0,Math.min(W*T-VW,p.x-VW*.4));camY=Math.max(0,Math.min(H*T-VH,p.y-VH*.55))}
   SW=(L.saws||[]).map(o=>({...o,x:o.ax,y:o.ay,act:!o.trig,t0:0,a:0}));tL=0;
+  MV=(L.movers||[]).map(o=>({...o,ax:o.ax??o.x,ay:o.ay??o.y,x:o.ax??o.x,y:o.ay??o.y,st:0,t:0}));p.plat=null;delayT=new Map();
   state='play';intro=S.cp&&S.cp.lvl===S.lvl?0:120;msg='';
   ui();
 }
 function save(){try{localStorage.setItem('ardSave',JSON.stringify(S))}catch(e){}}
 
 // ---- التصادم ----
-const solidT=t=>t==='#'||t==='c'||t==='x'||t==='B';
+const solidT=t=>t==='#'||t==='c'||t==='x'||t==='B'||t==='d';
 function solid(c,r){if(c<0||c>=W)return true;if(r<0||r>=H)return false;return solidT(g[r][c])}
 function hitTiles(o,cb){const c0=Math.floor(o.x/T),c1=Math.floor((o.x+o.w-.01)/T),r0=Math.floor(o.y/T),r1=Math.floor((o.y+o.h-.01)/T);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(solid(c,r)){cb(c,r);return true}return false}
@@ -318,15 +293,27 @@ function step(){
   if(!K.j&&p.vy<-3)p.vy+=.6;
   p.vy=Math.min(p.vy+.5,12);
 
+  // الصخور والبلاطات اللي بتتحرك
+  stepMovers();
+  const pf=p.y+p.h;
   p.x+=p.vx;
-  hitTiles(p,(c,r)=>{if(g[r]?.[c]==='x')shown.add(c+','+r);p.x=p.vx>0?c*T-p.w:(c+1)*T;p.vx=0});
+  hitTiles(p,(c,r)=>{if(g[r]?.[c]==='x')shown.add(c+','+r);const lip=p.y+p.h-r*T;if(lip>0&&lip<=8&&!solid(c,r-1)){p.y=r*T-p.h;return}p.x=p.vx>0?c*T-p.w:(c+1)*T;p.vx=0});
   p.y+=p.vy;p.on=false;
   hitTiles(p,(c,r)=>{if(g[r]?.[c]==='x')shown.add(c+','+r);if(p.vy<-1)SFX.bonk();if(p.vy>0){p.y=r*T-p.h;p.on=true}else p.y=(r+1)*T;p.vy=0});
+  // النزول على صخرة: من فوق بس (تقدر تنط من تحتها وتعدّي)
+  p.plat=null;
+  if(p.vy>=0)for(const m of MV){if(m.gone)continue;const f2=p.y+p.h;
+    if(pf<=m.y+Math.max(0,m.dy||0)+1&&f2>=m.y&&p.x+p.w>m.x+2&&p.x<m.x+m.w-2){p.y=m.y-p.h;p.vy=0;p.on=true;p.plat=m;break}}
   if(p.on&&p.vx)p.walk+=Math.abs(p.vx);
 
   const cx=p.x+p.w/2,feet=p.y+p.h;
   // أرض بتقع
   for(const [c,r] of cList)if(g[r][c]==='c'&&Math.abs(feet-r*T)<4&&cx>c*T-24&&cx<c*T+T+18){g[r][c]='.';if(g[r+1]?.[c]==='f')g[r+1][c]='.';ents.push({k:'c',x:c*T,y:r*T,vy:0});SFX.crumble()}
+  // أرض بتقع بعد ما تقف عليها بشوية
+  if(p.on&&!p.plat){const r=Math.round(feet/T);for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++)if(g[r]?.[c]==='d'&&!delayT.has(c+','+r))delayT.set(c+','+r,tL)}
+  for(const [key,t0] of delayT)if(tL-t0===24){const [c,r]=key.split(',').map(Number);if(g[r][c]==='d'){g[r][c]='.';if(g[r+1]?.[c]==='f')g[r+1][c]='.';ents.push({k:'c',x:c*T,y:r*T,vy:0});SFX.crumble()}}
+  // شوك نازل من السقف
+  for(const [c,r] of vList)if(g[r][c]==='v'&&Math.abs(cx-(c*T+15))<26&&p.y>r*T&&p.y<r*T+8*T){g[r][c]='.';ents.push({k:'V',x:c*T,y:r*T,vy:0});SFX.spike()}
   // شوك مستخبي
   for(const [c,r] of hList){const key=c+','+r;if(!popped.has(key)&&Math.abs(cx-(c*T+15))<44&&Math.abs(feet-(r+1)*T)<46){popped.add(key);SFX.spike()}}
   // حجر السقف
@@ -338,8 +325,9 @@ function step(){
   // التروس
   tL++;
   for(const o of SW){
-    if(!o.act&&Math.abs(cx-o.ax)<o.trig&&Math.abs(feet-o.fy)<40){o.act=true;o.t0=tL;SFX.saw()}
-    const k=!o.act?0:o.trig?Math.min(1,(tL-o.t0)/o.per):.5-.5*Math.cos(2*Math.PI*(tL/o.per+o.ph));
+    if(!o.act&&(!o.pil||tL-o.t0>140||!o.t0)&&Math.abs(cx-o.ax)<o.trig&&Math.abs(feet-o.fy)<40){o.act=true;o.t0=tL;SFX.saw()}
+    if(o.pil&&o.act&&tL-o.t0>110){o.act=false}
+    const k=!o.act?0:o.pil?Math.min(1,(tL-o.t0)/o.per,Math.max(0,(110-(tL-o.t0))/20)):o.trig?Math.min(1,(tL-o.t0)/o.per):.5-.5*Math.cos(2*Math.PI*(tL/o.per+o.ph));
     o.x=o.ax+(o.bx-o.ax)*k;o.y=o.ay+(o.by-o.ay)*k;o.a+=.25;
   }
   // علم الحفظ: لما توصل أول الدور، لو مُت بترجع هنا
@@ -347,20 +335,43 @@ function step(){
 
   // الموت
   if(p.y>H*T+20)return die();
-  for(const o of SW){const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2='الترس ماسابكش!';return die()}}
+  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2='عمود الشوك طلعلك!';return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2='الترس ماسابكش!';return die()}}
   for(let r=Math.floor(p.y/T);r<=Math.floor((feet-1)/T);r++)for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++){
     const t=g[r]?.[c];
     if((t==='^'||(t==='h'&&popped.has(c+','+r)))&&feet>r*T+14&&p.x+p.w>c*T+4&&p.x<c*T+T-4)return die();
   }
-  for(const e of ents)if(e.k==='B'&&e.vy>0&&p.x+p.w>e.x+3&&p.x<e.x+T-3&&p.y<e.y+T-2&&feet>e.y+4)return die();
+  for(const e of ents)if((e.k==='B'||e.k==='V')&&e.vy>0&&p.x+p.w>e.x+3&&p.x<e.x+T-3&&p.y<e.y+T-2&&feet>e.y+4)return die();
   for(const [fc,fr] of (L.fake||[]))if(Math.abs(cx-(fc*T+15))<12&&Math.abs(feet-(fr+1)*T)<6){msg2='ده باب مزيف يا ذكي!';return die()}
   // الفوز
   if(Math.abs(cx-(door.c*T+15))<12&&Math.abs(feet-(door.r+1)*T)<6)win();
+}
+function stepMovers(){
+  const cx=p.x+p.w/2;
+  for(const m of MV){
+    const ox=m.x,oy=m.y,on=p.plat===m;m.t++;
+    if(m.kind==='loop'){const k=Math.max(0,Math.min(1,1.25*(.5-.5*Math.cos(2*Math.PI*(tL/m.per+m.ph)))-.125));m.x=m.ax+(m.bx-m.ax)*k;m.y=m.ay+(m.by-m.ay)*k}
+    else if(m.kind==='sink'){if(on&&!m.st){m.st=1;SFX.crumble()}if(m.st){m.y+=m.y-m.ay<70?1.3:5;if(m.y>H*T+60)m.gone=1}}
+    else if(m.kind==='ride'||m.kind==='back'){
+      if(m.st===0&&on){m.st=1;SFX.rock()}
+      if(m.st===1){m.y=Math.max(m.by,m.y-1.7);if(m.y===m.by){m.st=2;m.t=0}}
+      if(m.st===2&&m.kind==='back'&&m.t>35){m.st=3}
+      if(m.st===3){m.y=Math.min(m.ay,m.y+7);if(m.y===m.ay)m.st=0}}
+    else if(m.kind==='drop'){ // أسانسير بيطلع، ولو فضلت عليه فوق بيقع
+      if(m.st===0){const k=Math.max(0,Math.min(1,1.25*(.5-.5*Math.cos(2*Math.PI*(tL/m.per+m.ph)))-.125));m.y=m.ay+(m.by-m.ay)*k;if(on&&m.y-m.by<4){m.st=1;m.t=0}}
+      else if(m.st===1){m.y=m.by;if(m.t>25){m.st=2;SFX.rock()}}
+      else{m.y=Math.min(m.ay,m.y+8);if(m.y===m.ay){m.st=0}}}
+    else if(m.kind==='flee'){ // صخرة بتهرب لما تقرّب منها
+      if(!m.st&&Math.abs(cx-(m.x+m.w/2))<m.dist+m.w/2&&Math.abs(p.y+p.h-m.y)<50){m.st=1;SFX.door()}
+      if(m.st){m.x+=(m.bx-m.x)*.18;m.y+=(m.by-m.y)*.03}}
+    m.dx=m.x-ox;m.dy=m.y-oy;
+    if(on){p.x+=m.dx;p.y+=m.dy}
+  }
 }
 function stepEnts(){
   for(const e of ents){
     if(e.vy===null)continue;
     e.vy=Math.min(e.vy+(e.k==='B'?.7:.45),14);e.y+=e.vy;
+    if(e.k==='V'){const c=Math.round(e.x/T),r=Math.floor((e.y+T)/T);if(r<H&&solid(c,r))e.dead=1}
     if(e.k==='B'){const c=Math.round(e.x/T),r=Math.floor((e.y+T)/T);
       if(r<H&&solid(c,r)){e.y=(r-1)*T;e.vy=null;g[r-1][c]='#';e.dead=1;SFX.thud()}}
     if(e.y>H*T+40)e.dead=1;
@@ -400,6 +411,10 @@ function tile(c,r,dash){
 }
 function spikes(c,r,col=TH.spike){const x=c*T,y=r*T;ctx.fillStyle=col;ctx.beginPath();
   for(let i=0;i<3;i++){ctx.moveTo(x+i*10,y+T);ctx.lineTo(x+i*10+5,y+12);ctx.lineTo(x+i*10+10,y+T)}ctx.fill()}
+function pillar(x,y,base){if(y>=base-1)return;ctx.fillStyle=TH.spike;ctx.fillRect(x-9,y+8,18,base-y-8);ctx.beginPath();ctx.moveTo(x-11,y+10);ctx.lineTo(x,y-2);ctx.lineTo(x+11,y+10);ctx.fill();ctx.fillStyle=TH.inner;for(let yy=y+16;yy<base;yy+=12)ctx.fillRect(x-9,yy,18,2)}
+function rockAt(x,y,w,look){ctx.fillStyle=TH.tile;ctx.fillRect(x,y,w,look==='lift'?14:T);ctx.fillStyle=look==='lift'?TH.top:TH.inner;ctx.fillRect(x+3,y+(look==='lift'?4:8),w-6,look==='lift'?6:T-11);ctx.fillStyle=TH.top;ctx.fillRect(x,y,w,5);
+  if(look==='lift'){ctx.fillStyle=TH.ink;ctx.globalAlpha=.35;ctx.fillRect(x+6,y-200,2,200);ctx.fillRect(x+w-8,y-200,2,200);ctx.globalAlpha=1}}
+function icicle(c,r,col=TH.spike){const x=c*T,y=r*T;ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<3;i++){ctx.moveTo(x+i*10,y);ctx.lineTo(x+i*10+5,y+18);ctx.lineTo(x+i*10+10,y)}ctx.fill()}
 function gear(x,y,r,a){
   ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#d5dbe1';ctx.beginPath();
   for(let i=0;i<20;i++){const q=i*Math.PI/10,rr=i%2?r:r-5;ctx.lineTo(Math.cos(q)*rr,Math.sin(q)*rr)}ctx.fill();
@@ -435,17 +450,20 @@ function draw(){
   ctx.save();ctx.translate(-Math.round(camX),-Math.round(camY));
   const c0=Math.max(0,Math.floor(camX/T)-1),c1=Math.min(W,c0+VW/T+3);
   const r0=Math.max(0,Math.floor(camY/T)-1),r1=Math.min(H,r0+VH/T+3);
-  for(const o of SW)gear(o.x,o.y,o.r,o.a);
+  for(const o of SW)if(o.pil)pillar(o.x,o.y,o.ay);else gear(o.x,o.y,o.r,o.a);
   for(const [fc,fr] of (L.flags||[])){const on=S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr,x=fc*T+12,y=(fr+1)*T;
     ctx.fillStyle=TH.ink;ctx.fillRect(x,y-34,3,34);ctx.fillStyle=on?'#25d366':'#ffcc29';ctx.beginPath();ctx.moveTo(x+3,y-34);ctx.lineTo(x+20,y-28);ctx.lineTo(x+3,y-22);ctx.fill()}
   for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){const t=g[r][c];
     if(t==='#'||t==='B'||t==='c')tile(c,r,rv&&t!=='#');
     else if(t==='f'){tile(c,r,rv);if(rv){ctx.globalAlpha=.55;ctx.fillStyle=TH.sky;ctx.fillRect(c*T,r*T,T,T);ctx.globalAlpha=1}}
+    else if(t==='d')tile(c,r,rv);
+    else if(t==='v')icicle(c,r,rv?'#ffcc29':TH.spike);
     else if(t==='x'&&(shown.has(c+','+r)||rv)){tile(c,r,rv&&!shown.has(c+','+r))}
     else if(t==='^')spikes(c,r);
     else if(t==='h'){if(popped.has(c+','+r))spikes(c,r);else if(rv){ctx.globalAlpha=.6;spikes(c,r,'#ffcc29');ctx.globalAlpha=1}}
   }
-  for(const e of ents){ctx.save();ctx.translate(e.x,e.y);ctx.fillStyle=TH.tile;ctx.fillRect(0,0,T,T);ctx.fillStyle=TH.inner;ctx.fillRect(3,8,T-6,T-11);ctx.restore()}
+  for(const m of MV)if(!m.gone)rockAt(m.x,m.y,m.w,m.look);
+  for(const e of ents){if(e.k==='V'){ctx.save();ctx.translate(e.x,e.y);ctx.fillStyle=TH.spike;ctx.beginPath();for(let i=0;i<3;i++){ctx.moveTo(i*10,0);ctx.lineTo(i*10+5,18);ctx.lineTo(i*10+10,0)}ctx.fill();ctx.restore();continue}ctx.save();ctx.translate(e.x,e.y);ctx.fillStyle=TH.tile;ctx.fillRect(0,0,T,T);ctx.fillStyle=TH.inner;ctx.fillRect(3,8,T-6,T-11);ctx.restore()}
   if(rv&&L.alt&&!doorMoved){ctx.globalAlpha=.5;drawDoor(L.alt[0],L.alt[1]);ctx.globalAlpha=1}
   for(const [fc,fr] of (L.fake||[])){drawDoor(fc,fr);if(rv){ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fc*T,fr*T-14);ctx.lineTo(fc*T+30,fr*T+24);ctx.moveTo(fc*T+30,fr*T-14);ctx.lineTo(fc*T,fr*T+24);ctx.stroke()}}
   drawDoor(door.c,door.r);
@@ -458,8 +476,8 @@ function draw(){
     ctx.globalAlpha=.3;ctx.fillStyle=TH.ink;ctx.fillRect(330,14,300,8);ctx.globalAlpha=1;ctx.fillStyle='#25d366';ctx.fillRect(330,14,300*f,8);
     ctx.fillStyle='#ffcc29';ctx.fillRect(624,10,8,16)}
   ctx.textAlign='center';ctx.direction='rtl';
-  if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle=TH.ink;ctx.font='40px Lalezar, Cairo';ctx.fillText('المستوى '+ar(S.lvl+1)+': '+L.name,480,150);ctx.font='22px Cairo';ctx.fillText('عالم '+TH.name,480,186);ctx.globalAlpha=1}
-  if(state==='dead'){ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
+  if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(250,106,460,96,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='40px Lalezar, Cairo';ctx.fillText('المستوى '+ar(S.lvl+1)+': '+L.name,480,150);ctx.font='22px Cairo';ctx.fillText('عالم '+TH.name,480,186);ctx.globalAlpha=1}
+  if(state==='dead'){ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(200,112,560,56,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
   if(state==='done'||state==='end'){
     ctx.fillStyle='rgba(61,24,50,.82)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#ffcc29';ctx.font='52px Lalezar, Cairo';
     if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,190);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,240)}
