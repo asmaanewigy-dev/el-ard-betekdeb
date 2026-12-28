@@ -481,8 +481,8 @@ function draw(){
   if(state==='dead'){ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(200,112,560,56,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
   if(state==='done'||state==='end'){
     ctx.fillStyle='rgba(61,24,50,.82)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#ffcc29';ctx.font='52px Lalezar, Cairo';
-    if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,190);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,240)}
-    else{ctx.fillText('خلّصت اللعبة!',480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText('إجمالي الموتات: '+ar(S.total)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',480,232)}
+    if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,190);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,240);ctx.fillStyle='#ffcc29';ctx.font='20px Cairo';ctx.fillText('أو اضغط «شارك نتيجتك» تحت وتحدّى صحابك',480,280)}
+    else{ctx.fillText('خلّصت اللعبة!',480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText('إجمالي الموتات: '+ar(S.total)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',480,232);ctx.fillStyle='#ffcc29';ctx.font='22px Cairo';ctx.fillText('اضغط «شارك نتيجتك» وتحدّى صحابك',480,280)}
   }
 }
 
@@ -505,7 +505,7 @@ function shareText(){
   let t;
   if(state==='end')t='خلّصت الـ '+ar(LV.length)+' مستوى في «الأرض بتكدب» بـ '+ar(S.total)+' موتة بس 😈';
   else if(state==='done')t='عدّيت المستوى '+ar(n)+' في «الأرض بتكدب» بعد '+ar(d)+' موتة 😈';
-  else t='وصلت للمستوى '+ar(n)+' من '+ar(LV.length)+' في «الأرض بتكدب»، ومت '+ar(S.total)+' مرة لحد دلوقتي 😅';
+  else t='وصلت للمستوى '+ar(n)+' من '+ar(LV.length)+' في «الأرض بتكدب»'+(S.total?'، ومت '+ar(S.total)+' مرة لحد دلوقتي 😅':'، ولسه مامتّش ولا مرة 😎');
   return t+'\nتقدر تعمل أحسن؟ '+GAME_URL}
 function flash(b,txt){const old=b.dataset.label||b.textContent;b.dataset.label=old;b.textContent=txt;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old},1800)}
 async function copyText(t){
