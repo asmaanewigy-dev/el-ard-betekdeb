@@ -27,6 +27,7 @@ button:disabled{background:rgba(255,255,255,.25);color:rgba(255,255,255,.75);cur
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.glow:not(:disabled){background:var(--acc)}
 #hint{margin-top:12px;background:var(--panel);border-radius:12px;padding:12px 16px;min-height:52px}
+#hint a{color:var(--acc);font-weight:700}
 #hint strong{color:var(--acc)}
 .touch{display:none;justify-content:space-between;margin-top:12px;gap:10px;direction:ltr}
 .touch div{display:flex;gap:10px}
@@ -499,6 +500,7 @@ function ui(){
   else if(!h.dataset.open||h.dataset.open!=S.lvl+':'+(d>=10?2:1))h.innerHTML='فيه تلميح جاهز. اضغط «تلميح» لو محتاجه.';
 }
 // ---- شارك نتيجتك ----
+const ASK_URL='https://github.com/asmaanewigy-dev/el-ard-betekdeb/discussions/11';
 const GAME_URL='https://asmaanewigy-dev.github.io/el-ard-betekdeb/';
 function shareText(){
   const n=S.lvl+1,d=S.deaths[S.lvl];
@@ -518,7 +520,8 @@ $('bShare').onclick=async()=>{
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t})}catch(e){}cv.focus();return}
   flash(b,await copyText(t)?'اتنسخ ✓':'ماعرفتش أنسخ');cv.focus()};
 $('bHint').onclick=()=>{const d=S.deaths[S.lvl],L=LV[S.lvl],n=d>=10?2:1;$('hint').dataset.open=S.lvl+':'+n;
-  $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>تلميح '+ar(i+1)+':</strong> '+t).join('<br>');cv.focus()};
+  $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>تلميح '+ar(i+1)+':</strong> '+t).join('<br>')
+    +(n===2?'<br>لسه مش عارف تعدّي؟ <a href="'+ASK_URL+'" target="_blank" rel="noopener">اسأل هنا</a>، واكتب رقم المستوى ('+ar(S.lvl+1)+').':'');cv.focus()};
 $('bMute').onclick=()=>{setMute(!muted);au();cv.focus()};
 $('bReveal').onclick=()=>{reveal=120;ui();cv.focus()};
 $('bRestart').onclick=()=>{S=fresh();$('hint').dataset.open='';save();build();cv.focus()};
