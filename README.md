@@ -7,6 +7,8 @@
 
 ### [▶ العب دلوقتي](https://asmaanewigy-dev.github.io/el-ard-betekdeb/)
 
+وقفت في مستوى ومش عارف تعدّيه؟ [اسأل هنا](https://github.com/asmaanewigy-dev/el-ard-betekdeb/discussions/11) 😈
+
 ![صفحة اللعبة](docs/page.png)
 
 ## اللعبة
