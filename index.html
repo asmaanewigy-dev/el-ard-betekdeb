@@ -101,6 +101,16 @@ const STR={
   won:'<strong>مبروك!</strong> اضغط «من الأول» لو عايز تجرب تخلّصها بموتات أقل.',
   hintIn:n=>'التلميح يفتح بعد <strong>'+num(n)+'</strong> '+(n===1?'موتة':'موتات')+' كمان.',
   hintReady:'فيه تلميح جاهز. اضغط «تلميح» لو محتاجه.',hintN:i=>'تلميح '+num(i),
+  lvlTitle:(n,name)=>'المستوى '+num(n)+': '+name,world:w=>'عالم '+w,
+  cleared:d=>'عدّيت! بعد '+num(d)+' موتة',time:t=>'الوقت: '+t,record:'🏆 رقم قياسي جديد!',bestWas:t=>'(أحسن وقت: '+t+')',
+  nextKey:'اضغط Enter أو المس الشاشة للمستوى اللي بعده',anyKey:'اضغط Enter أو المس الشاشة',shareNudge:'أو اضغط «شارك نتيجتك» تحت وتحدّى صحابك',
+  gameDone:'خلّصت اللعبة!',gameDoneSub:n=>'إجمالي الموتات: '+num(n)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',shareNudge2:'اضغط «شارك نتيجتك» وتحدّى صحابك',
+  diePillar:'عمود الشوك طلعلك!',dieSaw:'الترس ماسابكش!',dieDoor:'ده باب مزيف يا ذكي!',
+  taunts:['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'],
+  shareEnd:(L,d)=>'خلّصت الـ '+num(L)+' مستوى في «الأرض بتكدب» بـ '+num(d)+' موتة بس 😈',
+  shareDone:(n,d,t,rec)=>'عدّيت المستوى '+num(n)+' في «الأرض بتكدب» بعد '+num(d)+' موتة، في '+t+(rec?' 🏆':'')+' 😈',
+  shareAt:(n,L,d)=>'وصلت للمستوى '+num(n)+' من '+num(L)+' في «الأرض بتكدب»'+(d?'، ومت '+num(d)+' مرة لحد دلوقتي 😅':'، ولسه مامتّش ولا مرة 😎'),
+  shareTail:'تقدر تعمل أحسن؟ ',
   ask:(u,n)=>'لسه مش عارف تعدّي؟ <a href="'+u+'" target="_blank" rel="noopener">اسأل هنا</a>، واكتب رقم المستوى ('+num(n)+').'},
  en:{title:'The Ground Lies',tagline:'Get Bonduq to the door. Everything looks safe… until you step on it. Remember the traps and use your head.',board:'Game board',
   sLvl:'Level',sDeaths:'Level deaths',sTotal:'Total',sBest:'Best time',bHint:'Hint',bReveal:'Reveal traps',bShare:'Share your score',bRestart:'Start over',
@@ -112,6 +122,16 @@ const STR={
   won:'<strong>Congrats!</strong> Press “Start over” to try finishing with fewer deaths.',
   hintIn:n=>'Hint unlocks after <strong>'+n+'</strong> more '+(n===1?'death':'deaths')+'.',
   hintReady:'A hint is ready. Press “Hint” if you need it.',hintN:i=>'Hint '+i,
+  lvlTitle:(n,name)=>'Level '+n+': '+name,world:w=>w+' World',
+  cleared:d=>'Cleared! After '+d+(d===1?' death':' deaths'),time:t=>'Time: '+t,record:'🏆 New record!',bestWas:t=>'(Best: '+t+')',
+  nextKey:'Press Enter or tap the screen for the next level',anyKey:'Press Enter or tap the screen',shareNudge:'Or press “Share your score” below and challenge your friends',
+  gameDone:'You beat the game!',gameDoneSub:n=>'Total deaths: '+n+'. The ground lied a lot… but you were smarter.',shareNudge2:'Press “Share your score” and challenge your friends',
+  diePillar:'The spike pillar got you!',dieSaw:'The gear got you!',dieDoor:'That’s a fake door, genius!',
+  taunts:['What? Didn’t see that coming?','The ground lies… we told you.','Again?','Don’t worry, we all fell here.','Focus, that trap was obvious.','Bonduq is upset with you.','Memory, my friend!'],
+  shareEnd:(L,d)=>'I beat all '+L+' levels of “The Ground Lies” with only '+d+(d===1?' death':' deaths')+' 😈',
+  shareDone:(n,d,t,rec)=>'I cleared level '+n+' of “The Ground Lies” after '+d+(d===1?' death':' deaths')+', in '+t+(rec?' 🏆':'')+' 😈',
+  shareAt:(n,L,d)=>'I reached level '+n+' of '+L+' in “The Ground Lies”'+(d?' and died '+d+(d===1?' time':' times')+' so far 😅':' without dying once 😎'),
+  shareTail:'Can you do better? ',
   ask:(u,n)=>'Still stuck? <a href="'+u+'" target="_blank" rel="noopener">Ask here</a> and mention the level number ('+n+').'}};
 const tx=(k,...a)=>{const v=STR[LANG][k];return typeof v==='function'?v(...a):v};
 // وقت بالفريمات (٦٠ في الثانية) ← ٠:١٢٫٣
@@ -127,6 +147,7 @@ const $=id=>document.getElementById(id);
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const NAMES=['أول خطوة','الباب الخجول','السقف بيسمع','سلّم الخيانة','الامتحان','متصدّقش الباب','الممر الضيق','نص الطريق','الطريق الطويل','سقف ورا سقف','سلالم وحفر','النفق','الأبواب الكدابة','الجسر','المطر','المفترق',
  'البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام'];
+const NAMES_EN=['First Step', 'The Shy Door', 'The Ceiling Listens', 'Stairs of Betrayal', 'The Exam', 'Don’t Trust the Door', 'The Narrow Hall', 'Halfway', 'The Long Road', 'Ceiling After Ceiling', 'Stairs and Pits', 'The Tunnel', 'Lying Doors', 'The Bridge', 'The Rain', 'The Crossroads', 'The Tower', 'Up and Down', 'The Long Stairs', 'The Second Floor', 'The Rooftop', 'Jump and Drop', 'The High Floor', 'The Windows', 'The Building', 'The Broken Lift', 'The Plateau', 'The Mountain', 'The Valley', 'The High Bridge', 'The Maze', 'Patience', 'Step by Step', 'Don’t Look Down', 'The Clouds', 'The Lighthouse', 'The Castle', 'The Staircase', 'The Wall', 'The Tree', 'The Nest', 'The Summit', 'The Descent', 'The Climb', 'The Rope', 'The Wind', 'The Cloud', 'The Falcon', 'The Night', 'The Finale'];
 // كل فخ: من أنهي مستوى بيظهر، وعرضه بالبلاط، واسمه في التلميح
 const PIECES={
   spike:[1,3,'شوك'],hidden:[1,1,'شوكة مستخبية'],pit:[1,3,'حفرة'],collapse:[1,3,'أرض بتقع'],fake:[1,2,'أرض مزيفة'],
@@ -233,7 +254,6 @@ const SFX={
 };
 function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(e){}$('bMute').textContent=tx(m?'muteOff':'muteOn');$('bMute').setAttribute('aria-pressed',String(m))}
 
-const TAUNT=['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'];
 
 // ---- الحالة ----
 const fresh=()=>({v:3,lvl:0,t:0,best:Array(LV.length).fill(0),deaths:Array(LV.length).fill(0),total:0,marks:Array.from({length:LV.length},()=>[]),won:false});
@@ -298,7 +318,7 @@ function die(){
   S.deaths[S.lvl]++;S.total++;
   S.marks[S.lvl].push([Math.round(p.x+p.w/2),Math.round(p.y+p.h/2)]);
   if(S.marks[S.lvl].length>40)S.marks[S.lvl].shift();
-  msg=msg2||TAUNT[(S.total*7)%TAUNT.length];msg2='';
+  {const tt=tx('taunts');msg=msg2||tt[(S.total*7)%tt.length]}msg2='';
   for(let i=0;i<22;i++)parts.push({x:p.x+11,y:p.y+13,vx:(Math.random()-.5)*7,vy:-Math.random()*7,l:45});
   save();ui();
 }
@@ -375,13 +395,13 @@ function step(){
 
   // الموت
   if(p.y>H*T+20)return die();
-  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2='عمود الشوك طلعلك!';return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2='الترس ماسابكش!';return die()}}
+  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2=tx('diePillar');return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2=tx('dieSaw');return die()}}
   for(let r=Math.floor(p.y/T);r<=Math.floor((feet-1)/T);r++)for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++){
     const t=g[r]?.[c];
     if((t==='^'||(t==='h'&&popped.has(c+','+r)))&&feet>r*T+14&&p.x+p.w>c*T+4&&p.x<c*T+T-4)return die();
   }
   for(const e of ents)if((e.k==='B'||e.k==='V')&&e.vy>0&&p.x+p.w>e.x+3&&p.x<e.x+T-3&&p.y<e.y+T-2&&feet>e.y+4)return die();
-  for(const [fc,fr] of (L.fake||[]))if(Math.abs(cx-(fc*T+15))<12&&Math.abs(feet-(fr+1)*T)<6){msg2='ده باب مزيف يا ذكي!';return die()}
+  for(const [fc,fr] of (L.fake||[]))if(Math.abs(cx-(fc*T+15))<12&&Math.abs(feet-(fr+1)*T)<6){msg2=tx('dieDoor');return die()}
   // الفوز
   if(Math.abs(cx-(door.c*T+15))<12&&Math.abs(feet-(door.r+1)*T)<6)win();
 }
@@ -423,16 +443,16 @@ function stepEnts(){
 // كل ٥ مستويات ليهم ألوان مختلفة (١٠ عوالم)
 // sky سما، sun شمس أو قمر، cloud سحاب، h1 وh2 تلال، tile أرض، inner جوه البلاطة، top حافة الأرض، spike شوك، ink الكلام
 const THEMES=[
- {name:'الغروب',sky:'#ffd6c9',sun:'#ffb3a1',cloud:'#fff2ec',h1:'#f7a08d',h2:'#e9806f',tile:'#3d1832',inner:'#55223f',top:'#e4472b',spike:'#fff4e6',ink:'#3d1832'},
- {name:'النهار',sky:'#bfe6ff',sun:'#fff1a8',cloud:'#ffffff',h1:'#9fd0f0',h2:'#7fb6de',tile:'#5a3a22',inner:'#6e4a2e',top:'#4caf2f',spike:'#ffffff',ink:'#1d3557'},
- {name:'الصحرا',sky:'#ffe7b3',sun:'#fff7d6',cloud:'#fffaf0',h1:'#f4c77d',h2:'#e0a85a',tile:'#7a3f17',inner:'#94511f',top:'#f2a93b',spike:'#fff8e7',ink:'#5a2e0e'},
- {name:'الليل',sky:'#151a3d',sun:'#f3efd2',cloud:'#262d5e',h1:'#232a5c',h2:'#1b2150',tile:'#0b0d22',inner:'#1a1f45',top:'#8b7cff',spike:'#e8e6ff',ink:'#f3efd2',stars:1},
- {name:'التلج',sky:'#e1f3ff',sun:'#ffffff',cloud:'#ffffff',h1:'#c4e2f5',h2:'#a7cfe8',tile:'#244e70',inner:'#2f6690',top:'#f2fbff',spike:'#ffffff',ink:'#163a57'},
- {name:'البركان',sky:'#3a1414',sun:'#ff7a2e',cloud:'#552020',h1:'#5c1d1d',h2:'#481616',tile:'#1b0c0c',inner:'#2b1414',top:'#ff5a1f',spike:'#ffd3b0',ink:'#ffe2cc'},
- {name:'البنفسجي',sky:'#e8d8ff',sun:'#ffc6e0',cloud:'#f8f0ff',h1:'#c9a9f0',h2:'#a98ad8',tile:'#3a2266',inner:'#4b2f80',top:'#ff5fa8',spike:'#ffffff',ink:'#2a1650'},
- {name:'الخريف',sky:'#fde6c4',sun:'#ffcf8a',cloud:'#fff6ea',h1:'#d99a5b',h2:'#b8743c',tile:'#3b2414',inner:'#4f3220',top:'#d9541e',spike:'#fff3e2',ink:'#3b2414'},
- {name:'الفضا',sky:'#0b0b18',sun:'#b48cff',cloud:'#17172e',h1:'#1d1a3a',h2:'#151230',tile:'#262636',inner:'#34344a',top:'#00c8ff',spike:'#e6f7ff',ink:'#e6e6ff',stars:1},
- {name:'الفجر',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'}
+ {name:'الغروب',en:'Sunset',sky:'#ffd6c9',sun:'#ffb3a1',cloud:'#fff2ec',h1:'#f7a08d',h2:'#e9806f',tile:'#3d1832',inner:'#55223f',top:'#e4472b',spike:'#fff4e6',ink:'#3d1832'},
+ {name:'النهار',en:'Day',sky:'#bfe6ff',sun:'#fff1a8',cloud:'#ffffff',h1:'#9fd0f0',h2:'#7fb6de',tile:'#5a3a22',inner:'#6e4a2e',top:'#4caf2f',spike:'#ffffff',ink:'#1d3557'},
+ {name:'الصحرا',en:'Desert',sky:'#ffe7b3',sun:'#fff7d6',cloud:'#fffaf0',h1:'#f4c77d',h2:'#e0a85a',tile:'#7a3f17',inner:'#94511f',top:'#f2a93b',spike:'#fff8e7',ink:'#5a2e0e'},
+ {name:'الليل',en:'Night',sky:'#151a3d',sun:'#f3efd2',cloud:'#262d5e',h1:'#232a5c',h2:'#1b2150',tile:'#0b0d22',inner:'#1a1f45',top:'#8b7cff',spike:'#e8e6ff',ink:'#f3efd2',stars:1},
+ {name:'التلج',en:'Snow',sky:'#e1f3ff',sun:'#ffffff',cloud:'#ffffff',h1:'#c4e2f5',h2:'#a7cfe8',tile:'#244e70',inner:'#2f6690',top:'#f2fbff',spike:'#ffffff',ink:'#163a57'},
+ {name:'البركان',en:'Volcano',sky:'#3a1414',sun:'#ff7a2e',cloud:'#552020',h1:'#5c1d1d',h2:'#481616',tile:'#1b0c0c',inner:'#2b1414',top:'#ff5a1f',spike:'#ffd3b0',ink:'#ffe2cc'},
+ {name:'البنفسجي',en:'Violet',sky:'#e8d8ff',sun:'#ffc6e0',cloud:'#f8f0ff',h1:'#c9a9f0',h2:'#a98ad8',tile:'#3a2266',inner:'#4b2f80',top:'#ff5fa8',spike:'#ffffff',ink:'#2a1650'},
+ {name:'الخريف',en:'Autumn',sky:'#fde6c4',sun:'#ffcf8a',cloud:'#fff6ea',h1:'#d99a5b',h2:'#b8743c',tile:'#3b2414',inner:'#4f3220',top:'#d9541e',spike:'#fff3e2',ink:'#3b2414'},
+ {name:'الفضا',en:'Space',sky:'#0b0b18',sun:'#b48cff',cloud:'#17172e',h1:'#1d1a3a',h2:'#151230',tile:'#262636',inner:'#34344a',top:'#00c8ff',spike:'#e6f7ff',ink:'#e6e6ff',stars:1},
+ {name:'الفجر',en:'Dawn',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'}
 ];
 let TH=THEMES[0];
 const bg=document.createElement('canvas');bg.width=960;bg.height=420;
@@ -516,13 +536,13 @@ function draw(){
     ctx.globalAlpha=.3;ctx.fillStyle=TH.ink;ctx.fillRect(330,14,300,8);ctx.globalAlpha=1;ctx.fillStyle='#25d366';ctx.fillRect(330,14,300*f,8);
     ctx.fillStyle='#ffcc29';ctx.fillRect(624,10,8,16)}
   if(state!=='end'){ctx.textAlign='left';ctx.direction='ltr';ctx.font='22px Lalezar, Cairo';ctx.fillStyle=TH.ink;ctx.fillText('⏱ '+fmtT(S.t),44,30)}
-  ctx.textAlign='center';ctx.direction='rtl';
-  if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(250,106,460,96,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='40px Lalezar, Cairo';ctx.fillText('المستوى '+ar(S.lvl+1)+': '+L.name,480,150);ctx.font='22px Cairo';ctx.fillText('عالم '+TH.name,480,186);ctx.globalAlpha=1}
+  ctx.textAlign='center';ctx.direction=isAr()?'rtl':'ltr';
+  if(intro>0&&state==='play'){ctx.globalAlpha=Math.min(1,intro/30);ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(250,106,460,96,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='40px Lalezar, Cairo';ctx.fillText(tx('lvlTitle',S.lvl+1,isAr()?L.name:NAMES_EN[S.lvl]),480,150);ctx.font='22px Cairo';ctx.fillText(tx('world',isAr()?TH.name:TH.en),480,186);ctx.globalAlpha=1}
   if(state==='dead'){ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(200,112,560,56,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
   if(state==='done'||state==='end'){
     ctx.fillStyle='rgba(61,24,50,.82)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#ffcc29';ctx.font='52px Lalezar, Cairo';
-    if(state==='done'){ctx.fillText('عدّيت! بعد '+ar(S.deaths[S.lvl])+' موتة',480,160);ctx.fillStyle=newBest?'#25d366':'#fff';ctx.font='26px Lalezar, Cairo';ctx.fillText('الوقت: '+fmtT(S.t)+(newBest?'  🏆 رقم قياسي جديد!':'  (أحسن وقت: '+fmtT(S.best[S.lvl])+')'),480,205);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(S.lvl<LV.length-1?'اضغط Enter أو المس الشاشة للمستوى اللي بعده':'اضغط Enter أو المس الشاشة',480,250);ctx.fillStyle='#ffcc29';ctx.font='20px Cairo';ctx.fillText('أو اضغط «شارك نتيجتك» تحت وتحدّى صحابك',480,280)}
-    else{ctx.fillText('خلّصت اللعبة!',480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText('إجمالي الموتات: '+ar(S.total)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',480,232);ctx.fillStyle='#ffcc29';ctx.font='22px Cairo';ctx.fillText('اضغط «شارك نتيجتك» وتحدّى صحابك',480,280)}
+    if(state==='done'){ctx.fillText(tx('cleared',S.deaths[S.lvl]),480,160);ctx.fillStyle=newBest?'#25d366':'#fff';ctx.font='26px Lalezar, Cairo';ctx.fillText(tx('time',fmtT(S.t))+'  '+(newBest?tx('record'):tx('bestWas',fmtT(S.best[S.lvl]))),480,205);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(tx(S.lvl<LV.length-1?'nextKey':'anyKey'),480,250);ctx.fillStyle='#ffcc29';ctx.font='20px Cairo';ctx.fillText(tx('shareNudge'),480,280)}
+    else{ctx.fillText(tx('gameDone'),480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText(tx('gameDoneSub',S.total),480,232);ctx.fillStyle='#ffcc29';ctx.font='22px Cairo';ctx.fillText(tx('shareNudge2'),480,280)}
   }
 }
 
@@ -544,10 +564,10 @@ const GAME_URL='https://asmaanewigy-dev.github.io/el-ard-betekdeb/';
 function shareText(){
   const n=S.lvl+1,d=S.deaths[S.lvl];
   let t;
-  if(state==='end')t='خلّصت الـ '+ar(LV.length)+' مستوى في «الأرض بتكدب» بـ '+ar(S.total)+' موتة بس 😈';
-  else if(state==='done')t='عدّيت المستوى '+ar(n)+' في «الأرض بتكدب» بعد '+ar(d)+' موتة، في '+fmtT(S.t)+(newBest?' 🏆':'')+' 😈';
-  else t='وصلت للمستوى '+ar(n)+' من '+ar(LV.length)+' في «الأرض بتكدب»'+(S.total?'، ومت '+ar(S.total)+' مرة لحد دلوقتي 😅':'، ولسه مامتّش ولا مرة 😎');
-  return t+'\nتقدر تعمل أحسن؟ '+GAME_URL}
+  if(state==='end')t=tx('shareEnd',LV.length,S.total);
+  else if(state==='done')t=tx('shareDone',n,d,fmtT(S.t),newBest);
+  else t=tx('shareAt',n,LV.length,S.total);
+  return t+'\n'+tx('shareTail')+GAME_URL}
 function flash(b,txt){const old=b.dataset.label||b.textContent;b.dataset.label=old;b.textContent=txt;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.t?tx(b.dataset.t):old},1800)}
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
