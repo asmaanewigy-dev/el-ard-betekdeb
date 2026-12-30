@@ -79,6 +79,13 @@
 
 على الموبايل فيه أزرار على الشاشة.
 
+## ساهم معانا
+
+- **لقيت مشكلة؟** [بلّغ عنها](https://github.com/asmaanewigy-dev/el-ard-betekdeb/issues/new?template=bug.yml)
+- **عندك فكرة فخ جديد؟** [اقترحها](https://github.com/asmaanewigy-dev/el-ard-betekdeb/issues/new?template=idea.yml)
+- **مش عارف تعدّي مستوى؟** [اسأل هنا](https://github.com/asmaanewigy-dev/el-ard-betekdeb/discussions/11)
+- **عجبتك اللعبة؟** ادّي الريبو ⭐ وابعت اللعبة لصحابك.
+
 ## تشغيلها على جهازك
 
 اللعبة ملف واحد: افتح `index.html` في أي متصفح، من غير أي تثبيت.
