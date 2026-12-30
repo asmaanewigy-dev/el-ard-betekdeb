@@ -1,0 +1,56 @@
+name: 🐞 بلّغ عن مشكلة
+description: حاجة في اللعبة مش شغّالة زي ما المفروض
+title: "مشكلة: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكراً إنك بتبلّغ! 🙏
+        لو المشكلة إنك مش عارف تعدّي مستوى، ده مش باج، ده الفخ 😈 [اسأل هنا](https://github.com/asmaanewigy-dev/el-ard-betekdeb/discussions/11).
+  - type: input
+    id: level
+    attributes:
+      label: رقم المستوى
+      placeholder: "مثلاً: ١٧"
+    validations:
+      required: true
+  - type: dropdown
+    id: floor
+    attributes:
+      label: الدور
+      options:
+        - الأول
+        - التاني
+        - التالت
+        - الرابع
+        - الخامس
+        - مش فاكر
+  - type: textarea
+    id: what
+    attributes:
+      label: حصل إيه؟
+      description: كنت بتعمل إيه، وإيه اللي حصل، وكنت متوقع يحصل إيه.
+      placeholder: "مثلاً: وقفت على الأسانسير ووصل فوق، بس بندق علق ومعرفش يمشي."
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: الجهاز
+      options:
+        - كمبيوتر
+        - موبايل
+        - تابلت
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: المتصفح
+      placeholder: "مثلاً: Chrome أو Safari"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: صورة أو فيديو
+      description: لو عندك سكرين شوت، اسحبها هنا.
