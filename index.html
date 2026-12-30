@@ -60,6 +60,7 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
     <span>المستوى<b id="sLvl">١</b></span>
     <span>موتات المستوى<b id="sDeaths">٠</b></span>
     <span>إجمالي<b id="sTotal">٠</b></span>
+    <span>أحسن وقت<b id="sBest">—</b></span>
   </div>
   <div class="btns">
     <button id="bHint" disabled>تلميح</button>
@@ -205,8 +206,8 @@ function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(
 const TAUNT=['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'];
 
 // ---- الحالة ----
-const fresh=()=>({v:3,lvl:0,t:0,deaths:Array(LV.length).fill(0),total:0,marks:Array.from({length:LV.length},()=>[]),won:false});
-const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;if(typeof s.t!=='number')s.t=0;if(s.v!==3){s.cp=null;s.v=3}while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl<LV.length-1){s.won=false;s.lvl++}return s};
+const fresh=()=>({v:3,lvl:0,t:0,best:Array(LV.length).fill(0),deaths:Array(LV.length).fill(0),total:0,marks:Array.from({length:LV.length},()=>[]),won:false});
+const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;if(typeof s.t!=='number')s.t=0;if(!Array.isArray(s.best))s.best=[];while(s.best.length<LV.length)s.best.push(0);if(s.v!==3){s.cp=null;s.v=3}while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl<LV.length-1){s.won=false;s.lvl++}return s};
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');const f=fix(s);if(f)S=f}catch(e){}
 let vList=[],SW=[],MV=[],delayT=new Map(),tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0;
@@ -271,7 +272,11 @@ function die(){
   for(let i=0;i<22;i++)parts.push({x:p.x+11,y:p.y+13,vx:(Math.random()-.5)*7,vy:-Math.random()*7,l:45});
   save();ui();
 }
-function win(){state='done';SFX.win();save();ui()}
+let newBest=false;
+function win(){state='done';SFX.win();
+  // أحسن وقت للمستوى ده
+  newBest=!S.best[S.lvl]||S.t<S.best[S.lvl];if(newBest)S.best[S.lvl]=S.t;
+  save();ui()}
 function next(){
   S.cp=null;S.t=0;
   if(S.lvl<LV.length-1){S.lvl++;build();save()}
@@ -494,7 +499,7 @@ function draw(){
 // ---- الواجهة ----
 function ui(){
   const d=S.deaths[S.lvl],L=LV[S.lvl];
-  $('sLvl').textContent=ar(S.lvl+1)+'/'+ar(LV.length);$('sDeaths').textContent=ar(d);$('sTotal').textContent=ar(S.total);
+  $('sLvl').textContent=ar(S.lvl+1)+'/'+ar(LV.length);$('sDeaths').textContent=ar(d);$('sTotal').textContent=ar(S.total);$('sBest').textContent=S.best[S.lvl]?fmtT(S.best[S.lvl]):'—';
   $('bHint').disabled=d<5;$('bHint').classList.toggle('glow',d>=5);
   $('bShare').classList.toggle('glow',state==='done'||state==='end');
   $('bReveal').disabled=d<10||reveal>0;$('bReveal').classList.toggle('glow',d>=10);
