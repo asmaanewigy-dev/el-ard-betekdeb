@@ -1,0 +1,87 @@
+# The Ground Lies
+
+[العربي](README.md) · **English**
+
+A troll platformer. You guide **Bonduq** to the door, but everything looks safe… until you step on it.
+There are no marks to remind you where the traps are: you have to remember them yourself.
+
+### [▶ Play now](https://asmaanewigy-dev.github.io/el-ard-betekdeb/)
+
+Stuck on a level? [Ask here](https://github.com/asmaanewigy-dev/el-ard-betekdeb/discussions/11) 😈
+
+![The game page](docs/page.png)
+
+The game is in Arabic and English: use the button at the top to switch. Browsers set to a language other than Arabic open in English.
+
+## The game
+
+- **50 levels** that get harder. Each level is a building of 2 to 5 floors: walk to the end of a floor, go up to the next one, walk back the other way, and the door is on the top floor.
+- **10 worlds** with their own colors, one every 5 levels.
+- **A checkpoint flag** at the start of every floor.
+- **A timer and best times:** the timer runs from the start of the level and keeps going when you die. Your best time for each level is saved.
+- **Help:** a written hint after 5 deaths, and a second hint plus a two-second trap reveal after 10 deaths.
+- **Share your score:** a button that makes a message with your level, deaths and the game link. On phones it opens the share sheet; on computers it copies the message.
+- **Sound effects** for every trap, generated in code with no audio files.
+
+| A rock that carries you up | Gears and ceiling spikes |
+|---|---|
+| ![A rising rock](docs/rock.png) | ![Gears](docs/gears.png) |
+
+## Ways up
+
+| Way up | What it does |
+|---|---|
+| Stairs | Steps on top of each other |
+| Stairs with a moving step | The middle step slides back and forth |
+| Lift | Goes up and down on its own |
+| Rising rock | Carries you up when you stand on it |
+| Rock that drops back | Carries you up, then drops fast: jump off as soon as you arrive |
+| Falling lift | Falls with you if you stay on it at the top |
+
+## Traps
+
+| Trap | From level |
+|---|---|
+| Spikes, hidden spike, pit, falling floor, fake floor | 1 |
+| Sinking rock, rock moving over a pit | 3 |
+| Falling ceiling rock, gear moving along the floor | 4 |
+| Fake door, spikes falling from the ceiling | 6 |
+| Floor that falls after you stand on it, gear popping out of the floor | 8 |
+| Pit with a hidden block above it, gear dropping from the ceiling, spike pillar | 10 |
+| Hidden spike right where you land, pit followed by fake floor | 14 |
+| Rock that runs away from you | 18 |
+
+The same trap never comes twice in a row, and no trap is used more than twice in a level.
+
+## Worlds
+
+| Levels | World |
+|---|---|
+| 1–5 | Sunset |
+| 6–10 | Day |
+| 11–15 | Desert |
+| 16–20 | Night |
+| 21–25 | Snow |
+| 26–30 | Volcano |
+| 31–35 | Violet |
+| 36–40 | Autumn |
+| 41–45 | Space |
+| 46–50 | Dawn |
+
+![Space world](docs/space.png)
+
+## Controls
+
+| Key | Does |
+|---|---|
+| `←` `→` or `A` `D` | Move |
+| `Space`, `↑` or `W` | Jump (let go early for a shorter jump) |
+| `R` | Back to the start of the level |
+| `M` | Sound on or off |
+| `Enter` | Next level |
+
+On phones there are on-screen buttons.
+
+## Run it locally
+
+The game is a single file: open `index.html` in any browser, nothing to install.
