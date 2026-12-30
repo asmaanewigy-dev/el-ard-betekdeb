@@ -1,0 +1,29 @@
+name: 💡 اقترح فكرة
+description: فخ جديد، أو طريقة طلوع، أو أي حاجة تخلّي اللعبة أحلى
+title: "فكرة: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: نوع الفكرة
+      options:
+        - فخ جديد
+        - طريقة طلوع أو صخرة جديدة
+        - عالم أو ألوان
+        - صوت أو موسيقى
+        - حاجة تانية
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: الفكرة
+      description: احكي الفكرة. لو فخ، قول شكله إيه وبيعمل إيه.
+      placeholder: "مثلاً: أرض شكلها عادي، أول ما تقف عليها الأسهم تتعكس لمدة ٣ ثواني."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ليه هتخلّي اللعبة أحلى؟
