@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
 main{max-width:1040px;margin:0 auto;padding:18px 16px 40px}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:12px}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:12px}
 h1{font:400 clamp(40px,7vw,58px)/1.05 Lalezar,Cairo,sans-serif;margin:0}
 header p{margin:0;opacity:.9;max-width:44ch}
 .frame{background:var(--plum);border-radius:18px;padding:10px;box-shadow:0 10px 0 rgba(0,0,0,.22)}
@@ -44,11 +44,12 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
 <body>
 <main>
 <header>
-  <h1>الأرض بتكدب</h1>
-  <p>وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.</p>
+  <h1 data-t="title">الأرض بتكدب</h1>
+  <p data-t="tagline">وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.</p>
+  <button id="bLang" lang="en">English</button>
 </header>
 
-<div class="frame"><canvas id="cv" width="960" height="420" tabindex="0" aria-label="ساحة اللعب"></canvas></div>
+<div class="frame"><canvas id="cv" width="960" height="420" tabindex="0" aria-label="ساحة اللعب" data-t-aria="board"></canvas></div>
 
 <div class="touch" aria-hidden="true">
   <div><button id="tl">◀</button><button id="tr">▶</button></div>
@@ -57,26 +58,26 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
 
 <div class="bar">
   <div class="stats">
-    <span>المستوى<b id="sLvl">١</b></span>
-    <span>موتات المستوى<b id="sDeaths">٠</b></span>
-    <span>إجمالي<b id="sTotal">٠</b></span>
-    <span>أحسن وقت<b id="sBest">—</b></span>
+    <span><span data-t="sLvl">المستوى</span><b id="sLvl">١</b></span>
+    <span><span data-t="sDeaths">موتات المستوى</span><b id="sDeaths">٠</b></span>
+    <span><span data-t="sTotal">إجمالي</span><b id="sTotal">٠</b></span>
+    <span><span data-t="sBest">أحسن وقت</span><b id="sBest">—</b></span>
   </div>
   <div class="btns">
-    <button id="bHint" disabled>تلميح</button>
-    <button id="bReveal" disabled>كشف الفخاخ</button>
+    <button id="bHint" data-t="bHint" disabled>تلميح</button>
+    <button id="bReveal" data-t="bReveal" disabled>كشف الفخاخ</button>
     <button id="bMute">الصوت: شغّال</button>
-    <button id="bShare">شارك نتيجتك</button>
-    <button id="bRestart">من الأول</button>
+    <button id="bShare" data-t="bShare">شارك نتيجتك</button>
+    <button id="bRestart" data-t="bRestart">من الأول</button>
   </div>
 </div>
 <div id="hint" aria-live="polite"></div>
 
 <section class="help">
-  <div><h2>التحكم</h2><p><kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.</p></div>
-  <div><h2>الذاكرة</h2><p>مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.</p></div>
-  <div><h2>التروس والأدوار</h2><p>كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.</p></div>
-  <div><h2>المساعدات</h2><p>بعد ٥ موتات يفتح لك تلميح بالكلام، وبعد ١٠ موتات تلميح تاني وتقدر تكشف كل الفخاخ ثانيتين بس.</p></div>
+  <div><h2 data-t="hControlsT">التحكم</h2><p data-t="hControls"><kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.</p></div>
+  <div><h2 data-t="hMemoryT">الذاكرة</h2><p data-t="hMemory">مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.</p></div>
+  <div><h2 data-t="hFloorsT">التروس والأدوار</h2><p data-t="hFloors">كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.</p></div>
+  <div><h2 data-t="hHelpT">المساعدات</h2><p data-t="hHelp">بعد ٥ موتات يفتح لك تلميح بالكلام، وبعد ١٠ موتات تلميح تاني وتقدر تكشف كل الفخاخ ثانيتين بس.</p></div>
 </section>
 </main>
 
@@ -84,8 +85,37 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
 {
 const T=30,VW=960,VH=420;let W=32,H=14,camX=0,camY=0;const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+// ---- اللغات: عربي وإنجليزي ----
+let LANG=(()=>{try{const v=localStorage.getItem('ardLang');if(v==='ar'||v==='en')return v}catch(e){}return /^ar/i.test(navigator.language||'ar')?'ar':'en'})();
+const isAr=()=>LANG==='ar';
+// الأرقام: هندي في العربي، وعادي في الإنجليزي
+const num=n=>isAr()?ar(n):String(n);
+const STR={
+ ar:{title:'الأرض بتكدب',tagline:'وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.',board:'ساحة اللعب',
+  sLvl:'المستوى',sDeaths:'موتات المستوى',sTotal:'إجمالي',sBest:'أحسن وقت',bHint:'تلميح',bReveal:'كشف الفخاخ',bShare:'شارك نتيجتك',bRestart:'من الأول',
+  muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
+  hControlsT:'التحكم',hControls:'<kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.',
+  hMemoryT:'الذاكرة',hMemory:'مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.',
+  hFloorsT:'التروس والأدوار',hFloors:'كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.',
+  hHelpT:'المساعدات',hHelp:'بعد ٥ موتات يفتح لك تلميح بالكلام، وبعد ١٠ موتات تلميح تاني وتقدر تكشف كل الفخاخ ثانيتين بس.',
+  won:'<strong>مبروك!</strong> اضغط «من الأول» لو عايز تجرب تخلّصها بموتات أقل.',
+  hintIn:n=>'التلميح يفتح بعد <strong>'+num(n)+'</strong> '+(n===1?'موتة':'موتات')+' كمان.',
+  hintReady:'فيه تلميح جاهز. اضغط «تلميح» لو محتاجه.',hintN:i=>'تلميح '+num(i),
+  ask:(u,n)=>'لسه مش عارف تعدّي؟ <a href="'+u+'" target="_blank" rel="noopener">اسأل هنا</a>، واكتب رقم المستوى ('+num(n)+').'},
+ en:{title:'The Ground Lies',tagline:'Get Bonduq to the door. Everything looks safe… until you step on it. Remember the traps and use your head.',board:'Game board',
+  sLvl:'Level',sDeaths:'Level deaths',sTotal:'Total',sBest:'Best time',bHint:'Hint',bReveal:'Reveal traps',bShare:'Share your score',bRestart:'Start over',
+  muteOn:'Sound: on',muteOff:'Sound: off',copied:'Copied ✓',copyFail:'Couldn’t copy',
+  hControlsT:'Controls',hControls:'<kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Space</kbd> or <kbd>↑</kbd> to jump, <kbd>R</kbd> restarts the level, <kbd>M</kbd> turns sound on or off. On phones, use the buttons.',
+  hMemoryT:'Memory',hMemory:'No marks, no traces. The traps stay in the same place, so you have to remember them.',
+  hFloorsT:'Gears and floors',hFloors:'Every level is a building: walk to the end of the floor, then go up by stairs, a lift or a rock that carries you. Gears come out of the walls, ceiling and floor. The flag at the start of each floor saves your spot, and <kbd>R</kbd> takes you back to the start of the level.',
+  hHelpT:'Help',hHelp:'After 5 deaths a written hint unlocks. After 10 deaths you get a second hint and can reveal every trap for two seconds.',
+  won:'<strong>Congrats!</strong> Press “Start over” to try finishing with fewer deaths.',
+  hintIn:n=>'Hint unlocks after <strong>'+n+'</strong> more '+(n===1?'death':'deaths')+'.',
+  hintReady:'A hint is ready. Press “Hint” if you need it.',hintN:i=>'Hint '+i,
+  ask:(u,n)=>'Still stuck? <a href="'+u+'" target="_blank" rel="noopener">Ask here</a> and mention the level number ('+n+').'}};
+const tx=(k,...a)=>{const v=STR[LANG][k];return typeof v==='function'?v(...a):v};
 // وقت بالفريمات (٦٠ في الثانية) ← ٠:١٢٫٣
-const fmtT=f=>{const d=Math.round(f/6),m=Math.floor(d/600),x=(d%600/10).toFixed(1);return ar(m+':'+(x<10?'0':'')+x).replace('.','٫')};
+const fmtT=f=>{const d=Math.round(f/6),m=Math.floor(d/600),x=(d%600/10).toFixed(1);const t=m+':'+(x<10?'0':'')+x;return isAr()?ar(t).replace('.','٫'):t};
 const $=id=>document.getElementById(id);
 
 // ---- المستويات ----
@@ -201,7 +231,7 @@ const SFX={
   fake:()=>[0,.13,.26,.39].forEach((d,i)=>tone(340-i*30,240-i*30,.1,'square',.07,d)),
   win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f*1.01,.16,'square',.07,i*.1))
 };
-function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(e){}$('bMute').textContent=m?'الصوت: مقفول':'الصوت: شغّال';$('bMute').setAttribute('aria-pressed',String(m))}
+function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(e){}$('bMute').textContent=tx(m?'muteOff':'muteOn');$('bMute').setAttribute('aria-pressed',String(m))}
 
 const TAUNT=['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'];
 
@@ -499,14 +529,14 @@ function draw(){
 // ---- الواجهة ----
 function ui(){
   const d=S.deaths[S.lvl],L=LV[S.lvl];
-  $('sLvl').textContent=ar(S.lvl+1)+'/'+ar(LV.length);$('sDeaths').textContent=ar(d);$('sTotal').textContent=ar(S.total);$('sBest').textContent=S.best[S.lvl]?fmtT(S.best[S.lvl]):'—';
+  $('sLvl').textContent=num(S.lvl+1)+'/'+num(LV.length);$('sDeaths').textContent=num(d);$('sTotal').textContent=num(S.total);$('sBest').textContent=S.best[S.lvl]?fmtT(S.best[S.lvl]):'—';
   $('bHint').disabled=d<5;$('bHint').classList.toggle('glow',d>=5);
   $('bShare').classList.toggle('glow',state==='done'||state==='end');
   $('bReveal').disabled=d<10||reveal>0;$('bReveal').classList.toggle('glow',d>=10);
   const h=$('hint');
-  if(state==='end')h.innerHTML='<strong>مبروك!</strong> اضغط «من الأول» لو عايز تجرب تخلّصها بموتات أقل.';
-  else if(d<5)h.innerHTML='التلميح يفتح بعد <strong>'+ar(5-d)+'</strong> '+(5-d===1?'موتة':'موتات')+' كمان.';
-  else if(!h.dataset.open||h.dataset.open!=S.lvl+':'+(d>=10?2:1))h.innerHTML='فيه تلميح جاهز. اضغط «تلميح» لو محتاجه.';
+  if(state==='end')h.innerHTML=tx('won');
+  else if(d<5)h.innerHTML=tx('hintIn',5-d);
+  else if(!h.dataset.open||h.dataset.open!=S.lvl+':'+(d>=10?2:1))h.innerHTML=tx('hintReady');
 }
 // ---- شارك نتيجتك ----
 const ASK_URL='https://github.com/asmaanewigy-dev/el-ard-betekdeb/discussions/11';
@@ -518,7 +548,7 @@ function shareText(){
   else if(state==='done')t='عدّيت المستوى '+ar(n)+' في «الأرض بتكدب» بعد '+ar(d)+' موتة، في '+fmtT(S.t)+(newBest?' 🏆':'')+' 😈';
   else t='وصلت للمستوى '+ar(n)+' من '+ar(LV.length)+' في «الأرض بتكدب»'+(S.total?'، ومت '+ar(S.total)+' مرة لحد دلوقتي 😅':'، ولسه مامتّش ولا مرة 😎');
   return t+'\nتقدر تعمل أحسن؟ '+GAME_URL}
-function flash(b,txt){const old=b.dataset.label||b.textContent;b.dataset.label=old;b.textContent=txt;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old},1800)}
+function flash(b,txt){const old=b.dataset.label||b.textContent;b.dataset.label=old;b.textContent=txt;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.t?tx(b.dataset.t):old},1800)}
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
@@ -527,10 +557,10 @@ $('bShare').onclick=async()=>{
   const b=$('bShare'),t=shareText();
   // على الموبايل: قايمة المشاركة بتاعة الجهاز (واتساب وغيره)
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t})}catch(e){}cv.focus();return}
-  flash(b,await copyText(t)?'اتنسخ ✓':'ماعرفتش أنسخ');cv.focus()};
+  flash(b,tx(await copyText(t)?'copied':'copyFail'));cv.focus()};
 $('bHint').onclick=()=>{const d=S.deaths[S.lvl],L=LV[S.lvl],n=d>=10?2:1;$('hint').dataset.open=S.lvl+':'+n;
-  $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>تلميح '+ar(i+1)+':</strong> '+t).join('<br>')
-    +(n===2?'<br>لسه مش عارف تعدّي؟ <a href="'+ASK_URL+'" target="_blank" rel="noopener">اسأل هنا</a>، واكتب رقم المستوى ('+ar(S.lvl+1)+').':'');cv.focus()};
+  $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>'+tx('hintN',i+1)+':</strong> '+t).join('<br>')
+    +(n===2?'<br>'+tx('ask',ASK_URL,S.lvl+1):'');cv.focus()};
 $('bMute').onclick=()=>{setMute(!muted);au();cv.focus()};
 $('bReveal').onclick=()=>{reveal=120;ui();cv.focus()};
 $('bRestart').onclick=()=>{S=fresh();$('hint').dataset.open='';save();build();cv.focus()};
@@ -540,6 +570,15 @@ let last=performance.now(),accT=0;
 function loop(now){accT+=Math.min(100,now-last);last=now;while(accT>=1000/60){step();accT-=1000/60}draw();requestAnimationFrame(loop)}
 window.claude?.hot?.snapshot?.(()=>S);
 setMute(muted);
+// تبديل اللغة: بيغيّر كل الكلام والاتجاه، والاختيار بيتحفظ
+function applyLang(){
+  const de=document.documentElement;de.lang=LANG;de.dir=isAr()?'rtl':'ltr';document.title=tx('title');
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=tx(e.dataset.t)});
+  document.querySelectorAll('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.tAria)));
+  const b=$('bLang');b.textContent=isAr()?'English':'عربي';b.lang=isAr()?'en':'ar';
+  setMute(muted);$('hint').dataset.open='';ui()}
+$('bLang').onclick=()=>{LANG=isAr()?'en':'ar';try{localStorage.setItem('ardLang',LANG)}catch(e){}applyLang();cv.focus()};
+applyLang();
 const start=d=>{const f=fix(d);if(f)S=f;build();requestAnimationFrame(loop)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
