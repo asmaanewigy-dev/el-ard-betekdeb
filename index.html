@@ -156,6 +156,23 @@ const PIECES={
   xpit:[10,3,'حفرة فوقها بلوك مخفي'],sawDrop:[10,3,'ترس نازل من السقف'],pillar:[10,1,'عمود شوك بيطلع'],
   spikeLand:[14,6,'شوك وبعده شوكة مستخبية مكان ما هتنزل'],pitFake:[14,4,'حفرة وبعدها أرض مزيفة'],trickRock:[18,6,'صخرة بتهرب منك']
 };
+const PIECE_EN={spike:'spikes',hidden:'a hidden spike',pit:'a pit',collapse:'falling floor',fake:'fake floor',
+  sink:'a sinking rock',mover:'a rock moving over a pit',rock:'a falling rock',sawFloor:'a gear moving along the floor',
+  fdoor:'a fake door',icicle:'spikes falling from the ceiling',delay:'floor that falls after you stand on it',sawPop:'a gear popping out of the floor',
+  xpit:'a pit with a hidden block above it',sawDrop:'a gear dropping from the ceiling',pillar:'a spike pillar shooting up',
+  spikeLand:'spikes followed by a hidden spike right where you land',pitFake:'a pit followed by fake floor',trickRock:'a rock that runs away from you'};
+const CLIMB_EN={stairs:'stairs',rock:'a rock that carries you up when you stand on it',lift:'a lift',moving:'stairs with a moving step',rockBack:'a rock that carries you up and drops back fast',liftDrop:'a lift that falls if you stay on it'};
+// floors: لكل دور، قايمة الفخاخ وطريقة الطلوع ← تلميحين بالعربي أو الإنجليزي
+function makeHints(floors){
+  const lines=floors.map((names,f)=>{
+    const parts=names.map(t=>{
+      if(t==='door')return isAr()?'والباب بيتنطط':'and the door jumps away';
+      if(typeof t==='object')return isAr()?CLIMB[t.climb][1]+' للدور اللي فوق'+(t.saw?'، وترس بيطلع من الحيطة جنبه':'')
+        :CLIMB_EN[t.climb]+' to the next floor'+(t.saw?', with a gear coming out of the wall next to it':'');
+      return isAr()?PIECES[t][2]:PIECE_EN[t]});
+    return isAr()?'الدور '+ar(f+1)+': '+parts.join('، '):'Floor '+(f+1)+': '+parts.join(', ')});
+  const half=Math.ceil(lines.length/2);
+  return [lines.slice(0,half).join('. ')+'.',lines.slice(half).join('. ')+'.']}
 const CLIMB={stairs:[1,'سلم'],rock:[1,'صخرة بتطلع بيك لما تقف عليها'],lift:[3,'أسانسير'],moving:[6,'سلم فيه بلاطة ماشية'],rockBack:[12,'صخرة بتطلع بيك وترجع تنزل بسرعة'],liftDrop:[16,'أسانسير بيقع لو فضلت عليه']};
 function gen(k){
   const R=rng(k*7919+13),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),d=(k-1)/49;
@@ -198,7 +215,7 @@ function gen(k){
       else if(t==='pillar')saws.push({pil:1,ax:X(b),ay:gf*T,bx:X(b),by:gf*T-2*T,per:8,ph:0,r:0,trig:2.4*T,fy:gf*T});
       else if(t==='spikeLand'){put('^',b,s,2,1);put('h',b+4,s)}
       else if(t==='pitFake'){hole(b,2);put('f',b+2,gf,1,f?1:2)}
-      names.push(PIECES[t][2]);used[t]=(used[t]||0)+1;last=t;u=b+w+ri(2,4);
+      names.push(t);used[t]=(used[t]||0)+1;last=t;u=b+w+ri(2,4);
     }
     if(!top){
       // طريقة الطلوع: مختلفة عن الدور اللي قبله
@@ -207,19 +224,19 @@ function gen(k){
       else if(cl==='moving'){put('#',W-3,gf-2,2,1);put('#',W-9,gf-6,2,1);movers.push({kind:'loop',ax:PX(W-7,2),ay:(gf-4)*T,bx:PX(W-4,2),by:(gf-4)*T,w:2*T,per:ri(120,170),ph:R(),look:'rock'})}
       else if(cl==='lift'||cl==='liftDrop')movers.push({kind:cl==='lift'?'loop':'drop',ax:PX(W-9,3),ay:gf*T,bx:PX(W-9,3),by:(gf-8)*T,w:3*T,per:ri(200,260),ph:R(),look:'lift'});
       else{hole(W-9,2);movers.push({kind:cl==='rock'?'ride':'back',ax:PX(W-9,2),ay:gf*T,bx:PX(W-9,2),by:(gf-8)*T,w:2*T,look:'rock'})}
-      let h=CLIMB[cl][1]+' للدور اللي فوق';
-      if(d>.1&&R()<.3+d*.6){saws.push({ax:X(W-1),ay:(gf-5)*T+15,bx:X(W-5),by:(gf-5)*T+15,per:ri(90,140),ph:R(),r:15});h+='، وترس بيطلع من الحيطة جنبه'}
+      const h={climb:cl,saw:false};
+      if(d>.1&&R()<.3+d*.6){saws.push({ax:X(W-1),ay:(gf-5)*T+15,bx:X(W-5),by:(gf-5)*T+15,per:ri(90,140),ph:R(),r:15});h.saw=true}
       names.push(h);
     }else{
       door=[C(W-4),s];
-      if(d>.4&&R()<.4){alt=[C(W-2),s];names.push('والباب بيتنطط')}
+      if(d>.4&&R()<.4){alt=[C(W-2),s];names.push('door')}
     }
-    floors.push('الدور '+ar(f+1)+': '+names.join('، '));
+    floors.push(names);
   }
   ops.push(...late);
-  const half=Math.ceil(floors.length/2);
   return{name:NAMES[k-1],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,movers,flags,
-    hints:[floors.slice(0,half).join('. ')+'.',floors.slice(half).join('. ')+'.']};
+    // التلميحات بتتكتب باللغة اللي مختارها اللاعب وقت ما يفتحها
+    get hints(){return makeHints(floors)}};
 }
 const LV=[];for(let k=1;k<=50;k++)LV.push(gen(k));
 // ---- الصوت (متولّد بالكود، من غير ملفات) ----
