@@ -15,8 +15,8 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 
 ## The game
 
-- **50 levels** that get harder. Each level is a building of 2 to 5 floors: walk to the end of a floor, go up to the next one, walk back the other way, and the door is on the top floor.
-- **10 worlds** with their own colors, one every 5 levels.
+- **70 levels** that get harder. Each level is a building of 2 to 6 floors: walk to the end of a floor, go up to the next one, walk back the other way, and the door is on the top floor.
+- **14 worlds** with their own colors, one every 5 levels.
 - **A checkpoint flag** at the start of every floor.
 - **Bonduq gets tired:** the more you die on a level, the more fed up he looks: bored, then sweating, then in tears.
 
@@ -31,7 +31,7 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 - **Help:** a written hint after 5 deaths, and a second hint plus a two-second trap reveal after 10 deaths.
 - **Share your score:** a button that makes a message with your level, deaths and the game link. On phones it opens the share sheet; on computers it copies the message.
 - **Sound effects** for every trap, generated in code with no audio files.
-- **Music** for each of the 10 worlds, generated in code. It has its own button, so you can turn it off and keep the sound effects.
+- **Music** for each of the 14 worlds, generated in code. It has its own button, so you can turn it off and keep the sound effects.
 
 | A rock that carries you up | Gears and ceiling spikes |
 |---|---|
@@ -60,8 +60,17 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 | Pit with a hidden block above it, gear dropping from the ceiling, spike pillar | 10 |
 | Hidden spike right where you land, pit followed by fake floor | 14 |
 | Rock that runs away from you | 18 |
+| Fake spikes you can walk on, under real low spikes that kill you if you jump | 51 |
+| Fake checkpoint flag | 52 |
+| A tile that looks like normal floor and launches you into ceiling spikes | 54 |
+| A tile that flips left and right before a pit | 56 |
+| A press that slams down when you get close, then rises slowly | 59 |
+| A sleeping gear that wakes up and chases you for 5 seconds | 62 |
+| Lights out until the next floor, you only see around you | 65 |
 
-The same trap never comes twice in a row, and no trap is used more than twice in a level.
+The same trap never comes twice in a row, and no trap is used more than twice in a level. From level 51, every floor starts with one of the new traps, and no trap repeats on the same floor.
+
+![The new traps](docs/new-traps.png)
 
 ## Worlds
 
@@ -77,6 +86,10 @@ The same trap never comes twice in a row, and no trap is used more than twice in
 | 36–40 | Autumn |
 | 41–45 | Space |
 | 46–50 | Dawn |
+| 51–55 | Jungle |
+| 56–60 | Sea |
+| 61–65 | Candy |
+| 66–70 | Palace |
 
 ![Space world](docs/space.png)
 
