@@ -26,6 +26,12 @@ button{font:700 16px Cairo,sans-serif;min-height:44px;padding:0 16px;border-radi
 button:disabled{background:rgba(255,255,255,.25);color:rgba(255,255,255,.75);cursor:default}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.glow:not(:disabled){background:var(--acc)}
+#skins{margin-top:12px;background:var(--panel);border-radius:12px;padding:12px 16px}
+#skins h3{font:400 18px/1.2 Lalezar,Cairo,sans-serif;margin:0 0 8px;color:var(--acc)}
+#skins .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#skins .row button{min-width:52px;padding:0 10px;font-size:22px}
+#skins .row button[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:2px}
+#skins .sw{display:inline-block;width:24px;height:24px;border-radius:8px;vertical-align:middle}
 #hint{margin-top:12px;background:var(--panel);border-radius:12px;padding:12px 16px;min-height:52px}
 #hint a{color:var(--acc);font-weight:700}
 #hint strong{color:var(--acc)}
@@ -67,10 +73,12 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
     <button id="bHint" data-t="bHint" disabled>تلميح</button>
     <button id="bReveal" data-t="bReveal" disabled>كشف الفخاخ</button>
     <button id="bMute">الصوت: شغّال</button>
+    <button id="bSkin" data-t="bSkin" aria-expanded="false" aria-controls="skins">شكل بندق</button>
     <button id="bShare" data-t="bShare">شارك نتيجتك</button>
     <button id="bRestart" data-t="bRestart">من الأول</button>
   </div>
 </div>
+<div id="skins" hidden></div>
 <div id="hint" aria-live="polite"></div>
 
 <section class="help">
@@ -93,7 +101,8 @@ const num=n=>isAr()?ar(n):String(n);
 const STR={
  ar:{title:'الأرض بتكدب',tagline:'وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.',board:'ساحة اللعب',
   sLvl:'المستوى',sDeaths:'موتات المستوى',sTotal:'إجمالي',sBest:'أحسن وقت',bHint:'تلميح',bReveal:'كشف الفخاخ',bShare:'شارك نتيجتك',bRestart:'من الأول',
-  muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
+  muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',bSkin:'شكل بندق',skColors:'الألوان',skHats:'القبعات',skNone:'من غير',skLocked:w=>'🔒 يتفتح لما تخلّص عالم '+num(w),skNew:n=>'🎁 اتفتحلك: '+n+'! اضغط «شكل بندق»',
+  items:{green:'أخضر',orange:'برتقاني',blue:'أزرق',pink:'بمبي',purple:'بنفسجي',gold:'دهبي',cap:'كاب',party:'طرطور',cowboy:'قبعة كاوبوي',wizard:'قبعة ساحر',crown:'تاج'},copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
   hControlsT:'التحكم',hControls:'<kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.',
   hMemoryT:'الذاكرة',hMemory:'مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.',
   hFloorsT:'التروس والأدوار',hFloors:'كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.',
@@ -114,7 +123,8 @@ const STR={
   ask:(u,n)=>'لسه مش عارف تعدّي؟ <a href="'+u+'" target="_blank" rel="noopener">اسأل هنا</a>، واكتب رقم المستوى ('+num(n)+').'},
  en:{title:'The Ground Lies',tagline:'Get Bonduq to the door. Everything looks safe… until you step on it. Remember the traps and use your head.',board:'Game board',
   sLvl:'Level',sDeaths:'Level deaths',sTotal:'Total',sBest:'Best time',bHint:'Hint',bReveal:'Reveal traps',bShare:'Share your score',bRestart:'Start over',
-  muteOn:'Sound: on',muteOff:'Sound: off',copied:'Copied ✓',copyFail:'Couldn’t copy',
+  muteOn:'Sound: on',muteOff:'Sound: off',bSkin:'Bonduq’s look',skColors:'Colors',skHats:'Hats',skNone:'None',skLocked:w=>'🔒 Unlocks after world '+w,skNew:n=>'🎁 Unlocked: '+n+'! Press “Bonduq’s look”',
+  items:{green:'Green',orange:'Orange',blue:'Blue',pink:'Pink',purple:'Purple',gold:'Gold',cap:'Cap',party:'Party hat',cowboy:'Cowboy hat',wizard:'Wizard hat',crown:'Crown'},copied:'Copied ✓',copyFail:'Couldn’t copy',
   hControlsT:'Controls',hControls:'<kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Space</kbd> or <kbd>↑</kbd> to jump, <kbd>R</kbd> restarts the level, <kbd>M</kbd> turns sound on or off. On phones, use the buttons.',
   hMemoryT:'Memory',hMemory:'No marks, no traces. The traps stay in the same place, so you have to remember them.',
   hFloorsT:'Gears and floors',hFloors:'Every level is a building: walk to the end of the floor, then go up by stairs, a lift or a rock that carries you. Gears come out of the walls, ceiling and floor. The flag at the start of each floor saves your spot, and <kbd>R</kbd> takes you back to the start of the level.',
@@ -338,13 +348,15 @@ function die(){
   S.marks[S.lvl].push([Math.round(p.x+p.w/2),Math.round(p.y+p.h/2)]);
   if(S.marks[S.lvl].length>40)S.marks[S.lvl].shift();
   {const tt=tx('taunts');msg=msg2||tt[(S.total*7)%tt.length]}msg2='';
-  for(let i=0;i<22;i++)parts.push({x:p.x+11,y:p.y+13,vx:(Math.random()-.5)*7,vy:-Math.random()*7,l:45});
+  for(let i=0;i<22;i++)parts.push({c:skinColor().body,x:p.x+11,y:p.y+13,vx:(Math.random()-.5)*7,vy:-Math.random()*7,l:45});
   save();ui();
 }
-let newBest=false;
+let newBest=false,newUnlock=null;
 function win(){state='done';SFX.win();
   // أحسن وقت للمستوى ده
   newBest=!S.best[S.lvl]||S.t<S.best[S.lvl];if(newBest)S.best[S.lvl]=S.t;
+  // خلّصت عالم؟ افتح الحاجة اللي بعدها
+  newUnlock=null;const n=Math.min(UNLOCKS.length,Math.floor((S.lvl+1)/5));if(n>SKIN.unl){SKIN.unl=n;newUnlock=UNLOCKS[n-1];saveSkin();renderSkins()}
   save();ui()}
 function next(){
   S.cp=null;S.t=0;
@@ -504,22 +516,47 @@ function drawDoor(c,r){const x=c*T-2,y=r*T-22;
   ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(x,y+52);ctx.lineTo(x,y+16);ctx.arc(x+17,y+16,17,Math.PI,0);ctx.lineTo(x+34,y+52);ctx.fill();
   ctx.fillStyle='#3d1832';ctx.beginPath();ctx.moveTo(x+7,y+52);ctx.lineTo(x+7,y+18);ctx.arc(x+17,y+18,10,Math.PI,0);ctx.lineTo(x+27,y+52);ctx.fill();
   ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.arc(x+22,y+38,2,0,7);ctx.fill()}
+// ---- ألوان وقبعات بندق: كل عالم تخلّصه بيفتحلك حاجة ----
+const COLORS={green:{body:'#25d366',dark:'#128c4a',light:'#8af0b0',mouth:'#0d5c32'},
+  orange:{body:'#ff8c2a',dark:'#c45a0c',light:'#ffc48f',mouth:'#6e2c00'},blue:{body:'#3aa0ff',dark:'#1a64b8',light:'#9fd2ff',mouth:'#0b3566'},
+  pink:{body:'#ff5fa8',dark:'#c22f72',light:'#ffb3d6',mouth:'#6b1240'},purple:{body:'#9b6bff',dark:'#5e35c9',light:'#cfb8ff',mouth:'#2e1370'},
+  gold:{body:'#ffcc29',dark:'#c99400',light:'#fff0a8',mouth:'#6b4b00'}};
+// بالترتيب: اللي بيتفتح بعد العالم ١، ٢، ٣…
+const UNLOCKS=[['color','orange'],['hat','cap'],['color','blue'],['hat','party'],['color','pink'],['hat','cowboy'],['color','purple'],['hat','wizard'],['color','gold'],['hat','crown']];
+let SKIN={color:'green',hat:'',unl:0};
+try{const v=JSON.parse(localStorage.getItem('ardSkin')||'null');if(v&&COLORS[v.color])SKIN={color:v.color,hat:v.hat||'',unl:+v.unl||0}}catch(e){}
+// اللي لعب قبل كده ياخد اللي فتحه بالمستويات اللي عدّاها
+SKIN.unl=Math.max(SKIN.unl,Math.min(UNLOCKS.length,Math.floor((S.won?LV.length:S.lvl)/5)));
+const saveSkin=()=>{try{localStorage.setItem('ardSkin',JSON.stringify(SKIN))}catch(e){}};
+const skinColor=()=>COLORS[SKIN.color]||COLORS.green;
+function drawHat(x,y){
+  const h=SKIN.hat,cx=x+p.w/2,f=p.face;if(!h)return;
+  if(h==='cap'){ctx.fillStyle='#e4472b';ctx.beginPath();ctx.arc(cx,y+4,9,Math.PI,0);ctx.fill();ctx.fillRect(cx+f*3-(f<0?10:0),y+2,10,3)}
+  else if(h==='party'){ctx.fillStyle='#ff5fa8';ctx.beginPath();ctx.moveTo(cx-7,y+2);ctx.lineTo(cx,y-16);ctx.lineTo(cx+7,y+2);ctx.fill();
+    ctx.strokeStyle='#ffcc29';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-4,y-4);ctx.lineTo(cx+4,y-7);ctx.stroke();ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.arc(cx,y-16,3,0,7);ctx.fill()}
+  else if(h==='cowboy'){ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.ellipse(cx,y+2,15,3.5,0,0,7);ctx.fill();ctx.beginPath();ctx.roundRect(cx-7,y-9,14,11,4);ctx.fill();
+    ctx.fillStyle='#3d1832';ctx.fillRect(cx-7,y-1,14,2)}
+  else if(h==='wizard'){ctx.fillStyle='#5e35c9';ctx.beginPath();ctx.moveTo(cx-10,y+3);ctx.lineTo(cx-f*4,y-20);ctx.lineTo(cx+10,y+3);ctx.fill();
+    ctx.fillStyle='#ffcc29';ctx.font='9px sans-serif';ctx.textAlign='center';ctx.fillText('★',cx,y-3)}
+  else if(h==='crown'){ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(cx-9,y+2);ctx.lineTo(cx-9,y-8);ctx.lineTo(cx-4.5,y-3);ctx.lineTo(cx,y-10);ctx.lineTo(cx+4.5,y-3);ctx.lineTo(cx+9,y-8);ctx.lineTo(cx+9,y+2);ctx.fill();
+    ctx.fillStyle='#e4472b';ctx.beginPath();ctx.arc(cx,y-2,1.8,0,7);ctx.fill()}
+}
 function drawPlayer(){
-  const x=p.x,y=p.y,bob=p.on&&p.vx?Math.sin(p.walk/5)*1.5:0,leg=p.on&&p.vx?Math.sin(p.walk/5)*4:0;
-  ctx.fillStyle='#128c4a';ctx.fillRect(x+4+leg,y+p.h-5,5,6);ctx.fillRect(x+p.w-9-leg,y+p.h-5,5,6);
-  ctx.fillStyle='#25d366';ctx.beginPath();ctx.roundRect(x,y+bob,p.w,p.h-4,9);ctx.fill();
-  ctx.fillStyle='#8af0b0';ctx.beginPath();ctx.ellipse(x+7,y+7+bob,4,3,0,0,7);ctx.fill();
+  const x=p.x,y=p.y,bob=p.on&&p.vx?Math.sin(p.walk/5)*1.5:0,leg=p.on&&p.vx?Math.sin(p.walk/5)*4:0,K=skinColor();
+  ctx.fillStyle=K.dark;ctx.fillRect(x+4+leg,y+p.h-5,5,6);ctx.fillRect(x+p.w-9-leg,y+p.h-5,5,6);
+  ctx.fillStyle=K.body;ctx.beginPath();ctx.roundRect(x,y+bob,p.w,p.h-4,9);ctx.fill();
+  ctx.fillStyle=K.light;ctx.beginPath();ctx.ellipse(x+7,y+7+bob,4,3,0,0,7);ctx.fill();
   const ex=x+p.w/2+p.face*3;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,y+10+bob,6,0,7);ctx.fill();
   ctx.fillStyle='#3d1832';ctx.beginPath();ctx.arc(ex+p.face*2,y+10+bob,3,0,7);ctx.fill();
   // وهو بيموت: عينه X وبقه مفتوح
   if(state==='dead'){const ey=y+10+bob;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,6,0,7);ctx.fill();
     ctx.strokeStyle='#3d1832';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ex-3,ey-3);ctx.lineTo(ex+3,ey+3);ctx.moveTo(ex+3,ey-3);ctx.lineTo(ex-3,ey+3);ctx.stroke();
-    ctx.fillStyle='#0d5c32';ctx.beginPath();ctx.ellipse(x+p.w/2+p.face*2,y+19+bob,2.5,3,0,0,7);ctx.fill();return}
+    ctx.fillStyle=K.mouth;ctx.beginPath();ctx.ellipse(x+p.w/2+p.face*2,y+19+bob,2.5,3,0,0,7);ctx.fill();drawHat(x,y+bob);return}
   // مزاج بندق: كل ما يموت أكتر في المستوى، بيتعب أكتر
   const d=S.deaths[S.lvl],mood=state==='done'?-1:d>=20?3:d>=10?2:d>=5?1:0,cx=x+p.w/2,ey=y+10+bob;
   if(mood>=1){ // جفن نازل
-    ctx.fillStyle='#25d366';ctx.beginPath();ctx.rect(ex-7,ey-7,14,mood>=3?7:5);ctx.fill();
-    ctx.strokeStyle='#128c4a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ex-6,ey-7+(mood>=3?7:5));ctx.lineTo(ex+6,ey-7+(mood>=3?7:5));ctx.stroke()}
+    ctx.fillStyle=K.body;ctx.beginPath();ctx.rect(ex-7,ey-7,14,mood>=3?7:5);ctx.fill();
+    ctx.strokeStyle=K.dark;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ex-6,ey-7+(mood>=3?7:5));ctx.lineTo(ex+6,ey-7+(mood>=3?7:5));ctx.stroke()}
   if(mood>=2){ // حاجب مكشّر
     ctx.strokeStyle='#3d1832';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ex-6*p.face,ey-9);ctx.lineTo(ex+5*p.face,ey-6);ctx.stroke()}
   if(mood===2){ // نقطة عرق
@@ -527,14 +564,15 @@ function drawPlayer(){
   if(mood>=3){ // دموع
     ctx.fillStyle='#8fd3ff';const ty=(frame%30)/30*10;ctx.beginPath();ctx.ellipse(ex-p.face*2,ey+6+ty,1.6,2.4,0,0,7);ctx.fill()}
   // البق
-  ctx.strokeStyle='#0d5c32';ctx.lineWidth=1.6;ctx.beginPath();const mx=cx+p.face*2,my=y+19+bob;
-  if(mood<0){ctx.fillStyle='#0d5c32';ctx.arc(mx,my-1,3.5,0,Math.PI);ctx.fill()}       // مبسوط جداً بعد ما يعدّي
+  ctx.strokeStyle=K.mouth;ctx.lineWidth=1.6;ctx.beginPath();const mx=cx+p.face*2,my=y+19+bob;
+  if(mood<0){ctx.fillStyle=K.mouth;ctx.arc(mx,my-1,3.5,0,Math.PI);ctx.fill()}       // مبسوط جداً بعد ما يعدّي
   else if(mood===0)ctx.arc(mx,my-2,2.5,.2,Math.PI-.2);                                  // ابتسامة
   else if(mood===1){ctx.moveTo(mx-2.5,my);ctx.lineTo(mx+2.5,my)}                        // زهقان
   else if(mood===2)ctx.arc(mx,my+2,2.5,Math.PI+.3,-.3);                                 // متضايق
   else{ctx.moveTo(mx-3,my);for(let i=1;i<=6;i++)ctx.lineTo(mx-3+i,my+(i%2?-1.2:1.2))}   // منهار
   ctx.stroke();
-  ctx.strokeStyle='#ffcc29';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+p.w/2,y+bob);ctx.quadraticCurveTo(x+p.w/2-p.face*6,y-8+bob,x+p.w/2-p.face*10,y-6+bob);ctx.stroke();
+  if(!SKIN.hat){ctx.strokeStyle='#ffcc29';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+p.w/2,y+bob);ctx.quadraticCurveTo(x+p.w/2-p.face*6,y-8+bob,x+p.w/2-p.face*10,y-6+bob);ctx.stroke()}
+  drawHat(x,y+bob);
 }
 function hills(col,base,amp,k){
   ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,420);
@@ -587,7 +625,8 @@ function draw(){
   if(state==='dead'){ctx.fillStyle=TH.sky;ctx.beginPath();ctx.roundRect(200,112,560,56,16);ctx.fill();ctx.fillStyle=TH.ink;ctx.font='36px Lalezar, Cairo';ctx.fillText(msg,480,150)}
   if(state==='done'||state==='end'){
     ctx.fillStyle='rgba(61,24,50,.82)';ctx.fillRect(0,0,960,420);ctx.fillStyle='#ffcc29';ctx.font='52px Lalezar, Cairo';
-    if(state==='done'){ctx.fillText(tx('cleared',S.deaths[S.lvl]),480,160);ctx.fillStyle=newBest?'#25d366':'#fff';ctx.font='26px Lalezar, Cairo';ctx.fillText(tx('time',fmtT(S.t))+'  '+(newBest?tx('record'):tx('bestWas',fmtT(S.best[S.lvl]))),480,205);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(tx(S.lvl<LV.length-1?'nextKey':'anyKey'),480,250);ctx.fillStyle='#ffcc29';ctx.font='20px Cairo';ctx.fillText(tx('shareNudge'),480,280)}
+    if(state==='done'){ctx.fillText(tx('cleared',S.deaths[S.lvl]),480,160);ctx.fillStyle=newBest?'#25d366':'#fff';ctx.font='26px Lalezar, Cairo';ctx.fillText(tx('time',fmtT(S.t))+'  '+(newBest?tx('record'):tx('bestWas',fmtT(S.best[S.lvl]))),480,205);ctx.fillStyle='#fff';ctx.font='24px Cairo';ctx.fillText(tx(S.lvl<LV.length-1?'nextKey':'anyKey'),480,250);ctx.fillStyle='#ffcc29';ctx.font='20px Cairo';ctx.fillText(tx('shareNudge'),480,280);
+      if(newUnlock){ctx.fillStyle='#25d366';ctx.font='26px Lalezar, Cairo';ctx.fillText(tx('skNew',tx('items')[newUnlock[1]]),480,325)}}
     else{ctx.fillText(tx('gameDone'),480,180);ctx.fillStyle='#fff';ctx.font='26px Cairo';ctx.fillText(tx('gameDoneSub',S.total),480,232);ctx.fillStyle='#ffcc29';ctx.font='22px Cairo';ctx.fillText(tx('shareNudge2'),480,280)}
   }
 }
@@ -642,7 +681,19 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=tx(e.dataset.t)});
   document.querySelectorAll('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.tAria)));
   const b=$('bLang');b.textContent=isAr()?'English':'عربي';b.lang=isAr()?'en':'ar';
-  setMute(muted);$('hint').dataset.open='';ui()}
+  setMute(muted);renderSkins();$('hint').dataset.open='';ui()}
+// لوحة شكل بندق
+const HAT_ICON={'':'—',cap:'🧢',party:'🥳',cowboy:'🤠',wizard:'🧙',crown:'👑'};
+function renderSkins(){
+  const box=$('skins'),I=tx('items'),btn=(kind,id,i)=>{
+    const locked=i>=0&&i>=SKIN.unl,on=kind==='color'?SKIN.color===id:SKIN.hat===id,name=id?I[id]:tx('skNone');
+    const face=kind==='color'?'<span class="sw" style="background:'+COLORS[id].body+'"></span>':HAT_ICON[id];
+    return '<button data-kind="'+kind+'" data-id="'+id+'" aria-pressed="'+on+'" '+(locked?'disabled ':'')+'title="'+(locked?tx('skLocked',i+1):name)+'" aria-label="'+name+(locked?' — '+tx('skLocked',i+1):'')+'">'+(locked?'🔒':face)+'</button>'};
+  const idx=(k,id)=>UNLOCKS.findIndex(u=>u[0]===k&&u[1]===id);
+  box.innerHTML='<h3>'+tx('skColors')+'</h3><div class="row">'+Object.keys(COLORS).map(c=>btn('color',c,c==='green'?-1:idx('color',c))).join('')+'</div>'
+    +'<h3>'+tx('skHats')+'</h3><div class="row">'+Object.keys(HAT_ICON).map(h=>btn('hat',h,h?idx('hat',h):-1)).join('')+'</div>';
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.kind==='color')SKIN.color=b.dataset.id;else SKIN.hat=b.dataset.id;saveSkin();renderSkins();box.querySelector('[aria-pressed="true"][data-kind="'+b.dataset.kind+'"]')?.focus()})}
+$('bSkin').onclick=()=>{const box=$('skins'),open=box.hidden;box.hidden=!open;$('bSkin').setAttribute('aria-expanded',String(open));if(open)renderSkins();else cv.focus()};
 $('bLang').onclick=()=>{LANG=isAr()?'en':'ar';try{localStorage.setItem('ardLang',LANG)}catch(e){}applyLang();cv.focus()};
 applyLang();
 const start=d=>{const f=fix(d);if(f)S=f;build();requestAnimationFrame(loop)};
