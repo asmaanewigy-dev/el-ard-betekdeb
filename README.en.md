@@ -31,6 +31,7 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 - **Help:** a written hint after 5 deaths, and a second hint plus a two-second trap reveal after 10 deaths.
 - **Share your score:** a button that makes a message with your level, deaths and the game link. On phones it opens the share sheet; on computers it copies the message.
 - **Sound effects** for every trap, generated in code with no audio files.
+- **Music** for each of the 10 worlds, generated in code. It has its own button, so you can turn it off and keep the sound effects.
 
 | A rock that carries you up | Gears and ceiling spikes |
 |---|---|
