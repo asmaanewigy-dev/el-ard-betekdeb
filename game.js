@@ -65,21 +65,29 @@ const $=id=>document.getElementById(id);
 // وتمشي في الاتجاه التاني، وهكذا لحد الباب في آخر دور. الفخاخ بتتختار وتترتب بشكل مختلف في كل مستوى.
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const NAMES=['أول خطوة','الباب الخجول','السقف بيسمع','سلّم الخيانة','الامتحان','متصدّقش الباب','الممر الضيق','نص الطريق','الطريق الطويل','سقف ورا سقف','سلالم وحفر','النفق','الأبواب الكدابة','الجسر','المطر','المفترق',
- 'البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام'];
-const NAMES_EN=['First Step', 'The Shy Door', 'The Ceiling Listens', 'Stairs of Betrayal', 'The Exam', 'Don’t Trust the Door', 'The Narrow Hall', 'Halfway', 'The Long Road', 'Ceiling After Ceiling', 'Stairs and Pits', 'The Tunnel', 'Lying Doors', 'The Bridge', 'The Rain', 'The Crossroads', 'The Tower', 'Up and Down', 'The Long Stairs', 'The Second Floor', 'The Rooftop', 'Jump and Drop', 'The High Floor', 'The Windows', 'The Building', 'The Broken Lift', 'The Plateau', 'The Mountain', 'The Valley', 'The High Bridge', 'The Maze', 'Patience', 'Step by Step', 'Don’t Look Down', 'The Clouds', 'The Lighthouse', 'The Castle', 'The Staircase', 'The Wall', 'The Tree', 'The Nest', 'The Summit', 'The Descent', 'The Climb', 'The Rope', 'The Wind', 'The Cloud', 'The Falcon', 'The Night', 'The Finale'];
+ 'البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام',
+ 'الشوك الكداب','العلم الخاين','متنطّش','الترامبولين','آخر الغابة','الأسهم المقلوبة','شمال يمين','الموجة','المكبس','قاع البحر','السكر المر','الترس الجعان','المطاردة','غزل البنات','النور قطع','في الضلمة','القصر','الحرس','قبل الأخير','النهاية؟'];
+const NAMES_EN=['First Step', 'The Shy Door', 'The Ceiling Listens', 'Stairs of Betrayal', 'The Exam', 'Don’t Trust the Door', 'The Narrow Hall', 'Halfway', 'The Long Road', 'Ceiling After Ceiling', 'Stairs and Pits', 'The Tunnel', 'Lying Doors', 'The Bridge', 'The Rain', 'The Crossroads', 'The Tower', 'Up and Down', 'The Long Stairs', 'The Second Floor', 'The Rooftop', 'Jump and Drop', 'The High Floor', 'The Windows', 'The Building', 'The Broken Lift', 'The Plateau', 'The Mountain', 'The Valley', 'The High Bridge', 'The Maze', 'Patience', 'Step by Step', 'Don’t Look Down', 'The Clouds', 'The Lighthouse', 'The Castle', 'The Staircase', 'The Wall', 'The Tree', 'The Nest', 'The Summit', 'The Descent', 'The Climb', 'The Rope', 'The Wind', 'The Cloud', 'The Falcon', 'The Night', 'The Finale',
+ 'The Lying Spikes', 'The Traitor Flag', 'Don’t Jump', 'The Trampoline', 'End of the Jungle', 'Backwards Arrows', 'Left Is Right', 'The Wave', 'The Press', 'The Seabed', 'Bitter Sugar', 'The Hungry Gear', 'The Chase', 'Cotton Candy', 'Power Cut', 'In the Dark', 'The Palace', 'The Guards', 'Almost There', 'The End?'];
 // كل فخ: من أنهي مستوى بيظهر، وعرضه بالبلاط، واسمه في التلميح
 const PIECES={
   spike:[1,3,'شوك'],hidden:[1,1,'شوكة مستخبية'],pit:[1,3,'حفرة'],collapse:[1,3,'أرض بتقع'],fake:[1,2,'أرض مزيفة'],
   sink:[3,6,'صخرة بتغطس'],mover:[3,7,'صخرة ماشية فوق حفرة'],rock:[4,3,'حجر بيقع'],sawFloor:[4,5,'ترس ماشي في الأرض'],
   fdoor:[6,1,'باب مزيف'],icicle:[6,3,'شوك نازل من السقف'],delay:[8,3,'أرض بتقع بعد ما تقف عليها'],sawPop:[8,3,'ترس بيطلع من الأرض'],
   xpit:[10,3,'حفرة فوقها بلوك مخفي'],sawDrop:[10,3,'ترس نازل من السقف'],pillar:[10,1,'عمود شوك بيطلع'],
-  spikeLand:[14,6,'شوك وبعده شوكة مستخبية مكان ما هتنزل'],pitFake:[14,4,'حفرة وبعدها أرض مزيفة'],trickRock:[18,6,'صخرة بتهرب منك']
+  spikeLand:[14,6,'شوك وبعده شوكة مستخبية مكان ما هتنزل'],pitFake:[14,4,'حفرة وبعدها أرض مزيفة'],trickRock:[18,6,'صخرة بتهرب منك'],
+  // الفخاخ الجديدة (من المستوى ٥١)
+  fakeSpike:[51,3,'شوك مزيف تحت شوك حقيقي واطي'],fakeFlag:[52,1,'علم حفظ مزيف'],spring:[54,3,'بلاطة بتنطّك في شوك السقف'],
+  reverse:[56,4,'بلاطة بتعكس الأسهم قبل حفرة'],crusher:[59,2,'مكبس بينزل من السقف'],chaser:[62,3,'ترس بيجري وراك'],lightsOut:[65,2,'النور بيقطع لحد الدور اللي بعده']
 };
+const NEWP=['fakeSpike','fakeFlag','spring','reverse','crusher','chaser','lightsOut'];
 const PIECE_EN={spike:'spikes',hidden:'a hidden spike',pit:'a pit',collapse:'falling floor',fake:'fake floor',
   sink:'a sinking rock',mover:'a rock moving over a pit',rock:'a falling rock',sawFloor:'a gear moving along the floor',
   fdoor:'a fake door',icicle:'spikes falling from the ceiling',delay:'floor that falls after you stand on it',sawPop:'a gear popping out of the floor',
   xpit:'a pit with a hidden block above it',sawDrop:'a gear dropping from the ceiling',pillar:'a spike pillar shooting up',
-  spikeLand:'spikes followed by a hidden spike right where you land',pitFake:'a pit followed by fake floor',trickRock:'a rock that runs away from you'};
+  spikeLand:'spikes followed by a hidden spike right where you land',pitFake:'a pit followed by fake floor',trickRock:'a rock that runs away from you',
+  fakeSpike:'fake spikes under real low spikes',fakeFlag:'a fake checkpoint flag',spring:'a tile that launches you into ceiling spikes',
+  reverse:'a tile that flips your controls before a pit',crusher:'a press slamming down from the ceiling',chaser:'a gear that chases you',lightsOut:'the lights go out until the next floor'};
 const CLIMB_EN={stairs:'stairs',rock:'a rock that carries you up when you stand on it',lift:'a lift',moving:'stairs with a moving step',rockBack:'a rock that carries you up and drops back fast',liftDrop:'a lift that falls if you stay on it'};
 // floors: لكل دور، قايمة الفخاخ وطريقة الطلوع ← تلميحين بالعربي أو الإنجليزي
 function makeHints(floors){
@@ -95,8 +103,9 @@ function makeHints(floors){
 const CLIMB={stairs:[1,'سلم'],rock:[1,'صخرة بتطلع بيك لما تقف عليها'],lift:[3,'أسانسير'],moving:[6,'سلم فيه بلاطة ماشية'],rockBack:[12,'صخرة بتطلع بيك وترجع تنزل بسرعة'],liftDrop:[16,'أسانسير بيقع لو فضلت عليه']};
 function gen(k){
   const R=rng(k*7919+13),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),d=(k-1)/49;
-  const F=Math.min(5,2+Math.floor(d*3.2+R()*.9)),W=34+Math.floor(d*46)+ri(0,8),H=8*F+5;
-  const ops=[['#',0,0,1,H],['#',W-1,0,1,H]],late=[],fake=[],saws=[],movers=[],flags=[],floors=[];
+  // المستويات الجديدة (بعد ٥٠): لحد ٦ أدوار، والفخاخ أقرب لبعض
+  const NEW=k>50,F=Math.min(NEW?6:5,2+Math.floor(d*3.2+R()*.9)),W=Math.min(92,34+Math.floor(d*46)+ri(0,8)),H=8*F+5;
+  const ops=[['#',0,0,1,H],['#',W-1,0,1,H]],late=[],fake=[],saws=[],movers=[],flags=[],floors=[],fflags=[],revs=[],crush=[],darks=[];
   const pool=Object.keys(PIECES).filter(t=>PIECES[t][0]<=k),used={};
   const climbs=Object.keys(CLIMB).filter(t=>CLIMB[t][0]<=k);
   let door,alt=null,lastClimb='';
@@ -107,13 +116,17 @@ function gen(k){
     const X=u=>C(u)*T+15,PX=(u,w)=>span(u,w)*T,names=[];
     const hole=(u,w)=>put('.',u,gf,w,f?1:2);
     if(f>0){put('#',9,gf,W-10,1);flags.push([C(10),s])}
-    let u=f===0?4:13,last='';const uEnd=top?W-8:W-13;
+    let u=f===0?4:13,last='';const uEnd=top?W-8:W-13,fu=new Set();
     for(let tries=0;tries<80;tries++){
       // اختار فخ مختلف عن اللي قبله، ومايتكررش أكتر من مرتين في المستوى
-      let t=pool[Math.floor(R()*pool.length)];
-      if(t===last||(used[t]||0)>=2)continue;
+      let t;
+      // في المستويات الجديدة: كل دور بيبدأ بفخ من الجداد، ويفضّل اللي لسه ماظهرش في المستوى
+      if(NEW&&tries===0){const all=NEWP.filter(n=>PIECES[n][0]<=k),fr=all.filter(n=>!used[n]),src=fr.length?fr:all;t=src[Math.floor(R()*src.length)]}
+      else t=pool[Math.floor(R()*pool.length)];
+      if(t===last||(used[t]||0)>=2||(NEW&&fu.has(t)))continue;
       if(top&&(t==='sawDrop'))t='sawFloor';
-      const off=ri(1,3),b=u+off,w=PIECES[t][1];
+      // قبل الفخ الجديد مسافة زيادة، عشان ماتقعش فيه وانت نازل من نطة
+      const off=(NEW?ri(1,2):ri(1,3))+(NEWP.includes(t)?2:0),b=u+off,w=PIECES[t][1];
       if(b+w+2>uEnd)break;
       if(t==='spike'){put('^',b,s,ri(1,d>.4?3:2),1)}
       else if(t==='hidden'){put('h',b,s)}
@@ -134,7 +147,14 @@ function gen(k){
       else if(t==='pillar')saws.push({pil:1,ax:X(b),ay:gf*T,bx:X(b),by:gf*T-2*T,per:8,ph:0,r:0,trig:2.4*T,fy:gf*T});
       else if(t==='spikeLand'){put('^',b,s,2,1);put('h',b+4,s)}
       else if(t==='pitFake'){hole(b,2);put('f',b+2,gf,1,f?1:2)}
-      names.push(t);used[t]=(used[t]||0)+1;last=t;u=b+w+ri(2,4);
+      else if(t==='fakeSpike'){put('k',b,s,3,1);put('n',b,s-1,3,1)}
+      else if(t==='fakeFlag')fflags.push([C(b),s]);
+      else if(t==='spring'){put('j',b+1,gf,1,1);put('#',b,s-7,3,1);put('n',b,s-6,3,1)}
+      else if(t==='reverse'){revs.push([C(b),s]);hole(b+2,2)}
+      else if(t==='crusher'){if(top)put('#',b,s-7,2,1);crush.push({x:PX(b,2),top:(s-6)*T,floor:gf*T})}
+      else if(t==='chaser')saws.push({follow:1,ax:X(b+1),ay:(s-4)*T,bx:X(b+1),by:(s-4)*T,per:1,ph:0,r:15,trig:3.2*T,fy:gf*T,lo:(s-6)*T+16,hi:gf*T-16});
+      else if(t==='lightsOut')darks.push([C(b),s]);
+      names.push(t);used[t]=(used[t]||0)+1;fu.add(t);last=t;u=b+w+ri(2,4);
     }
     if(!top){
       // طريقة الطلوع: مختلفة عن الدور اللي قبله
@@ -148,16 +168,17 @@ function gen(k){
       names.push(h);
     }else{
       door=[C(W-4),s];
-      if(d>.4&&R()<.4){alt=[C(W-2),s];names.push('door')}
+      // آخر مستوى: الباب دايماً بيهرب
+      if(k===70||d>.4&&R()<.4){alt=[C(W-2),s];names.push('door')}
     }
     floors.push(names);
   }
   ops.push(...late);
-  return{name:NAMES[k-1],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,movers,flags,
+  return{name:NAMES[k-1],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,movers,flags,fflags,revs,crush,darks,
     // التلميحات بتتكتب باللغة اللي مختارها اللاعب وقت ما يفتحها
     get hints(){return makeHints(floors)}};
 }
-const LV=[];for(let k=1;k<=50;k++)LV.push(gen(k));
+const LV=[];for(let k=1;k<=70;k++)LV.push(gen(k));
 // ---- الصوت (متولّد بالكود، من غير ملفات) ----
 let AC=null,muted=false;
 try{muted=localStorage.getItem('ardMute')==='1'}catch(e){}
