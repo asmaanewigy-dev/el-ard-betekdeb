@@ -18,10 +18,20 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 - **50 levels** that get harder. Each level is a building of 2 to 5 floors: walk to the end of a floor, go up to the next one, walk back the other way, and the door is on the top floor.
 - **10 worlds** with their own colors, one every 5 levels.
 - **A checkpoint flag** at the start of every floor.
+- **Bonduq gets tired:** the more you die on a level, the more fed up he looks: bored, then sweating, then in tears.
+
+  ![Bonduq's moods](docs/moods.png)
+- **Bonduq's death:** X eyes, a jump into the air, a spin and a fall, with a screen shake and a red flash.
+
+  ![Bonduq dying](docs/death.png)
+- **Colors and hats for Bonduq:** every world you finish unlocks a new color or hat. Pick them from the “Bonduq’s look” button.
+
+  ![Bonduq's colors and hats](docs/skins.png)
 - **A timer and best times:** the timer runs from the start of the level and keeps going when you die. Your best time for each level is saved.
 - **Help:** a written hint after 5 deaths, and a second hint plus a two-second trap reveal after 10 deaths.
 - **Share your score:** a button that makes a message with your level, deaths and the game link. On phones it opens the share sheet; on computers it copies the message.
 - **Sound effects** for every trap, generated in code with no audio files.
+- **Music** for each of the 10 worlds, generated in code. It has its own button, so you can turn it off and keep the sound effects.
 
 | A rock that carries you up | Gears and ceiling spikes |
 |---|---|
