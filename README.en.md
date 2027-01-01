@@ -24,6 +24,9 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 - **Bonduq's death:** X eyes, a jump into the air, a spin and a fall, with a screen shake and a red flash.
 
   ![Bonduq dying](docs/death.png)
+- **Colors and hats for Bonduq:** every world you finish unlocks a new color or hat. Pick them from the “Bonduq’s look” button.
+
+  ![Bonduq's colors and hats](docs/skins.png)
 - **A timer and best times:** the timer runs from the start of the level and keeps going when you die. Your best time for each level is saved.
 - **Help:** a written hint after 5 deaths, and a second hint plus a two-second trap reveal after 10 deaths.
 - **Share your score:** a button that makes a message with your level, deaths and the game link. On phones it opens the share sheet; on computers it copies the message.
