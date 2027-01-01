@@ -200,7 +200,11 @@ const MUSIC=[
  {bpm:116,root:59,scale:[0,2,3,5,7,9,10],prog:[0,3,1,4],lead:'square',  bass:'triangle'}, // البنفسجي
  {bpm:92, root:57,scale:[0,2,3,5,7,8,10],prog:[0,5,3,4],lead:'triangle',bass:'sine'},     // الخريف: حزين شوية
  {bpm:100,root:60,scale:[0,2,4,6,7,9,11],prog:[0,1,4,2],lead:'sine',    bass:'triangle'}, // الفضا: حالم
- {bpm:128,root:62,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'square',  bass:'triangle'}  // الفجر: الختام
+ {bpm:128,root:62,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'square',  bass:'triangle'}, // الفجر
+ {bpm:112,root:57,scale:[0,2,4,7,9],     prog:[0,4,3,4],lead:'square',  bass:'triangle'}, // الغابة: طبول وخطوات
+ {bpm:88, root:55,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'sine',    bass:'sine'},     // البحر: بطيء وعايم
+ {bpm:132,root:64,scale:[0,2,4,7,9],     prog:[0,3,4,3],lead:'square',  bass:'square'},   // الحلويات: لعب عيال
+ {bpm:120,root:50,scale:[0,2,3,5,7,8,11],prog:[0,5,4,0],lead:'sawtooth',bass:'triangle'}  // القصر: الختام
 ];
 let musicOn=true;try{musicOn=localStorage.getItem('ardMusic')!=='0'}catch(e){}
 let mGain=null,mWorld=-1,mStep=0,mNext=0,mMel=null;
@@ -439,7 +443,12 @@ const THEMES=[
  {name:'البنفسجي',en:'Violet',sky:'#e8d8ff',sun:'#ffc6e0',cloud:'#f8f0ff',h1:'#c9a9f0',h2:'#a98ad8',tile:'#3a2266',inner:'#4b2f80',top:'#ff5fa8',spike:'#ffffff',ink:'#2a1650'},
  {name:'الخريف',en:'Autumn',sky:'#fde6c4',sun:'#ffcf8a',cloud:'#fff6ea',h1:'#d99a5b',h2:'#b8743c',tile:'#3b2414',inner:'#4f3220',top:'#d9541e',spike:'#fff3e2',ink:'#3b2414'},
  {name:'الفضا',en:'Space',sky:'#0b0b18',sun:'#b48cff',cloud:'#17172e',h1:'#1d1a3a',h2:'#151230',tile:'#262636',inner:'#34344a',top:'#00c8ff',spike:'#e6f7ff',ink:'#e6e6ff',stars:1},
- {name:'الفجر',en:'Dawn',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'}
+ {name:'الفجر',en:'Dawn',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'},
+ // العوالم الجديدة (٥١–٧٠)
+ {name:'الغابة',en:'Jungle',sky:'#cdeccf',sun:'#fff3b0',cloud:'#f0fff0',h1:'#6fbf73',h2:'#3f8f4a',tile:'#2a3d1c',inner:'#3a5426',top:'#8bd346',spike:'#fffbe8',ink:'#1f3314'},
+ {name:'البحر',en:'Sea',sky:'#0f4c75',sun:'#bfe9ff',cloud:'#1b6a9c',h1:'#13597f',h2:'#0d4666',tile:'#0a2a40',inner:'#123c59',top:'#3fe0d0',spike:'#e8fbff',ink:'#e8fbff',stars:1},
+ {name:'الحلويات',en:'Candy',sky:'#ffe3f1',sun:'#ffffff',cloud:'#ffffff',h1:'#ffb8d9',h2:'#ff94c6',tile:'#7a2e5a',inner:'#9a3d73',top:'#7fe0ff',spike:'#ffffff',ink:'#5a1f43'},
+ {name:'القصر',en:'Palace',sky:'#2a1a3d',sun:'#ffd86b',cloud:'#3a2757',h1:'#3b2656',h2:'#2f1e47',tile:'#1c1230',inner:'#2b1d47',top:'#ffcc29',spike:'#fff3c4',ink:'#ffe9a8',stars:1}
 ];
 let TH=THEMES[0];
 const bg=document.createElement('canvas');bg.width=960;bg.height=420;
