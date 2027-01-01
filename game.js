@@ -23,7 +23,7 @@ const STR={
   cleared:d=>'عدّيت! بعد '+num(d)+' موتة',time:t=>'الوقت: '+t,record:'🏆 رقم قياسي جديد!',bestWas:t=>'(أحسن وقت: '+t+')',
   nextKey:'اضغط Enter أو المس الشاشة للمستوى اللي بعده',anyKey:'اضغط Enter أو المس الشاشة',shareNudge:'أو اضغط «شارك نتيجتك» تحت وتحدّى صحابك',
   gameDone:'خلّصت اللعبة!',gameDoneSub:n=>'إجمالي الموتات: '+num(n)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',shareNudge2:'اضغط «شارك نتيجتك» وتحدّى صحابك',
-  diePillar:'عمود الشوك طلعلك!',dieSaw:'الترس ماسابكش!',dieDoor:'ده باب مزيف يا ذكي!',
+  diePillar:'عمود الشوك طلعلك!',dieSaw:'الترس ماسابكش!',dieDoor:'ده باب مزيف يا ذكي!',dieFlag:'العلم ده كان كداب!',dieCeil:'شوك السقف كان مستنيك!',dieCrush:'المكبس فرمك!',dieChase:'الترس لحقك!',revMsg:'الأسهم اتعكست!',darkMsg:'النور قطع!',
   taunts:['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'],
   shareEnd:(L,d)=>'خلّصت الـ '+num(L)+' مستوى في «الأرض بتكدب» بـ '+num(d)+' موتة بس 😈',
   shareDone:(n,d,t,rec)=>'عدّيت المستوى '+num(n)+' في «الأرض بتكدب» بعد '+num(d)+' موتة، في '+t+(rec?' 🏆':'')+' 😈',
@@ -45,7 +45,7 @@ const STR={
   cleared:d=>'Cleared! After '+d+(d===1?' death':' deaths'),time:t=>'Time: '+t,record:'🏆 New record!',bestWas:t=>'(Best: '+t+')',
   nextKey:'Press Enter or tap the screen for the next level',anyKey:'Press Enter or tap the screen',shareNudge:'Or press “Share your score” below and challenge your friends',
   gameDone:'You beat the game!',gameDoneSub:n=>'Total deaths: '+n+'. The ground lied a lot… but you were smarter.',shareNudge2:'Press “Share your score” and challenge your friends',
-  diePillar:'The spike pillar got you!',dieSaw:'The gear got you!',dieDoor:'That’s a fake door, genius!',
+  diePillar:'The spike pillar got you!',dieSaw:'The gear got you!',dieDoor:'That’s a fake door, genius!',dieFlag:'That flag was lying!',dieCeil:'The ceiling spikes were waiting!',dieCrush:'The press flattened you!',dieChase:'The gear caught you!',revMsg:'Controls flipped!',darkMsg:'Lights out!',
   taunts:['What? Didn’t see that coming?','The ground lies… we told you.','Again?','Don’t worry, we all fell here.','Focus, that trap was obvious.','Bonduq is upset with you.','Memory, my friend!'],
   shareEnd:(L,d)=>'I beat all '+L+' levels of “The Ground Lies” with only '+d+(d===1?' death':' deaths')+' 😈',
   shareDone:(n,d,t,rec)=>'I cleared level '+n+' of “The Ground Lies” after '+d+(d===1?' death':' deaths')+', in '+t+(rec?' 🏆':'')+' 😈',
@@ -177,6 +177,7 @@ function noise(dur,vol=.2,freq=800,delay=0){
 const SFX={
   jump:()=>tone(300,620,.12,'square',.06),
   die:()=>{tone(420,55,.45,'sawtooth',.12);noise(.25,.15,900)},
+  spring:()=>{tone(220,880,.22,'square',.07)},
   crumble:()=>{noise(.4,.2,450);tone(140,70,.3,'triangle',.08)},
   spike:()=>{tone(1400,500,.07,'triangle',.12);noise(.06,.1,3000)},
   rock:()=>tone(220,90,.35,'sawtooth',.06),
@@ -246,7 +247,7 @@ const fresh=()=>({v:3,lvl:0,t:0,best:Array(LV.length).fill(0),deaths:Array(LV.le
 const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;if(typeof s.t!=='number')s.t=0;if(!Array.isArray(s.best))s.best=[];while(s.best.length<LV.length)s.best.push(0);if(s.v!==3){s.cp=null;s.v=3}while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl<LV.length-1){s.won=false;s.lvl++}return s};
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');const f=fix(s);if(f)S=f}catch(e){}
-let vList=[],SW=[],MV=[],delayT=new Map(),tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0,shake=0,redFlash=0;
+let vList=[],SW=[],MV=[],delayT=new Map(),tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0,shake=0,redFlash=0,CR=[],FF=[],REV=[],DK=[],dark=0,darkT=0,sprung=new Set(),trig=new Set();
 
 function build(){
   const L=LV[S.lvl];W=L.w||32;H=L.h||14;TH=THEMES[Math.floor(S.lvl/5)%THEMES.length];paintBg();camX=0;camY=H*T-VH;
@@ -259,7 +260,8 @@ function build(){
   g.forEach((row,r)=>row.forEach((t,c)=>{if(t==='c')cList.push([c,r]);if(t==='h')hList.push([c,r]);if(t==='B')bList.push([c,r]);if(t==='v')vList.push([c,r])}));
   popped=new Set();shown=new Set();ents=[];parts=[];
   door={c:L.door[0],r:L.door[1]};doorMoved=false;
-  p={x:L.start[0]*T+4,y:L.start[1]*T+4,w:22,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,walk:0};
+  p={x:L.start[0]*T+4,y:L.start[1]*T+4,w:22,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,walk:0,rev:0,spr:0};
+  CR=(L.crush||[]).map(o=>({...o,y:o.top+10,st:0,t:0,vy:0}));FF=L.fflags||[];REV=L.revs||[];DK=L.darks||[];dark=0;darkT=0;sprung=new Set();trig=new Set();
   if(S.cp&&S.cp.lvl===S.lvl){p.x=S.cp.c*T+4;p.y=S.cp.r*T+4;camX=Math.max(0,Math.min(W*T-VW,p.x-VW*.4));camY=Math.max(0,Math.min(H*T-VH,p.y-VH*.55))}
   SW=(L.saws||[]).map(o=>({...o,x:o.ax,y:o.ay,act:!o.trig,t0:0,a:0}));tL=0;
   MV=(L.movers||[]).map(o=>({...o,ax:o.ax??o.x,ay:o.ay??o.y,x:o.ax??o.x,y:o.ay??o.y,st:0,t:0}));p.plat=null;delayT=new Map();
@@ -269,7 +271,7 @@ function build(){
 function save(){try{localStorage.setItem('ardSave',JSON.stringify(S))}catch(e){}}
 
 // ---- التصادم ----
-const solidT=t=>t==='#'||t==='c'||t==='x'||t==='B'||t==='d';
+const solidT=t=>t==='#'||t==='c'||t==='x'||t==='B'||t==='d'||t==='j';
 function solid(c,r){if(c<0||c>=W)return true;if(r<0||r>=H)return false;return solidT(g[r][c])}
 function hitTiles(o,cb){const c0=Math.floor(o.x/T),c1=Math.floor((o.x+o.w-.01)/T),r0=Math.floor(o.y/T),r1=Math.floor((o.y+o.h-.01)/T);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(solid(c,r)){cb(c,r);return true}return false}
@@ -334,14 +336,16 @@ function step(){
   if(state!=='play')return;
 
   const acc=p.on?.9:.6,max=3.3;
-  if(K.l&&!K.r){p.vx=Math.max(p.vx-acc,-max);p.face=-1}
-  else if(K.r&&!K.l){p.vx=Math.min(p.vx+acc,max);p.face=1}
+  // بلاطة العكس: شمال بقى يمين ويمين بقى شمال لفترة
+  const kl=p.rev>0?K.r:K.l,kr=p.rev>0?K.l:K.r;if(p.rev>0)p.rev--;if(p.spr>0)p.spr--;if(darkT>0)darkT--;
+  if(kl&&!kr){p.vx=Math.max(p.vx-acc,-max);p.face=-1}
+  else if(kr&&!kl){p.vx=Math.min(p.vx+acc,max);p.face=1}
   else p.vx*=p.on?.6:.9;
   if(Math.abs(p.vx)<.05)p.vx=0;
   if(p.on)p.coy=6;else if(p.coy>0)p.coy--;
   if(p.buf>0)p.buf--;
   if(p.buf>0&&p.coy>0){p.vy=-9.5;p.buf=0;p.coy=0;p.on=false;SFX.jump()}
-  if(!K.j&&p.vy<-3)p.vy+=.6;
+  if(!K.j&&p.vy<-3&&!p.spr)p.vy+=.6;
   p.vy=Math.min(p.vy+.5,12);
 
   // الصخور والبلاطات اللي بتتحرك
@@ -363,6 +367,11 @@ function step(){
   // أرض بتقع بعد ما تقف عليها بشوية
   if(p.on&&!p.plat){const r=Math.round(feet/T);for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++)if(g[r]?.[c]==='d'&&!delayT.has(c+','+r))delayT.set(c+','+r,tL)}
   for(const [key,t0] of delayT)if(tL-t0===24){const [c,r]=key.split(',').map(Number);if(g[r][c]==='d'){g[r][c]='.';if(g[r+1]?.[c]==='f')g[r+1][c]='.';ents.push({k:'c',x:c*T,y:r*T,vy:0});SFX.crumble()}}
+  // بلاطة بتنطّك لفوق (شكلها أرض عادية)
+  if(p.on&&!p.plat){const r=Math.round(feet/T);for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++)if(g[r]?.[c]==='j'){p.vy=-17;p.on=false;p.spr=40;sprung.add(c+','+r);SFX.spring();break}}
+  // بلاطة العكس، والنور اللي بيقطع
+  for(const [c,r] of REV){const key='r'+c+','+r;if(!trig.has(key)&&Math.abs(cx-(c*T+15))<15&&Math.abs(feet-(r+1)*T)<6){trig.add(key);p.rev=150;SFX.door()}}
+  for(const [c,r] of DK){const key='d'+c+','+r;if(!trig.has(key)&&Math.abs(cx-(c*T+15))<15&&Math.abs(feet-(r+1)*T)<10){trig.add(key);dark=1;darkT=70;SFX.bonk()}}
   // شوك نازل من السقف
   for(const [c,r] of vList)if(g[r][c]==='v'&&Math.abs(cx-(c*T+15))<26&&p.y>r*T&&p.y<r*T+8*T){g[r][c]='.';ents.push({k:'V',x:c*T,y:r*T,vy:0});SFX.spike()}
   // شوك مستخبي
@@ -376,22 +385,39 @@ function step(){
   // التروس
   tL++;
   for(const o of SW){
+    // ترس بيصحى ويجري وراك ٥ ثواني، وبعدين بيتعب ويقع
+    if(o.follow){
+      if(!o.act&&!o.done&&Math.abs(cx-o.ax)<o.trig&&Math.abs(feet-o.fy)<40){o.act=true;o.t0=tL;SFX.saw()}
+      if(o.act){const life=tL-o.t0;
+        if(life<300){const dx=cx-o.x,dy=p.y+13-o.y,dd=Math.hypot(dx,dy)||1,sp=Math.min(1.9,.5+life*.02);o.x+=dx/dd*sp;o.y=Math.max(o.lo,Math.min(o.hi,o.y+dy/dd*sp))}
+        else{o.y+=6;if(o.y>H*T+40){o.act=false;o.done=1}}}
+      o.a+=o.act?.35:.04;continue}
     if(!o.act&&(!o.pil||tL-o.t0>140||!o.t0)&&Math.abs(cx-o.ax)<o.trig&&Math.abs(feet-o.fy)<40){o.act=true;o.t0=tL;SFX.saw()}
     if(o.pil&&o.act&&tL-o.t0>110){o.act=false}
     const k=!o.act?0:o.pil?Math.min(1,(tL-o.t0)/o.per,Math.max(0,(110-(tL-o.t0))/20)):o.trig?Math.min(1,(tL-o.t0)/o.per):.5-.5*Math.cos(2*Math.PI*(tL/o.per+o.ph));
     o.x=o.ax+(o.bx-o.ax)*k;o.y=o.ay+(o.by-o.ay)*k;o.a+=.25;
   }
+  // المكبس: بينزل لما تقرّب، يقعد شوية، ويطلع بالراحة
+  for(const o of CR){
+    if(o.st===0){if(Math.abs(cx-(o.x+T))<2.3*T&&feet<=o.floor+2&&feet>o.top){o.st=1;o.vy=0;SFX.saw()}}
+    else if(o.st===1){o.vy=Math.min(o.vy+1.5,18);o.y+=o.vy;if(o.y>=o.floor){o.y=o.floor;o.st=2;o.t=0;shake=Math.max(shake,6);SFX.thud()}}
+    else if(o.st===2){if(++o.t>40)o.st=3}
+    else if(o.st===3){o.y-=2;if(o.y<=o.top+10){o.y=o.top+10;o.st=4;o.t=0}}
+    else if(++o.t>30)o.st=0}
   // علم الحفظ: لما توصل أول الدور، لو مُت بترجع هنا
-  for(const [fc,fr] of (L.flags||[]))if(!(S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr)&&Math.abs(cx-(fc*T+15))<20&&Math.abs(feet-(fr+1)*T)<6){S.cp={lvl:S.lvl,c:fc,r:fr};save();SFX.flag()}
+  for(const [fc,fr] of (L.flags||[]))if(!(S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr)&&Math.abs(cx-(fc*T+15))<20&&Math.abs(feet-(fr+1)*T)<6){S.cp={lvl:S.lvl,c:fc,r:fr};dark=0;save();SFX.flag()}
 
   // الموت
   if(p.y>H*T+20)return die();
-  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2=tx('diePillar');return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2=tx('dieSaw');return die()}}
+  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2=tx('diePillar');return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2=tx(o.follow?'dieChase':'dieSaw');return die()}}
   for(let r=Math.floor(p.y/T);r<=Math.floor((feet-1)/T);r++)for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++){
     const t=g[r]?.[c];
     if((t==='^'||(t==='h'&&popped.has(c+','+r)))&&feet>r*T+14&&p.x+p.w>c*T+4&&p.x<c*T+T-4)return die();
+    if(t==='n'&&p.y<r*T+17&&p.x+p.w>c*T+4&&p.x<c*T+T-4){msg2=tx('dieCeil');return die()}
   }
   for(const e of ents)if((e.k==='B'||e.k==='V')&&e.vy>0&&p.x+p.w>e.x+3&&p.x<e.x+T-3&&p.y<e.y+T-2&&feet>e.y+4)return die();
+  for(const o of CR)if((o.st===1||o.st===2)&&p.x+p.w>o.x+3&&p.x<o.x+2*T-3&&p.y<o.y+10&&feet>o.top){msg2=tx('dieCrush');return die()}
+  for(const [fc,fr] of FF)if(Math.abs(cx-(fc*T+15))<14&&Math.abs(feet-(fr+1)*T)<8){msg2=tx('dieFlag');return die()}
   for(const [fc,fr] of (L.fake||[]))if(Math.abs(cx-(fc*T+15))<12&&Math.abs(feet-(fr+1)*T)<6){msg2=tx('dieDoor');return die()}
   // الفوز
   if(Math.abs(cx-(door.c*T+15))<12&&Math.abs(feet-(door.r+1)*T)<6)win();
@@ -556,7 +582,15 @@ function draw(){
   const sh=shake/2.5;ctx.save();ctx.translate(-Math.round(camX)+(Math.random()-.5)*sh,-Math.round(camY)+(Math.random()-.5)*sh);
   const c0=Math.max(0,Math.floor(camX/T)-1),c1=Math.min(W,c0+VW/T+3);
   const r0=Math.max(0,Math.floor(camY/T)-1),r1=Math.min(H,r0+VH/T+3);
-  for(const o of SW)if(o.pil)pillar(o.x,o.y,o.ay);else gear(o.x,o.y,o.r,o.a);
+  for(const o of SW){if(o.pil)pillar(o.x,o.y,o.ay);else gear(o.x,o.y,o.r,o.a);
+    // الترس اللي بيجري وراك ليه عينين: نايمة لحد ما يصحى
+    if(o.follow&&!o.done){const lx=Math.sign(p.x+p.w/2-o.x)*1.5;for(const e of[-5,5]){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(o.x+e,o.y-1,3.6,0,7);ctx.fill();
+      if(o.act){ctx.fillStyle='#e42b2b';ctx.beginPath();ctx.arc(o.x+e+lx,o.y-1,2,0,7);ctx.fill()}else{ctx.fillStyle='#8a96a3';ctx.fillRect(o.x+e-4,o.y-3,8,3)}}}}
+  for(const o of CR){const h=o.y-o.top;ctx.fillStyle=TH.tile;ctx.fillRect(o.x,o.top,2*T,h);ctx.fillStyle=TH.inner;ctx.fillRect(o.x+4,o.top,2*T-8,Math.max(0,h-6));
+    ctx.fillStyle=TH.spike;ctx.beginPath();for(let i=0;i<6;i++){ctx.moveTo(o.x+i*10,o.y);ctx.lineTo(o.x+i*10+5,o.y+11);ctx.lineTo(o.x+i*10+10,o.y)}ctx.fill()}
+  for(const [fc,fr] of FF){const x=fc*T+12,y=(fr+1)*T;ctx.fillStyle=TH.ink;ctx.fillRect(x,y-34,3,34);ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(x+3,y-34);ctx.lineTo(x+20,y-28);ctx.lineTo(x+3,y-22);ctx.fill();
+    if(rv){ctx.strokeStyle='#e42b2b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-6,y-36);ctx.lineTo(x+20,y-4);ctx.moveTo(x+20,y-36);ctx.lineTo(x-6,y-4);ctx.stroke()}}
+  if(rv){ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffcc29';for(const [c,r] of REV)ctx.fillText('⇄',c*T+15,r*T+22);for(const [c,r] of DK)ctx.fillText('💡',c*T+15,r*T+22)}
   for(const [fc,fr] of (L.flags||[])){const on=S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr,x=fc*T+12,y=(fr+1)*T;
     ctx.fillStyle=TH.ink;ctx.fillRect(x,y-34,3,34);ctx.fillStyle=on?'#25d366':'#ffcc29';ctx.beginPath();ctx.moveTo(x+3,y-34);ctx.lineTo(x+20,y-28);ctx.lineTo(x+3,y-22);ctx.fill()}
   for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){const t=g[r][c];
@@ -566,6 +600,9 @@ function draw(){
     else if(t==='v')icicle(c,r,rv?'#ffcc29':TH.spike);
     else if(t==='x'&&(shown.has(c+','+r)||rv)){tile(c,r,rv&&!shown.has(c+','+r))}
     else if(t==='^')spikes(c,r);
+    else if(t==='k'){spikes(c,r);if(rv){ctx.strokeStyle='#ffcc29';ctx.setLineDash([5,4]);ctx.lineWidth=3;ctx.strokeRect(c*T+2,r*T+10,T-4,T-12);ctx.setLineDash([])}}
+    else if(t==='n'){if(!solid(c,r-1)){ctx.fillStyle=TH.tile;ctx.fillRect(c*T,r*T,T,5)}icicle(c,r)}
+    else if(t==='j'){tile(c,r,rv);if(rv||sprung.has(c+','+r)){const x=c*T,y=r*T;ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+4,y);for(let i=1;i<=4;i++)ctx.lineTo(x+(i%2?T-4:4),y-i*3);ctx.stroke()}}
     else if(t==='h'){if(popped.has(c+','+r))spikes(c,r);else if(rv){ctx.globalAlpha=.6;spikes(c,r,'#ffcc29');ctx.globalAlpha=1}}
   }
   for(const m of MV)if(!m.gone)rockAt(m.x,m.y,m.w,m.look);
@@ -574,9 +611,14 @@ function draw(){
   for(const [fc,fr] of (L.fake||[])){drawDoor(fc,fr);if(rv){ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fc*T,fr*T-14);ctx.lineTo(fc*T+30,fr*T+24);ctx.moveTo(fc*T+30,fr*T-14);ctx.lineTo(fc*T,fr*T+24);ctx.stroke()}}
   drawDoor(door.c,door.r);
   if(state==='play'||state==='done')drawPlayer();
+  if(p.rev>0&&state==='play'){ctx.fillStyle='#9b6bff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('⇄',p.x+p.w/2,p.y-14-(SKIN.hat?14:0))}
   else if(state==='dead'&&timer>8){const cx=p.x+p.w/2,cy=p.y+p.h/2;ctx.save();ctx.translate(cx,cy);ctx.rotate(p.rot);ctx.translate(-cx,-cy);drawPlayer();ctx.restore()}
   for(const q of parts){ctx.fillStyle=q.c||'#25d366';ctx.fillRect(q.x,q.y,5,5)}
   ctx.restore();
+  // النور قطع: مافيش غير دايرة صغيرة حوالين بندق
+  if(dark&&(state==='play'||state==='dead')){const sx=p.x+p.w/2-Math.round(camX),sy=p.y+p.h/2-Math.round(camY),gr=ctx.createRadialGradient(sx,sy,35,sx,sy,115);
+    gr.addColorStop(0,'rgba(4,4,12,0)');gr.addColorStop(1,'rgba(4,4,12,.96)');ctx.fillStyle=gr;ctx.fillRect(0,0,960,420)}
+  if(state==='play'&&(darkT>0||p.rev>100)){ctx.textAlign='center';ctx.direction=isAr()?'rtl':'ltr';ctx.font='30px Lalezar, Cairo';ctx.fillStyle='#ffcc29';ctx.fillText(tx(darkT>0?'darkMsg':'revMsg'),480,70)}
   if(redFlash>0){ctx.fillStyle='rgba(228,43,43,'+(redFlash/10*.35)+')';ctx.fillRect(0,0,960,420)}
   // شريط المسافة: فاضل قد إيه على الباب
   if(W>32){let f=Math.min(1,Math.max(0,(p.x+p.w/2)/(door.c*T+15)));
