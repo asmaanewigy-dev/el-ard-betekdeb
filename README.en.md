@@ -18,6 +18,9 @@ The game is in Arabic and English: use the button at the top to switch. Browsers
 - **50 levels** that get harder. Each level is a building of 2 to 5 floors: walk to the end of a floor, go up to the next one, walk back the other way, and the door is on the top floor.
 - **10 worlds** with their own colors, one every 5 levels.
 - **A checkpoint flag** at the start of every floor.
+- **Bonduq gets tired:** the more you die on a level, the more fed up he looks: bored, then sweating, then in tears.
+
+  ![Bonduq's moods](docs/moods.png)
 - **A timer and best times:** the timer runs from the start of the level and keeps going when you die. Your best time for each level is saved.
 - **Help:** a written hint after 5 deaths, and a second hint plus a two-second trap reveal after 10 deaths.
 - **Share your score:** a button that makes a message with your level, deaths and the game link. On phones it opens the share sheet; on computers it copies the message.
