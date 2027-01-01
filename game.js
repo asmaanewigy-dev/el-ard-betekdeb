@@ -11,7 +11,7 @@ const STR={
  ar:{title:'الأرض بتكدب',tagline:'وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.',board:'ساحة اللعب',
   sLvl:'المستوى',sDeaths:'موتات المستوى',sTotal:'إجمالي',sBest:'أحسن وقت',bHint:'تلميح',bReveal:'كشف الفخاخ',bShare:'شارك نتيجتك',bRestart:'من الأول',
   muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',musicOn:'الموسيقى: شغّالة',musicOff:'الموسيقى: مقفولة',bSkin:'شكل بندق',skColors:'الألوان',skHats:'القبعات',skNone:'من غير',skLocked:w=>'🔒 يتفتح لما تخلّص عالم '+num(w),skNew:n=>'🎁 اتفتحلك: '+n+'! اضغط «شكل بندق»',
-  items:{green:'أخضر',orange:'برتقاني',blue:'أزرق',pink:'بمبي',purple:'بنفسجي',gold:'دهبي',cap:'كاب',party:'طرطور',cowboy:'قبعة كاوبوي',wizard:'قبعة ساحر',crown:'تاج'},copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
+  items:{green:'أخضر',orange:'برتقاني',blue:'أزرق',pink:'بمبي',purple:'بنفسجي',gold:'دهبي',cap:'كاب',party:'طرطور',cowboy:'قبعة كاوبوي',wizard:'قبعة ساحر',crown:'تاج',teal:'تركواز',red:'أحمر',tarboosh:'طربوش',halo:'هالة'},copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
   hControlsT:'التحكم',hControls:'<kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.',
   hMemoryT:'الذاكرة',hMemory:'مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.',
   hFloorsT:'التروس والأدوار',hFloors:'كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.',
@@ -33,7 +33,7 @@ const STR={
  en:{title:'The Ground Lies',tagline:'Get Bonduq to the door. Everything looks safe… until you step on it. Remember the traps and use your head.',board:'Game board',
   sLvl:'Level',sDeaths:'Level deaths',sTotal:'Total',sBest:'Best time',bHint:'Hint',bReveal:'Reveal traps',bShare:'Share your score',bRestart:'Start over',
   muteOn:'Sound: on',muteOff:'Sound: off',musicOn:'Music: on',musicOff:'Music: off',bSkin:'Bonduq’s look',skColors:'Colors',skHats:'Hats',skNone:'None',skLocked:w=>'🔒 Unlocks after world '+w,skNew:n=>'🎁 Unlocked: '+n+'! Press “Bonduq’s look”',
-  items:{green:'Green',orange:'Orange',blue:'Blue',pink:'Pink',purple:'Purple',gold:'Gold',cap:'Cap',party:'Party hat',cowboy:'Cowboy hat',wizard:'Wizard hat',crown:'Crown'},copied:'Copied ✓',copyFail:'Couldn’t copy',
+  items:{green:'Green',orange:'Orange',blue:'Blue',pink:'Pink',purple:'Purple',gold:'Gold',cap:'Cap',party:'Party hat',cowboy:'Cowboy hat',wizard:'Wizard hat',crown:'Crown',teal:'Teal',red:'Red',tarboosh:'Tarboosh',halo:'Halo'},copied:'Copied ✓',copyFail:'Couldn’t copy',
   hControlsT:'Controls',hControls:'<kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Space</kbd> or <kbd>↑</kbd> to jump, <kbd>R</kbd> restarts the level, <kbd>M</kbd> turns sound on or off. On phones, use the buttons.',
   hMemoryT:'Memory',hMemory:'No marks, no traces. The traps stay in the same place, so you have to remember them.',
   hFloorsT:'Gears and floors',hFloors:'Every level is a building: walk to the end of the floor, then go up by stairs, a lift or a rock that carries you. Gears come out of the walls, ceiling and floor. The flag at the start of each floor saves your spot, and <kbd>R</kbd> takes you back to the start of the level.',
@@ -531,9 +531,10 @@ function drawDoor(c,r){const x=c*T-2,y=r*T-22;
 const COLORS={green:{body:'#25d366',dark:'#128c4a',light:'#8af0b0',mouth:'#0d5c32'},
   orange:{body:'#ff8c2a',dark:'#c45a0c',light:'#ffc48f',mouth:'#6e2c00'},blue:{body:'#3aa0ff',dark:'#1a64b8',light:'#9fd2ff',mouth:'#0b3566'},
   pink:{body:'#ff5fa8',dark:'#c22f72',light:'#ffb3d6',mouth:'#6b1240'},purple:{body:'#9b6bff',dark:'#5e35c9',light:'#cfb8ff',mouth:'#2e1370'},
-  gold:{body:'#ffcc29',dark:'#c99400',light:'#fff0a8',mouth:'#6b4b00'}};
+  gold:{body:'#ffcc29',dark:'#c99400',light:'#fff0a8',mouth:'#6b4b00'},
+  teal:{body:'#19c3b3',dark:'#0b7f75',light:'#8ff0e6',mouth:'#063f3a'},red:{body:'#ff4d4d',dark:'#b81f1f',light:'#ffb0b0',mouth:'#5c0b0b'}};
 // بالترتيب: اللي بيتفتح بعد العالم ١، ٢، ٣…
-const UNLOCKS=[['color','orange'],['hat','cap'],['color','blue'],['hat','party'],['color','pink'],['hat','cowboy'],['color','purple'],['hat','wizard'],['color','gold'],['hat','crown']];
+const UNLOCKS=[['color','orange'],['hat','cap'],['color','blue'],['hat','party'],['color','pink'],['hat','cowboy'],['color','purple'],['hat','wizard'],['color','gold'],['hat','crown'],['color','teal'],['hat','tarboosh'],['color','red'],['hat','halo']];
 let SKIN={color:'green',hat:'',unl:0};
 try{const v=JSON.parse(localStorage.getItem('ardSkin')||'null');if(v&&COLORS[v.color])SKIN={color:v.color,hat:v.hat||'',unl:+v.unl||0}}catch(e){}
 // اللي لعب قبل كده ياخد اللي فتحه بالمستويات اللي عدّاها
@@ -551,6 +552,9 @@ function drawHat(x,y){
     ctx.fillStyle='#ffcc29';ctx.font='9px sans-serif';ctx.textAlign='center';ctx.fillText('★',cx,y-3)}
   else if(h==='crown'){ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(cx-9,y+2);ctx.lineTo(cx-9,y-8);ctx.lineTo(cx-4.5,y-3);ctx.lineTo(cx,y-10);ctx.lineTo(cx+4.5,y-3);ctx.lineTo(cx+9,y-8);ctx.lineTo(cx+9,y+2);ctx.fill();
     ctx.fillStyle='#e4472b';ctx.beginPath();ctx.arc(cx,y-2,1.8,0,7);ctx.fill()}
+  else if(h==='tarboosh'){ctx.fillStyle='#c8102e';ctx.beginPath();ctx.moveTo(cx-8,y+2);ctx.lineTo(cx-6,y-11);ctx.lineTo(cx+6,y-11);ctx.lineTo(cx+8,y+2);ctx.fill();
+    ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,y-11);ctx.quadraticCurveTo(cx-f*7,y-10,cx-f*8,y-2);ctx.stroke()}
+  else if(h==='halo'){ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,y-9,9,3,0,0,7);ctx.stroke()}
 }
 function drawPlayer(){
   const x=p.x,y=p.y,bob=p.on&&p.vx?Math.sin(p.walk/5)*1.5:0,leg=p.on&&p.vx?Math.sin(p.walk/5)*4:0,K=skinColor();
@@ -711,7 +715,7 @@ function applyLang(){
   const b=$('bLang');b.textContent=isAr()?'English':'عربي';b.lang=isAr()?'en':'ar';
   setMute(muted);setMusic(musicOn);renderSkins();$('hint').dataset.open='';ui()}
 // لوحة شكل بندق
-const HAT_ICON={'':'—',cap:'🧢',party:'🥳',cowboy:'🤠',wizard:'🧙',crown:'👑'};
+const HAT_ICON={'':'—',cap:'🧢',party:'🥳',cowboy:'🤠',wizard:'🧙',crown:'👑',tarboosh:'🎩',halo:'😇'};
 function renderSkins(){
   const box=$('skins'),I=tx('items'),btn=(kind,id,i)=>{
     const locked=i>=0&&i>=SKIN.unl,on=kind==='color'?SKIN.color===id:SKIN.hat===id,name=id?I[id]:tx('skNone');
