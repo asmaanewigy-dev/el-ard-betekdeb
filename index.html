@@ -72,6 +72,7 @@ kbd{font:700 13px Cairo,sans-serif;background:#fff;color:var(--plum);border-radi
   <div class="btns">
     <button id="bHint" data-t="bHint" disabled>تلميح</button>
     <button id="bReveal" data-t="bReveal" disabled>كشف الفخاخ</button>
+    <button id="bMusic"></button>
     <button id="bMute">الصوت: شغّال</button>
     <button id="bSkin" data-t="bSkin" aria-expanded="false" aria-controls="skins">شكل بندق</button>
     <button id="bShare" data-t="bShare">شارك نتيجتك</button>
@@ -101,7 +102,7 @@ const num=n=>isAr()?ar(n):String(n);
 const STR={
  ar:{title:'الأرض بتكدب',tagline:'وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.',board:'ساحة اللعب',
   sLvl:'المستوى',sDeaths:'موتات المستوى',sTotal:'إجمالي',sBest:'أحسن وقت',bHint:'تلميح',bReveal:'كشف الفخاخ',bShare:'شارك نتيجتك',bRestart:'من الأول',
-  muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',bSkin:'شكل بندق',skColors:'الألوان',skHats:'القبعات',skNone:'من غير',skLocked:w=>'🔒 يتفتح لما تخلّص عالم '+num(w),skNew:n=>'🎁 اتفتحلك: '+n+'! اضغط «شكل بندق»',
+  muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',musicOn:'الموسيقى: شغّالة',musicOff:'الموسيقى: مقفولة',bSkin:'شكل بندق',skColors:'الألوان',skHats:'القبعات',skNone:'من غير',skLocked:w=>'🔒 يتفتح لما تخلّص عالم '+num(w),skNew:n=>'🎁 اتفتحلك: '+n+'! اضغط «شكل بندق»',
   items:{green:'أخضر',orange:'برتقاني',blue:'أزرق',pink:'بمبي',purple:'بنفسجي',gold:'دهبي',cap:'كاب',party:'طرطور',cowboy:'قبعة كاوبوي',wizard:'قبعة ساحر',crown:'تاج'},copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
   hControlsT:'التحكم',hControls:'<kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.',
   hMemoryT:'الذاكرة',hMemory:'مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.',
@@ -123,7 +124,7 @@ const STR={
   ask:(u,n)=>'لسه مش عارف تعدّي؟ <a href="'+u+'" target="_blank" rel="noopener">اسأل هنا</a>، واكتب رقم المستوى ('+num(n)+').'},
  en:{title:'The Ground Lies',tagline:'Get Bonduq to the door. Everything looks safe… until you step on it. Remember the traps and use your head.',board:'Game board',
   sLvl:'Level',sDeaths:'Level deaths',sTotal:'Total',sBest:'Best time',bHint:'Hint',bReveal:'Reveal traps',bShare:'Share your score',bRestart:'Start over',
-  muteOn:'Sound: on',muteOff:'Sound: off',bSkin:'Bonduq’s look',skColors:'Colors',skHats:'Hats',skNone:'None',skLocked:w=>'🔒 Unlocks after world '+w,skNew:n=>'🎁 Unlocked: '+n+'! Press “Bonduq’s look”',
+  muteOn:'Sound: on',muteOff:'Sound: off',musicOn:'Music: on',musicOff:'Music: off',bSkin:'Bonduq’s look',skColors:'Colors',skHats:'Hats',skNone:'None',skLocked:w=>'🔒 Unlocks after world '+w,skNew:n=>'🎁 Unlocked: '+n+'! Press “Bonduq’s look”',
   items:{green:'Green',orange:'Orange',blue:'Blue',pink:'Pink',purple:'Purple',gold:'Gold',cap:'Cap',party:'Party hat',cowboy:'Cowboy hat',wizard:'Wizard hat',crown:'Crown'},copied:'Copied ✓',copyFail:'Couldn’t copy',
   hControlsT:'Controls',hControls:'<kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Space</kbd> or <kbd>↑</kbd> to jump, <kbd>R</kbd> restarts the level, <kbd>M</kbd> turns sound on or off. On phones, use the buttons.',
   hMemoryT:'Memory',hMemory:'No marks, no traces. The traps stay in the same place, so you have to remember them.',
@@ -279,6 +280,52 @@ const SFX={
   fake:()=>[0,.13,.26,.39].forEach((d,i)=>tone(340-i*30,240-i*30,.1,'square',.07,d)),
   win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f*1.01,.16,'square',.07,i*.1))
 };
+// ---- الموسيقى: لحن لكل عالم، متولّد بالكود ----
+// كل عالم: سرعة، ونغمة الأساس، والسلم، وتتابع الكوردات، وشكل الموجة
+const MUSIC=[
+ {bpm:96, root:57,scale:[0,2,4,7,9],     prog:[0,3,4,2],lead:'triangle',bass:'sine'},     // الغروب: هادي ودافي
+ {bpm:122,root:60,scale:[0,2,4,5,7,9,11],prog:[0,4,5,3],lead:'square',  bass:'triangle'}, // النهار: مبهج
+ {bpm:104,root:62,scale:[0,1,4,5,7,8,10],prog:[0,1,0,6],lead:'sawtooth',bass:'triangle'}, // الصحرا: مقام حجاز
+ {bpm:84, root:55,scale:[0,2,3,7,8],     prog:[0,3,4,0],lead:'sine',    bass:'sine'},     // الليل: هادي وغامض
+ {bpm:110,root:64,scale:[0,2,4,7,9],     prog:[0,2,3,4],lead:'triangle',bass:'sine'},     // التلج: خفيف
+ {bpm:138,root:52,scale:[0,1,3,5,7,8,10],prog:[0,1,5,4],lead:'sawtooth',bass:'square'},   // البركان: سريع وتقيل
+ {bpm:116,root:59,scale:[0,2,3,5,7,9,10],prog:[0,3,1,4],lead:'square',  bass:'triangle'}, // البنفسجي
+ {bpm:92, root:57,scale:[0,2,3,5,7,8,10],prog:[0,5,3,4],lead:'triangle',bass:'sine'},     // الخريف: حزين شوية
+ {bpm:100,root:60,scale:[0,2,4,6,7,9,11],prog:[0,1,4,2],lead:'sine',    bass:'triangle'}, // الفضا: حالم
+ {bpm:128,root:62,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'square',  bass:'triangle'}  // الفجر: الختام
+];
+let musicOn=true;try{musicOn=localStorage.getItem('ardMusic')!=='0'}catch(e){}
+let mGain=null,mWorld=-1,mStep=0,mNext=0,mMel=null;
+const hz=n=>440*2**((n-69)/12);
+function mNote(n,t,dur,type,vol){
+  const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=hz(n);
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+.01);v.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(v).connect(mGain);o.start(t);o.stop(t+dur+.02)}
+function mHat(t){const n=Math.floor(AC.sampleRate*.03),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;f.type='highpass';f.frequency.value=6000;v.gain.setValueAtTime(.025,t);v.gain.exponentialRampToValueAtTime(.001,t+.03);s.connect(f).connect(v).connect(mGain);s.start(t)}
+// لحن ثابت لكل عالم: ٤ مازورات، ٨ نوتات في كل مازورة
+function makeMelody(w){const R=rng(w*1013+7),M=MUSIC[w],L=M.scale.length,out=[];let deg=2;
+  for(let i=0;i<32;i++){if(R()<(i%2?.45:.2)){out.push(null);continue}deg=Math.max(0,Math.min(L*2-1,deg+Math.floor(R()*5)-2));out.push(deg)}return out}
+const deg2n=(M,d)=>M.root+12*Math.floor(d/M.scale.length)+M.scale[((d%M.scale.length)+M.scale.length)%M.scale.length];
+function musicTick(){
+  if(!AC||AC.state!=='running')return;
+  if(!mGain){mGain=AC.createGain();mGain.gain.value=1;mGain.connect(AC.destination)}
+  if(muted||!musicOn){mNext=0;return}
+  const w=Math.floor(S.lvl/5)%MUSIC.length,M=MUSIC[w],st=30/M.bpm;
+  if(w!==mWorld){mWorld=w;mStep=0;mMel=makeMelody(w);mNext=0}
+  if(mNext<AC.currentTime)mNext=AC.currentTime+.05;
+  while(mNext<AC.currentTime+.2){
+    const i=mStep%32,bar=Math.floor(i/8),ch=M.prog[bar],t=mNext;
+    if(i%4===0)mNote(deg2n(M,ch)-24,t,st*3.5,M.bass,.09);          // الباص
+    if(i%8===4)mNote(deg2n(M,ch+2)-12,t,st*1.5,'triangle',.03);     // نوتة من الكورد
+    if(mMel[i]!==null)mNote(deg2n(M,mMel[i]+ch),t,st*.9,M.lead,M.lead==='sine'?.05:.025); // اللحن
+    if(i%2)mHat(t);
+    mNext+=st;mStep++}
+}
+setInterval(musicTick,50);
+// الموسيقى بتوطى لما بندق يموت وترجع تاني
+function musicDuck(){if(!mGain||!AC)return;const t=AC.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setTargetAtTime(.25,t,.05);mGain.gain.setTargetAtTime(1,t+.9,.3)}
+function setMusic(m){musicOn=m;try{localStorage.setItem('ardMusic',m?'1':'0')}catch(e){}$('bMusic').textContent=tx(m?'musicOn':'musicOff');$('bMusic').setAttribute('aria-pressed',String(!m))}
 function setMute(m){muted=m;try{localStorage.setItem('ardMute',m?'1':'0')}catch(e){}$('bMute').textContent=tx(m?'muteOff':'muteOn');$('bMute').setAttribute('aria-pressed',String(m))}
 
 
@@ -343,7 +390,7 @@ function die(){
   state='dead';timer=55;
   // بندق بيتنطر لفوق ويلف ويقع، والشاشة بتتهز وتنوّر أحمر
   p.dvx=-p.face*2.2;p.vy=-8.5;p.rot=0;shake=14;redFlash=10;
-  msg2?SFX.fake():SFX.die();
+  msg2?SFX.fake():SFX.die();musicDuck();
   S.deaths[S.lvl]++;S.total++;
   S.marks[S.lvl].push([Math.round(p.x+p.w/2),Math.round(p.y+p.h/2)]);
   if(S.marks[S.lvl].length>40)S.marks[S.lvl].shift();
@@ -667,6 +714,7 @@ $('bHint').onclick=()=>{const d=S.deaths[S.lvl],L=LV[S.lvl],n=d>=10?2:1;$('hint'
   $('hint').innerHTML=L.hints.slice(0,n).map((t,i)=>'<strong>'+tx('hintN',i+1)+':</strong> '+t).join('<br>')
     +(n===2?'<br>'+tx('ask',ASK_URL,S.lvl+1):'');cv.focus()};
 $('bMute').onclick=()=>{setMute(!muted);au();cv.focus()};
+$('bMusic').onclick=()=>{setMusic(!musicOn);au();cv.focus()};
 $('bReveal').onclick=()=>{reveal=120;ui();cv.focus()};
 $('bRestart').onclick=()=>{S=fresh();$('hint').dataset.open='';save();build();cv.focus()};
 
@@ -681,7 +729,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=tx(e.dataset.t)});
   document.querySelectorAll('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',tx(e.dataset.tAria)));
   const b=$('bLang');b.textContent=isAr()?'English':'عربي';b.lang=isAr()?'en':'ar';
-  setMute(muted);renderSkins();$('hint').dataset.open='';ui()}
+  setMute(muted);setMusic(musicOn);renderSkins();$('hint').dataset.open='';ui()}
 // لوحة شكل بندق
 const HAT_ICON={'':'—',cap:'🧢',party:'🥳',cowboy:'🤠',wizard:'🧙',crown:'👑'};
 function renderSkins(){
