@@ -11,7 +11,7 @@ const STR={
  ar:{title:'الأرض بتكدب',tagline:'وصّل بندق للباب. كل حاجة شكلها آمن… لحد ما تدوس عليها. احفظ الفخاخ، واستخدم دماغك.',board:'ساحة اللعب',
   sLvl:'المستوى',sDeaths:'موتات المستوى',sTotal:'إجمالي',sBest:'أحسن وقت',bHint:'تلميح',bReveal:'كشف الفخاخ',bShare:'شارك نتيجتك',bRestart:'من الأول',
   muteOn:'الصوت: شغّال',muteOff:'الصوت: مقفول',musicOn:'الموسيقى: شغّالة',musicOff:'الموسيقى: مقفولة',bSkin:'شكل بندق',skColors:'الألوان',skHats:'القبعات',skNone:'من غير',skLocked:w=>'🔒 يتفتح لما تخلّص عالم '+num(w),skNew:n=>'🎁 اتفتحلك: '+n+'! اضغط «شكل بندق»',
-  items:{green:'أخضر',orange:'برتقاني',blue:'أزرق',pink:'بمبي',purple:'بنفسجي',gold:'دهبي',cap:'كاب',party:'طرطور',cowboy:'قبعة كاوبوي',wizard:'قبعة ساحر',crown:'تاج'},copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
+  items:{green:'أخضر',orange:'برتقاني',blue:'أزرق',pink:'بمبي',purple:'بنفسجي',gold:'دهبي',cap:'كاب',party:'طرطور',cowboy:'قبعة كاوبوي',wizard:'قبعة ساحر',crown:'تاج',teal:'تركواز',red:'أحمر',tarboosh:'طربوش',halo:'هالة'},copied:'اتنسخ ✓',copyFail:'ماعرفتش أنسخ',
   hControlsT:'التحكم',hControls:'<kbd>←</kbd> <kbd>→</kbd> للحركة، <kbd>Space</kbd> أو <kbd>↑</kbd> للنط، <kbd>R</kbd> تعيد المستوى، <kbd>M</kbd> تقفل الصوت أو تفتحه. على الموبايل استخدم الأزرار.',
   hMemoryT:'الذاكرة',hMemory:'مفيش علامات ولا آثار. الفخاخ بتفضل في نفس مكانها، فإنت اللي لازم تفتكرها.',
   hFloorsT:'التروس والأدوار',hFloors:'كل مستوى عمارة: تمشي في الدور لآخره، وتطلع للدور اللي فوق بسلم أو أسانسير أو صخرة بتطلع بيك. التروس بتطلع من الحيطة والسقف والأرض. العلم في أول كل دور بيحفظ مكانك، و<kbd>R</kbd> بترجعك لأول المستوى.',
@@ -23,7 +23,7 @@ const STR={
   cleared:d=>'عدّيت! بعد '+num(d)+' موتة',time:t=>'الوقت: '+t,record:'🏆 رقم قياسي جديد!',bestWas:t=>'(أحسن وقت: '+t+')',
   nextKey:'اضغط Enter أو المس الشاشة للمستوى اللي بعده',anyKey:'اضغط Enter أو المس الشاشة',shareNudge:'أو اضغط «شارك نتيجتك» تحت وتحدّى صحابك',
   gameDone:'خلّصت اللعبة!',gameDoneSub:n=>'إجمالي الموتات: '+num(n)+'. الأرض كدبت كتير… بس إنت كنت أذكى.',shareNudge2:'اضغط «شارك نتيجتك» وتحدّى صحابك',
-  diePillar:'عمود الشوك طلعلك!',dieSaw:'الترس ماسابكش!',dieDoor:'ده باب مزيف يا ذكي!',
+  diePillar:'عمود الشوك طلعلك!',dieSaw:'الترس ماسابكش!',dieDoor:'ده باب مزيف يا ذكي!',dieFlag:'العلم ده كان كداب!',dieCeil:'شوك السقف كان مستنيك!',dieCrush:'المكبس فرمك!',dieChase:'الترس لحقك!',revMsg:'الأسهم اتعكست!',darkMsg:'النور قطع!',
   taunts:['إيه ده؟ ماشفتهاش جاية؟','الأرض بتكدب… قلنالك.','تاني؟','متزعلش، كلنا وقعنا هنا.','ركّز، الفخ ده كان باين.','بندق زعلان منك.','الذاكرة يا صاحبي!'],
   shareEnd:(L,d)=>'خلّصت الـ '+num(L)+' مستوى في «الأرض بتكدب» بـ '+num(d)+' موتة بس 😈',
   shareDone:(n,d,t,rec)=>'عدّيت المستوى '+num(n)+' في «الأرض بتكدب» بعد '+num(d)+' موتة، في '+t+(rec?' 🏆':'')+' 😈',
@@ -33,7 +33,7 @@ const STR={
  en:{title:'The Ground Lies',tagline:'Get Bonduq to the door. Everything looks safe… until you step on it. Remember the traps and use your head.',board:'Game board',
   sLvl:'Level',sDeaths:'Level deaths',sTotal:'Total',sBest:'Best time',bHint:'Hint',bReveal:'Reveal traps',bShare:'Share your score',bRestart:'Start over',
   muteOn:'Sound: on',muteOff:'Sound: off',musicOn:'Music: on',musicOff:'Music: off',bSkin:'Bonduq’s look',skColors:'Colors',skHats:'Hats',skNone:'None',skLocked:w=>'🔒 Unlocks after world '+w,skNew:n=>'🎁 Unlocked: '+n+'! Press “Bonduq’s look”',
-  items:{green:'Green',orange:'Orange',blue:'Blue',pink:'Pink',purple:'Purple',gold:'Gold',cap:'Cap',party:'Party hat',cowboy:'Cowboy hat',wizard:'Wizard hat',crown:'Crown'},copied:'Copied ✓',copyFail:'Couldn’t copy',
+  items:{green:'Green',orange:'Orange',blue:'Blue',pink:'Pink',purple:'Purple',gold:'Gold',cap:'Cap',party:'Party hat',cowboy:'Cowboy hat',wizard:'Wizard hat',crown:'Crown',teal:'Teal',red:'Red',tarboosh:'Tarboosh',halo:'Halo'},copied:'Copied ✓',copyFail:'Couldn’t copy',
   hControlsT:'Controls',hControls:'<kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Space</kbd> or <kbd>↑</kbd> to jump, <kbd>R</kbd> restarts the level, <kbd>M</kbd> turns sound on or off. On phones, use the buttons.',
   hMemoryT:'Memory',hMemory:'No marks, no traces. The traps stay in the same place, so you have to remember them.',
   hFloorsT:'Gears and floors',hFloors:'Every level is a building: walk to the end of the floor, then go up by stairs, a lift or a rock that carries you. Gears come out of the walls, ceiling and floor. The flag at the start of each floor saves your spot, and <kbd>R</kbd> takes you back to the start of the level.',
@@ -45,7 +45,7 @@ const STR={
   cleared:d=>'Cleared! After '+d+(d===1?' death':' deaths'),time:t=>'Time: '+t,record:'🏆 New record!',bestWas:t=>'(Best: '+t+')',
   nextKey:'Press Enter or tap the screen for the next level',anyKey:'Press Enter or tap the screen',shareNudge:'Or press “Share your score” below and challenge your friends',
   gameDone:'You beat the game!',gameDoneSub:n=>'Total deaths: '+n+'. The ground lied a lot… but you were smarter.',shareNudge2:'Press “Share your score” and challenge your friends',
-  diePillar:'The spike pillar got you!',dieSaw:'The gear got you!',dieDoor:'That’s a fake door, genius!',
+  diePillar:'The spike pillar got you!',dieSaw:'The gear got you!',dieDoor:'That’s a fake door, genius!',dieFlag:'That flag was lying!',dieCeil:'The ceiling spikes were waiting!',dieCrush:'The press flattened you!',dieChase:'The gear caught you!',revMsg:'Controls flipped!',darkMsg:'Lights out!',
   taunts:['What? Didn’t see that coming?','The ground lies… we told you.','Again?','Don’t worry, we all fell here.','Focus, that trap was obvious.','Bonduq is upset with you.','Memory, my friend!'],
   shareEnd:(L,d)=>'I beat all '+L+' levels of “The Ground Lies” with only '+d+(d===1?' death':' deaths')+' 😈',
   shareDone:(n,d,t,rec)=>'I cleared level '+n+' of “The Ground Lies” after '+d+(d===1?' death':' deaths')+', in '+t+(rec?' 🏆':'')+' 😈',
@@ -65,21 +65,29 @@ const $=id=>document.getElementById(id);
 // وتمشي في الاتجاه التاني، وهكذا لحد الباب في آخر دور. الفخاخ بتتختار وتترتب بشكل مختلف في كل مستوى.
 function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const NAMES=['أول خطوة','الباب الخجول','السقف بيسمع','سلّم الخيانة','الامتحان','متصدّقش الباب','الممر الضيق','نص الطريق','الطريق الطويل','سقف ورا سقف','سلالم وحفر','النفق','الأبواب الكدابة','الجسر','المطر','المفترق',
- 'البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام'];
-const NAMES_EN=['First Step', 'The Shy Door', 'The Ceiling Listens', 'Stairs of Betrayal', 'The Exam', 'Don’t Trust the Door', 'The Narrow Hall', 'Halfway', 'The Long Road', 'Ceiling After Ceiling', 'Stairs and Pits', 'The Tunnel', 'Lying Doors', 'The Bridge', 'The Rain', 'The Crossroads', 'The Tower', 'Up and Down', 'The Long Stairs', 'The Second Floor', 'The Rooftop', 'Jump and Drop', 'The High Floor', 'The Windows', 'The Building', 'The Broken Lift', 'The Plateau', 'The Mountain', 'The Valley', 'The High Bridge', 'The Maze', 'Patience', 'Step by Step', 'Don’t Look Down', 'The Clouds', 'The Lighthouse', 'The Castle', 'The Staircase', 'The Wall', 'The Tree', 'The Nest', 'The Summit', 'The Descent', 'The Climb', 'The Rope', 'The Wind', 'The Cloud', 'The Falcon', 'The Night', 'The Finale'];
+ 'البرج','فوق وتحت','السلم الطويل','الدور التاني','السطوح','نط وانزل','الدور العالي','الشبابيك','العمارة','الأسانسير العطلان','الهضبة','الجبل','الوادي','الكوبري العالي','المتاهة','الصبر','خطوة بخطوة','ماتبصّش تحت','السحاب','المنارة','القلعة','الدرج','السور','الشجرة','العش','القمة','النزلة','الطلعة','الحبل','الهوا','الغيمة','الصقر','الليل','الختام',
+ 'الشوك الكداب','العلم الخاين','متنطّش','الترامبولين','آخر الغابة','الأسهم المقلوبة','شمال يمين','الموجة','المكبس','قاع البحر','السكر المر','الترس الجعان','المطاردة','غزل البنات','النور قطع','في الضلمة','القصر','الحرس','قبل الأخير','النهاية؟'];
+const NAMES_EN=['First Step', 'The Shy Door', 'The Ceiling Listens', 'Stairs of Betrayal', 'The Exam', 'Don’t Trust the Door', 'The Narrow Hall', 'Halfway', 'The Long Road', 'Ceiling After Ceiling', 'Stairs and Pits', 'The Tunnel', 'Lying Doors', 'The Bridge', 'The Rain', 'The Crossroads', 'The Tower', 'Up and Down', 'The Long Stairs', 'The Second Floor', 'The Rooftop', 'Jump and Drop', 'The High Floor', 'The Windows', 'The Building', 'The Broken Lift', 'The Plateau', 'The Mountain', 'The Valley', 'The High Bridge', 'The Maze', 'Patience', 'Step by Step', 'Don’t Look Down', 'The Clouds', 'The Lighthouse', 'The Castle', 'The Staircase', 'The Wall', 'The Tree', 'The Nest', 'The Summit', 'The Descent', 'The Climb', 'The Rope', 'The Wind', 'The Cloud', 'The Falcon', 'The Night', 'The Finale',
+ 'The Lying Spikes', 'The Traitor Flag', 'Don’t Jump', 'The Trampoline', 'End of the Jungle', 'Backwards Arrows', 'Left Is Right', 'The Wave', 'The Press', 'The Seabed', 'Bitter Sugar', 'The Hungry Gear', 'The Chase', 'Cotton Candy', 'Power Cut', 'In the Dark', 'The Palace', 'The Guards', 'Almost There', 'The End?'];
 // كل فخ: من أنهي مستوى بيظهر، وعرضه بالبلاط، واسمه في التلميح
 const PIECES={
   spike:[1,3,'شوك'],hidden:[1,1,'شوكة مستخبية'],pit:[1,3,'حفرة'],collapse:[1,3,'أرض بتقع'],fake:[1,2,'أرض مزيفة'],
   sink:[3,6,'صخرة بتغطس'],mover:[3,7,'صخرة ماشية فوق حفرة'],rock:[4,3,'حجر بيقع'],sawFloor:[4,5,'ترس ماشي في الأرض'],
   fdoor:[6,1,'باب مزيف'],icicle:[6,3,'شوك نازل من السقف'],delay:[8,3,'أرض بتقع بعد ما تقف عليها'],sawPop:[8,3,'ترس بيطلع من الأرض'],
   xpit:[10,3,'حفرة فوقها بلوك مخفي'],sawDrop:[10,3,'ترس نازل من السقف'],pillar:[10,1,'عمود شوك بيطلع'],
-  spikeLand:[14,6,'شوك وبعده شوكة مستخبية مكان ما هتنزل'],pitFake:[14,4,'حفرة وبعدها أرض مزيفة'],trickRock:[18,6,'صخرة بتهرب منك']
+  spikeLand:[14,6,'شوك وبعده شوكة مستخبية مكان ما هتنزل'],pitFake:[14,4,'حفرة وبعدها أرض مزيفة'],trickRock:[18,6,'صخرة بتهرب منك'],
+  // الفخاخ الجديدة (من المستوى ٥١)
+  fakeSpike:[51,3,'شوك مزيف تحت شوك حقيقي واطي'],fakeFlag:[52,1,'علم حفظ مزيف'],spring:[54,3,'بلاطة بتنطّك في شوك السقف'],
+  reverse:[56,4,'بلاطة بتعكس الأسهم قبل حفرة'],crusher:[59,2,'مكبس بينزل من السقف'],chaser:[62,3,'ترس بيجري وراك'],lightsOut:[65,2,'النور بيقطع لحد الدور اللي بعده']
 };
+const NEWP=['fakeSpike','fakeFlag','spring','reverse','crusher','chaser','lightsOut'];
 const PIECE_EN={spike:'spikes',hidden:'a hidden spike',pit:'a pit',collapse:'falling floor',fake:'fake floor',
   sink:'a sinking rock',mover:'a rock moving over a pit',rock:'a falling rock',sawFloor:'a gear moving along the floor',
   fdoor:'a fake door',icicle:'spikes falling from the ceiling',delay:'floor that falls after you stand on it',sawPop:'a gear popping out of the floor',
   xpit:'a pit with a hidden block above it',sawDrop:'a gear dropping from the ceiling',pillar:'a spike pillar shooting up',
-  spikeLand:'spikes followed by a hidden spike right where you land',pitFake:'a pit followed by fake floor',trickRock:'a rock that runs away from you'};
+  spikeLand:'spikes followed by a hidden spike right where you land',pitFake:'a pit followed by fake floor',trickRock:'a rock that runs away from you',
+  fakeSpike:'fake spikes under real low spikes',fakeFlag:'a fake checkpoint flag',spring:'a tile that launches you into ceiling spikes',
+  reverse:'a tile that flips your controls before a pit',crusher:'a press slamming down from the ceiling',chaser:'a gear that chases you',lightsOut:'the lights go out until the next floor'};
 const CLIMB_EN={stairs:'stairs',rock:'a rock that carries you up when you stand on it',lift:'a lift',moving:'stairs with a moving step',rockBack:'a rock that carries you up and drops back fast',liftDrop:'a lift that falls if you stay on it'};
 // floors: لكل دور، قايمة الفخاخ وطريقة الطلوع ← تلميحين بالعربي أو الإنجليزي
 function makeHints(floors){
@@ -95,8 +103,9 @@ function makeHints(floors){
 const CLIMB={stairs:[1,'سلم'],rock:[1,'صخرة بتطلع بيك لما تقف عليها'],lift:[3,'أسانسير'],moving:[6,'سلم فيه بلاطة ماشية'],rockBack:[12,'صخرة بتطلع بيك وترجع تنزل بسرعة'],liftDrop:[16,'أسانسير بيقع لو فضلت عليه']};
 function gen(k){
   const R=rng(k*7919+13),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),d=(k-1)/49;
-  const F=Math.min(5,2+Math.floor(d*3.2+R()*.9)),W=34+Math.floor(d*46)+ri(0,8),H=8*F+5;
-  const ops=[['#',0,0,1,H],['#',W-1,0,1,H]],late=[],fake=[],saws=[],movers=[],flags=[],floors=[];
+  // المستويات الجديدة (بعد ٥٠): لحد ٦ أدوار، والفخاخ أقرب لبعض
+  const NEW=k>50,F=Math.min(NEW?6:5,2+Math.floor(d*3.2+R()*.9)),W=Math.min(92,34+Math.floor(d*46)+ri(0,8)),H=8*F+5;
+  const ops=[['#',0,0,1,H],['#',W-1,0,1,H]],late=[],fake=[],saws=[],movers=[],flags=[],floors=[],fflags=[],revs=[],crush=[],darks=[];
   const pool=Object.keys(PIECES).filter(t=>PIECES[t][0]<=k),used={};
   const climbs=Object.keys(CLIMB).filter(t=>CLIMB[t][0]<=k);
   let door,alt=null,lastClimb='';
@@ -107,13 +116,17 @@ function gen(k){
     const X=u=>C(u)*T+15,PX=(u,w)=>span(u,w)*T,names=[];
     const hole=(u,w)=>put('.',u,gf,w,f?1:2);
     if(f>0){put('#',9,gf,W-10,1);flags.push([C(10),s])}
-    let u=f===0?4:13,last='';const uEnd=top?W-8:W-13;
+    let u=f===0?4:13,last='';const uEnd=top?W-8:W-13,fu=new Set();
     for(let tries=0;tries<80;tries++){
       // اختار فخ مختلف عن اللي قبله، ومايتكررش أكتر من مرتين في المستوى
-      let t=pool[Math.floor(R()*pool.length)];
-      if(t===last||(used[t]||0)>=2)continue;
+      let t;
+      // في المستويات الجديدة: كل دور بيبدأ بفخ من الجداد، ويفضّل اللي لسه ماظهرش في المستوى
+      if(NEW&&tries===0){const all=NEWP.filter(n=>PIECES[n][0]<=k),fr=all.filter(n=>!used[n]),src=fr.length?fr:all;t=src[Math.floor(R()*src.length)]}
+      else t=pool[Math.floor(R()*pool.length)];
+      if(t===last||(used[t]||0)>=2||(NEW&&fu.has(t)))continue;
       if(top&&(t==='sawDrop'))t='sawFloor';
-      const off=ri(1,3),b=u+off,w=PIECES[t][1];
+      // قبل الفخ الجديد مسافة زيادة، عشان ماتقعش فيه وانت نازل من نطة
+      const off=(NEW?ri(1,2):ri(1,3))+(NEWP.includes(t)?2:0),b=u+off,w=PIECES[t][1];
       if(b+w+2>uEnd)break;
       if(t==='spike'){put('^',b,s,ri(1,d>.4?3:2),1)}
       else if(t==='hidden'){put('h',b,s)}
@@ -134,7 +147,14 @@ function gen(k){
       else if(t==='pillar')saws.push({pil:1,ax:X(b),ay:gf*T,bx:X(b),by:gf*T-2*T,per:8,ph:0,r:0,trig:2.4*T,fy:gf*T});
       else if(t==='spikeLand'){put('^',b,s,2,1);put('h',b+4,s)}
       else if(t==='pitFake'){hole(b,2);put('f',b+2,gf,1,f?1:2)}
-      names.push(t);used[t]=(used[t]||0)+1;last=t;u=b+w+ri(2,4);
+      else if(t==='fakeSpike'){put('k',b,s,3,1);put('n',b,s-1,3,1)}
+      else if(t==='fakeFlag')fflags.push([C(b),s]);
+      else if(t==='spring'){put('j',b+1,gf,1,1);put('#',b,s-7,3,1);put('n',b,s-6,3,1)}
+      else if(t==='reverse'){revs.push([C(b),s]);hole(b+2,2)}
+      else if(t==='crusher'){if(top)put('#',b,s-7,2,1);crush.push({x:PX(b,2),top:(s-6)*T,floor:gf*T})}
+      else if(t==='chaser')saws.push({follow:1,ax:X(b+1),ay:(s-4)*T,bx:X(b+1),by:(s-4)*T,per:1,ph:0,r:15,trig:3.2*T,fy:gf*T,lo:(s-6)*T+16,hi:gf*T-16});
+      else if(t==='lightsOut')darks.push([C(b),s]);
+      names.push(t);used[t]=(used[t]||0)+1;fu.add(t);last=t;u=b+w+ri(2,4);
     }
     if(!top){
       // طريقة الطلوع: مختلفة عن الدور اللي قبله
@@ -148,16 +168,17 @@ function gen(k){
       names.push(h);
     }else{
       door=[C(W-4),s];
-      if(d>.4&&R()<.4){alt=[C(W-2),s];names.push('door')}
+      // آخر مستوى: الباب دايماً بيهرب
+      if(k===70||d>.4&&R()<.4){alt=[C(W-2),s];names.push('door')}
     }
     floors.push(names);
   }
   ops.push(...late);
-  return{name:NAMES[k-1],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,movers,flags,
+  return{name:NAMES[k-1],w:W,h:H,F,start:[1,H-3],door,alt,trig:3,fake,ops,saws,movers,flags,fflags,revs,crush,darks,
     // التلميحات بتتكتب باللغة اللي مختارها اللاعب وقت ما يفتحها
     get hints(){return makeHints(floors)}};
 }
-const LV=[];for(let k=1;k<=50;k++)LV.push(gen(k));
+const LV=[];for(let k=1;k<=70;k++)LV.push(gen(k));
 // ---- الصوت (متولّد بالكود، من غير ملفات) ----
 let AC=null,muted=false;
 try{muted=localStorage.getItem('ardMute')==='1'}catch(e){}
@@ -177,6 +198,7 @@ function noise(dur,vol=.2,freq=800,delay=0){
 const SFX={
   jump:()=>tone(300,620,.12,'square',.06),
   die:()=>{tone(420,55,.45,'sawtooth',.12);noise(.25,.15,900)},
+  spring:()=>{tone(220,880,.22,'square',.07)},
   crumble:()=>{noise(.4,.2,450);tone(140,70,.3,'triangle',.08)},
   spike:()=>{tone(1400,500,.07,'triangle',.12);noise(.06,.1,3000)},
   rock:()=>tone(220,90,.35,'sawtooth',.06),
@@ -200,7 +222,11 @@ const MUSIC=[
  {bpm:116,root:59,scale:[0,2,3,5,7,9,10],prog:[0,3,1,4],lead:'square',  bass:'triangle'}, // البنفسجي
  {bpm:92, root:57,scale:[0,2,3,5,7,8,10],prog:[0,5,3,4],lead:'triangle',bass:'sine'},     // الخريف: حزين شوية
  {bpm:100,root:60,scale:[0,2,4,6,7,9,11],prog:[0,1,4,2],lead:'sine',    bass:'triangle'}, // الفضا: حالم
- {bpm:128,root:62,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'square',  bass:'triangle'}  // الفجر: الختام
+ {bpm:128,root:62,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'square',  bass:'triangle'}, // الفجر
+ {bpm:112,root:57,scale:[0,2,4,7,9],     prog:[0,4,3,4],lead:'square',  bass:'triangle'}, // الغابة: طبول وخطوات
+ {bpm:88, root:55,scale:[0,2,4,5,7,9,11],prog:[0,5,3,4],lead:'sine',    bass:'sine'},     // البحر: بطيء وعايم
+ {bpm:132,root:64,scale:[0,2,4,7,9],     prog:[0,3,4,3],lead:'square',  bass:'square'},   // الحلويات: لعب عيال
+ {bpm:120,root:50,scale:[0,2,3,5,7,8,11],prog:[0,5,4,0],lead:'sawtooth',bass:'triangle'}  // القصر: الختام
 ];
 let musicOn=true;try{musicOn=localStorage.getItem('ardMusic')!=='0'}catch(e){}
 let mGain=null,mWorld=-1,mStep=0,mNext=0,mMel=null;
@@ -242,7 +268,7 @@ const fresh=()=>({v:3,lvl:0,t:0,best:Array(LV.length).fill(0),deaths:Array(LV.le
 const fix=s=>{if(!s||!Array.isArray(s.deaths))return null;if(typeof s.t!=='number')s.t=0;if(!Array.isArray(s.best))s.best=[];while(s.best.length<LV.length)s.best.push(0);if(s.v!==3){s.cp=null;s.v=3}while(s.deaths.length<LV.length)s.deaths.push(0);s.marks=Array.from({length:LV.length},()=>[]);if(s.won&&s.lvl<LV.length-1){s.won=false;s.lvl++}return s};
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem('ardSave')||'null');const f=fix(s);if(f)S=f}catch(e){}
-let vList=[],SW=[],MV=[],delayT=new Map(),tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0,shake=0,redFlash=0;
+let vList=[],SW=[],MV=[],delayT=new Map(),tL=0,msg2='',g,p,ents,popped,shown,door,doorMoved,cList,hList,bList,state,timer,msg,parts,reveal=0,intro=0,frame=0,shake=0,redFlash=0,CR=[],FF=[],REV=[],DK=[],dark=0,darkT=0,sprung=new Set(),trig=new Set();
 
 function build(){
   const L=LV[S.lvl];W=L.w||32;H=L.h||14;TH=THEMES[Math.floor(S.lvl/5)%THEMES.length];paintBg();camX=0;camY=H*T-VH;
@@ -255,7 +281,8 @@ function build(){
   g.forEach((row,r)=>row.forEach((t,c)=>{if(t==='c')cList.push([c,r]);if(t==='h')hList.push([c,r]);if(t==='B')bList.push([c,r]);if(t==='v')vList.push([c,r])}));
   popped=new Set();shown=new Set();ents=[];parts=[];
   door={c:L.door[0],r:L.door[1]};doorMoved=false;
-  p={x:L.start[0]*T+4,y:L.start[1]*T+4,w:22,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,walk:0};
+  p={x:L.start[0]*T+4,y:L.start[1]*T+4,w:22,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,walk:0,rev:0,spr:0};
+  CR=(L.crush||[]).map(o=>({...o,y:o.top+10,st:0,t:0,vy:0}));FF=L.fflags||[];REV=L.revs||[];DK=L.darks||[];dark=0;darkT=0;sprung=new Set();trig=new Set();
   if(S.cp&&S.cp.lvl===S.lvl){p.x=S.cp.c*T+4;p.y=S.cp.r*T+4;camX=Math.max(0,Math.min(W*T-VW,p.x-VW*.4));camY=Math.max(0,Math.min(H*T-VH,p.y-VH*.55))}
   SW=(L.saws||[]).map(o=>({...o,x:o.ax,y:o.ay,act:!o.trig,t0:0,a:0}));tL=0;
   MV=(L.movers||[]).map(o=>({...o,ax:o.ax??o.x,ay:o.ay??o.y,x:o.ax??o.x,y:o.ay??o.y,st:0,t:0}));p.plat=null;delayT=new Map();
@@ -265,7 +292,7 @@ function build(){
 function save(){try{localStorage.setItem('ardSave',JSON.stringify(S))}catch(e){}}
 
 // ---- التصادم ----
-const solidT=t=>t==='#'||t==='c'||t==='x'||t==='B'||t==='d';
+const solidT=t=>t==='#'||t==='c'||t==='x'||t==='B'||t==='d'||t==='j';
 function solid(c,r){if(c<0||c>=W)return true;if(r<0||r>=H)return false;return solidT(g[r][c])}
 function hitTiles(o,cb){const c0=Math.floor(o.x/T),c1=Math.floor((o.x+o.w-.01)/T),r0=Math.floor(o.y/T),r1=Math.floor((o.y+o.h-.01)/T);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)if(solid(c,r)){cb(c,r);return true}return false}
@@ -330,14 +357,16 @@ function step(){
   if(state!=='play')return;
 
   const acc=p.on?.9:.6,max=3.3;
-  if(K.l&&!K.r){p.vx=Math.max(p.vx-acc,-max);p.face=-1}
-  else if(K.r&&!K.l){p.vx=Math.min(p.vx+acc,max);p.face=1}
+  // بلاطة العكس: شمال بقى يمين ويمين بقى شمال لفترة
+  const kl=p.rev>0?K.r:K.l,kr=p.rev>0?K.l:K.r;if(p.rev>0)p.rev--;if(p.spr>0)p.spr--;if(darkT>0)darkT--;
+  if(kl&&!kr){p.vx=Math.max(p.vx-acc,-max);p.face=-1}
+  else if(kr&&!kl){p.vx=Math.min(p.vx+acc,max);p.face=1}
   else p.vx*=p.on?.6:.9;
   if(Math.abs(p.vx)<.05)p.vx=0;
   if(p.on)p.coy=6;else if(p.coy>0)p.coy--;
   if(p.buf>0)p.buf--;
   if(p.buf>0&&p.coy>0){p.vy=-9.5;p.buf=0;p.coy=0;p.on=false;SFX.jump()}
-  if(!K.j&&p.vy<-3)p.vy+=.6;
+  if(!K.j&&p.vy<-3&&!p.spr)p.vy+=.6;
   p.vy=Math.min(p.vy+.5,12);
 
   // الصخور والبلاطات اللي بتتحرك
@@ -359,6 +388,11 @@ function step(){
   // أرض بتقع بعد ما تقف عليها بشوية
   if(p.on&&!p.plat){const r=Math.round(feet/T);for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++)if(g[r]?.[c]==='d'&&!delayT.has(c+','+r))delayT.set(c+','+r,tL)}
   for(const [key,t0] of delayT)if(tL-t0===24){const [c,r]=key.split(',').map(Number);if(g[r][c]==='d'){g[r][c]='.';if(g[r+1]?.[c]==='f')g[r+1][c]='.';ents.push({k:'c',x:c*T,y:r*T,vy:0});SFX.crumble()}}
+  // بلاطة بتنطّك لفوق (شكلها أرض عادية)
+  if(p.on&&!p.plat){const r=Math.round(feet/T);for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++)if(g[r]?.[c]==='j'){p.vy=-17;p.on=false;p.spr=40;sprung.add(c+','+r);SFX.spring();break}}
+  // بلاطة العكس، والنور اللي بيقطع
+  for(const [c,r] of REV){const key='r'+c+','+r;if(!trig.has(key)&&Math.abs(cx-(c*T+15))<15&&Math.abs(feet-(r+1)*T)<6){trig.add(key);p.rev=150;SFX.door()}}
+  for(const [c,r] of DK){const key='d'+c+','+r;if(!trig.has(key)&&Math.abs(cx-(c*T+15))<15&&Math.abs(feet-(r+1)*T)<10){trig.add(key);dark=1;darkT=70;SFX.bonk()}}
   // شوك نازل من السقف
   for(const [c,r] of vList)if(g[r][c]==='v'&&Math.abs(cx-(c*T+15))<26&&p.y>r*T&&p.y<r*T+8*T){g[r][c]='.';ents.push({k:'V',x:c*T,y:r*T,vy:0});SFX.spike()}
   // شوك مستخبي
@@ -372,22 +406,39 @@ function step(){
   // التروس
   tL++;
   for(const o of SW){
+    // ترس بيصحى ويجري وراك ٥ ثواني، وبعدين بيتعب ويقع
+    if(o.follow){
+      if(!o.act&&!o.done&&Math.abs(cx-o.ax)<o.trig&&Math.abs(feet-o.fy)<40){o.act=true;o.t0=tL;SFX.saw()}
+      if(o.act){const life=tL-o.t0;
+        if(life<300){const dx=cx-o.x,dy=p.y+13-o.y,dd=Math.hypot(dx,dy)||1,sp=Math.min(1.9,.5+life*.02);o.x+=dx/dd*sp;o.y=Math.max(o.lo,Math.min(o.hi,o.y+dy/dd*sp))}
+        else{o.y+=6;if(o.y>H*T+40){o.act=false;o.done=1}}}
+      o.a+=o.act?.35:.04;continue}
     if(!o.act&&(!o.pil||tL-o.t0>140||!o.t0)&&Math.abs(cx-o.ax)<o.trig&&Math.abs(feet-o.fy)<40){o.act=true;o.t0=tL;SFX.saw()}
     if(o.pil&&o.act&&tL-o.t0>110){o.act=false}
     const k=!o.act?0:o.pil?Math.min(1,(tL-o.t0)/o.per,Math.max(0,(110-(tL-o.t0))/20)):o.trig?Math.min(1,(tL-o.t0)/o.per):.5-.5*Math.cos(2*Math.PI*(tL/o.per+o.ph));
     o.x=o.ax+(o.bx-o.ax)*k;o.y=o.ay+(o.by-o.ay)*k;o.a+=.25;
   }
+  // المكبس: بينزل لما تقرّب، يقعد شوية، ويطلع بالراحة
+  for(const o of CR){
+    if(o.st===0){if(Math.abs(cx-(o.x+T))<2.3*T&&feet<=o.floor+2&&feet>o.top){o.st=1;o.vy=0;SFX.saw()}}
+    else if(o.st===1){o.vy=Math.min(o.vy+1.5,18);o.y+=o.vy;if(o.y>=o.floor){o.y=o.floor;o.st=2;o.t=0;shake=Math.max(shake,6);SFX.thud()}}
+    else if(o.st===2){if(++o.t>40)o.st=3}
+    else if(o.st===3){o.y-=2;if(o.y<=o.top+10){o.y=o.top+10;o.st=4;o.t=0}}
+    else if(++o.t>30)o.st=0}
   // علم الحفظ: لما توصل أول الدور، لو مُت بترجع هنا
-  for(const [fc,fr] of (L.flags||[]))if(!(S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr)&&Math.abs(cx-(fc*T+15))<20&&Math.abs(feet-(fr+1)*T)<6){S.cp={lvl:S.lvl,c:fc,r:fr};save();SFX.flag()}
+  for(const [fc,fr] of (L.flags||[]))if(!(S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr)&&Math.abs(cx-(fc*T+15))<20&&Math.abs(feet-(fr+1)*T)<6){S.cp={lvl:S.lvl,c:fc,r:fr};dark=0;save();SFX.flag()}
 
   // الموت
   if(p.y>H*T+20)return die();
-  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2=tx('diePillar');return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2=tx('dieSaw');return die()}}
+  for(const o of SW){if(o.pil){if(o.y<o.ay-4&&p.x+p.w>o.x-11&&p.x<o.x+11&&feet>o.y+6&&p.y<o.ay){msg2=tx('diePillar');return die()}continue}const nx=Math.max(p.x,Math.min(o.x,p.x+p.w)),ny=Math.max(p.y,Math.min(o.y,feet));if((nx-o.x)**2+(ny-o.y)**2<(o.r-4)**2){msg2=tx(o.follow?'dieChase':'dieSaw');return die()}}
   for(let r=Math.floor(p.y/T);r<=Math.floor((feet-1)/T);r++)for(let c=Math.floor(p.x/T);c<=Math.floor((p.x+p.w-1)/T);c++){
     const t=g[r]?.[c];
     if((t==='^'||(t==='h'&&popped.has(c+','+r)))&&feet>r*T+14&&p.x+p.w>c*T+4&&p.x<c*T+T-4)return die();
+    if(t==='n'&&p.y<r*T+17&&p.x+p.w>c*T+4&&p.x<c*T+T-4){msg2=tx('dieCeil');return die()}
   }
   for(const e of ents)if((e.k==='B'||e.k==='V')&&e.vy>0&&p.x+p.w>e.x+3&&p.x<e.x+T-3&&p.y<e.y+T-2&&feet>e.y+4)return die();
+  for(const o of CR)if((o.st===1||o.st===2)&&p.x+p.w>o.x+3&&p.x<o.x+2*T-3&&p.y<o.y+10&&feet>o.top){msg2=tx('dieCrush');return die()}
+  for(const [fc,fr] of FF)if(Math.abs(cx-(fc*T+15))<14&&Math.abs(feet-(fr+1)*T)<8){msg2=tx('dieFlag');return die()}
   for(const [fc,fr] of (L.fake||[]))if(Math.abs(cx-(fc*T+15))<12&&Math.abs(feet-(fr+1)*T)<6){msg2=tx('dieDoor');return die()}
   // الفوز
   if(Math.abs(cx-(door.c*T+15))<12&&Math.abs(feet-(door.r+1)*T)<6)win();
@@ -439,7 +490,12 @@ const THEMES=[
  {name:'البنفسجي',en:'Violet',sky:'#e8d8ff',sun:'#ffc6e0',cloud:'#f8f0ff',h1:'#c9a9f0',h2:'#a98ad8',tile:'#3a2266',inner:'#4b2f80',top:'#ff5fa8',spike:'#ffffff',ink:'#2a1650'},
  {name:'الخريف',en:'Autumn',sky:'#fde6c4',sun:'#ffcf8a',cloud:'#fff6ea',h1:'#d99a5b',h2:'#b8743c',tile:'#3b2414',inner:'#4f3220',top:'#d9541e',spike:'#fff3e2',ink:'#3b2414'},
  {name:'الفضا',en:'Space',sky:'#0b0b18',sun:'#b48cff',cloud:'#17172e',h1:'#1d1a3a',h2:'#151230',tile:'#262636',inner:'#34344a',top:'#00c8ff',spike:'#e6f7ff',ink:'#e6e6ff',stars:1},
- {name:'الفجر',en:'Dawn',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'}
+ {name:'الفجر',en:'Dawn',sky:'#ffdbe9',sun:'#fff0b3',cloud:'#ffffff',h1:'#f4b0c7',h2:'#e48fab',tile:'#4a1d3a',inner:'#61284c',top:'#ff9a3c',spike:'#fff6ec',ink:'#4a1d3a'},
+ // العوالم الجديدة (٥١–٧٠)
+ {name:'الغابة',en:'Jungle',sky:'#cdeccf',sun:'#fff3b0',cloud:'#f0fff0',h1:'#6fbf73',h2:'#3f8f4a',tile:'#2a3d1c',inner:'#3a5426',top:'#8bd346',spike:'#fffbe8',ink:'#1f3314'},
+ {name:'البحر',en:'Sea',sky:'#0f4c75',sun:'#bfe9ff',cloud:'#1b6a9c',h1:'#13597f',h2:'#0d4666',tile:'#0a2a40',inner:'#123c59',top:'#3fe0d0',spike:'#e8fbff',ink:'#e8fbff',stars:1},
+ {name:'الحلويات',en:'Candy',sky:'#ffe3f1',sun:'#ffffff',cloud:'#ffffff',h1:'#ffb8d9',h2:'#ff94c6',tile:'#7a2e5a',inner:'#9a3d73',top:'#7fe0ff',spike:'#ffffff',ink:'#5a1f43'},
+ {name:'القصر',en:'Palace',sky:'#2a1a3d',sun:'#ffd86b',cloud:'#3a2757',h1:'#3b2656',h2:'#2f1e47',tile:'#1c1230',inner:'#2b1d47',top:'#ffcc29',spike:'#fff3c4',ink:'#ffe9a8',stars:1}
 ];
 let TH=THEMES[0];
 const bg=document.createElement('canvas');bg.width=960;bg.height=420;
@@ -475,9 +531,10 @@ function drawDoor(c,r){const x=c*T-2,y=r*T-22;
 const COLORS={green:{body:'#25d366',dark:'#128c4a',light:'#8af0b0',mouth:'#0d5c32'},
   orange:{body:'#ff8c2a',dark:'#c45a0c',light:'#ffc48f',mouth:'#6e2c00'},blue:{body:'#3aa0ff',dark:'#1a64b8',light:'#9fd2ff',mouth:'#0b3566'},
   pink:{body:'#ff5fa8',dark:'#c22f72',light:'#ffb3d6',mouth:'#6b1240'},purple:{body:'#9b6bff',dark:'#5e35c9',light:'#cfb8ff',mouth:'#2e1370'},
-  gold:{body:'#ffcc29',dark:'#c99400',light:'#fff0a8',mouth:'#6b4b00'}};
+  gold:{body:'#ffcc29',dark:'#c99400',light:'#fff0a8',mouth:'#6b4b00'},
+  teal:{body:'#19c3b3',dark:'#0b7f75',light:'#8ff0e6',mouth:'#063f3a'},red:{body:'#ff4d4d',dark:'#b81f1f',light:'#ffb0b0',mouth:'#5c0b0b'}};
 // بالترتيب: اللي بيتفتح بعد العالم ١، ٢، ٣…
-const UNLOCKS=[['color','orange'],['hat','cap'],['color','blue'],['hat','party'],['color','pink'],['hat','cowboy'],['color','purple'],['hat','wizard'],['color','gold'],['hat','crown']];
+const UNLOCKS=[['color','orange'],['hat','cap'],['color','blue'],['hat','party'],['color','pink'],['hat','cowboy'],['color','purple'],['hat','wizard'],['color','gold'],['hat','crown'],['color','teal'],['hat','tarboosh'],['color','red'],['hat','halo']];
 let SKIN={color:'green',hat:'',unl:0};
 try{const v=JSON.parse(localStorage.getItem('ardSkin')||'null');if(v&&COLORS[v.color])SKIN={color:v.color,hat:v.hat||'',unl:+v.unl||0}}catch(e){}
 // اللي لعب قبل كده ياخد اللي فتحه بالمستويات اللي عدّاها
@@ -495,6 +552,9 @@ function drawHat(x,y){
     ctx.fillStyle='#ffcc29';ctx.font='9px sans-serif';ctx.textAlign='center';ctx.fillText('★',cx,y-3)}
   else if(h==='crown'){ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(cx-9,y+2);ctx.lineTo(cx-9,y-8);ctx.lineTo(cx-4.5,y-3);ctx.lineTo(cx,y-10);ctx.lineTo(cx+4.5,y-3);ctx.lineTo(cx+9,y-8);ctx.lineTo(cx+9,y+2);ctx.fill();
     ctx.fillStyle='#e4472b';ctx.beginPath();ctx.arc(cx,y-2,1.8,0,7);ctx.fill()}
+  else if(h==='tarboosh'){ctx.fillStyle='#c8102e';ctx.beginPath();ctx.moveTo(cx-8,y+2);ctx.lineTo(cx-6,y-11);ctx.lineTo(cx+6,y-11);ctx.lineTo(cx+8,y+2);ctx.fill();
+    ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,y-11);ctx.quadraticCurveTo(cx-f*7,y-10,cx-f*8,y-2);ctx.stroke()}
+  else if(h==='halo'){ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,y-9,9,3,0,0,7);ctx.stroke()}
 }
 function drawPlayer(){
   const x=p.x,y=p.y,bob=p.on&&p.vx?Math.sin(p.walk/5)*1.5:0,leg=p.on&&p.vx?Math.sin(p.walk/5)*4:0,K=skinColor();
@@ -547,7 +607,15 @@ function draw(){
   const sh=shake/2.5;ctx.save();ctx.translate(-Math.round(camX)+(Math.random()-.5)*sh,-Math.round(camY)+(Math.random()-.5)*sh);
   const c0=Math.max(0,Math.floor(camX/T)-1),c1=Math.min(W,c0+VW/T+3);
   const r0=Math.max(0,Math.floor(camY/T)-1),r1=Math.min(H,r0+VH/T+3);
-  for(const o of SW)if(o.pil)pillar(o.x,o.y,o.ay);else gear(o.x,o.y,o.r,o.a);
+  for(const o of SW){if(o.pil)pillar(o.x,o.y,o.ay);else gear(o.x,o.y,o.r,o.a);
+    // الترس اللي بيجري وراك ليه عينين: نايمة لحد ما يصحى
+    if(o.follow&&!o.done){const lx=Math.sign(p.x+p.w/2-o.x)*1.5;for(const e of[-5,5]){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(o.x+e,o.y-1,3.6,0,7);ctx.fill();
+      if(o.act){ctx.fillStyle='#e42b2b';ctx.beginPath();ctx.arc(o.x+e+lx,o.y-1,2,0,7);ctx.fill()}else{ctx.fillStyle='#8a96a3';ctx.fillRect(o.x+e-4,o.y-3,8,3)}}}}
+  for(const o of CR){const h=o.y-o.top;ctx.fillStyle=TH.tile;ctx.fillRect(o.x,o.top,2*T,h);ctx.fillStyle=TH.inner;ctx.fillRect(o.x+4,o.top,2*T-8,Math.max(0,h-6));
+    ctx.fillStyle=TH.spike;ctx.beginPath();for(let i=0;i<6;i++){ctx.moveTo(o.x+i*10,o.y);ctx.lineTo(o.x+i*10+5,o.y+11);ctx.lineTo(o.x+i*10+10,o.y)}ctx.fill()}
+  for(const [fc,fr] of FF){const x=fc*T+12,y=(fr+1)*T;ctx.fillStyle=TH.ink;ctx.fillRect(x,y-34,3,34);ctx.fillStyle='#ffcc29';ctx.beginPath();ctx.moveTo(x+3,y-34);ctx.lineTo(x+20,y-28);ctx.lineTo(x+3,y-22);ctx.fill();
+    if(rv){ctx.strokeStyle='#e42b2b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-6,y-36);ctx.lineTo(x+20,y-4);ctx.moveTo(x+20,y-36);ctx.lineTo(x-6,y-4);ctx.stroke()}}
+  if(rv){ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffcc29';for(const [c,r] of REV)ctx.fillText('⇄',c*T+15,r*T+22);for(const [c,r] of DK)ctx.fillText('💡',c*T+15,r*T+22)}
   for(const [fc,fr] of (L.flags||[])){const on=S.cp&&S.cp.lvl===S.lvl&&S.cp.r<=fr,x=fc*T+12,y=(fr+1)*T;
     ctx.fillStyle=TH.ink;ctx.fillRect(x,y-34,3,34);ctx.fillStyle=on?'#25d366':'#ffcc29';ctx.beginPath();ctx.moveTo(x+3,y-34);ctx.lineTo(x+20,y-28);ctx.lineTo(x+3,y-22);ctx.fill()}
   for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){const t=g[r][c];
@@ -557,6 +625,9 @@ function draw(){
     else if(t==='v')icicle(c,r,rv?'#ffcc29':TH.spike);
     else if(t==='x'&&(shown.has(c+','+r)||rv)){tile(c,r,rv&&!shown.has(c+','+r))}
     else if(t==='^')spikes(c,r);
+    else if(t==='k'){spikes(c,r);if(rv){ctx.strokeStyle='#ffcc29';ctx.setLineDash([5,4]);ctx.lineWidth=3;ctx.strokeRect(c*T+2,r*T+10,T-4,T-12);ctx.setLineDash([])}}
+    else if(t==='n'){if(!solid(c,r-1)){ctx.fillStyle=TH.tile;ctx.fillRect(c*T,r*T,T,5)}icicle(c,r)}
+    else if(t==='j'){tile(c,r,rv);if(rv||sprung.has(c+','+r)){const x=c*T,y=r*T;ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+4,y);for(let i=1;i<=4;i++)ctx.lineTo(x+(i%2?T-4:4),y-i*3);ctx.stroke()}}
     else if(t==='h'){if(popped.has(c+','+r))spikes(c,r);else if(rv){ctx.globalAlpha=.6;spikes(c,r,'#ffcc29');ctx.globalAlpha=1}}
   }
   for(const m of MV)if(!m.gone)rockAt(m.x,m.y,m.w,m.look);
@@ -565,9 +636,14 @@ function draw(){
   for(const [fc,fr] of (L.fake||[])){drawDoor(fc,fr);if(rv){ctx.strokeStyle='#ffcc29';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(fc*T,fr*T-14);ctx.lineTo(fc*T+30,fr*T+24);ctx.moveTo(fc*T+30,fr*T-14);ctx.lineTo(fc*T,fr*T+24);ctx.stroke()}}
   drawDoor(door.c,door.r);
   if(state==='play'||state==='done')drawPlayer();
+  if(p.rev>0&&state==='play'){ctx.fillStyle='#9b6bff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('⇄',p.x+p.w/2,p.y-14-(SKIN.hat?14:0))}
   else if(state==='dead'&&timer>8){const cx=p.x+p.w/2,cy=p.y+p.h/2;ctx.save();ctx.translate(cx,cy);ctx.rotate(p.rot);ctx.translate(-cx,-cy);drawPlayer();ctx.restore()}
   for(const q of parts){ctx.fillStyle=q.c||'#25d366';ctx.fillRect(q.x,q.y,5,5)}
   ctx.restore();
+  // النور قطع: مافيش غير دايرة صغيرة حوالين بندق
+  if(dark&&(state==='play'||state==='dead')){const sx=p.x+p.w/2-Math.round(camX),sy=p.y+p.h/2-Math.round(camY),gr=ctx.createRadialGradient(sx,sy,35,sx,sy,115);
+    gr.addColorStop(0,'rgba(4,4,12,0)');gr.addColorStop(1,'rgba(4,4,12,.96)');ctx.fillStyle=gr;ctx.fillRect(0,0,960,420)}
+  if(state==='play'&&(darkT>0||p.rev>100)){ctx.textAlign='center';ctx.direction=isAr()?'rtl':'ltr';ctx.font='30px Lalezar, Cairo';ctx.fillStyle='#ffcc29';ctx.fillText(tx(darkT>0?'darkMsg':'revMsg'),480,70)}
   if(redFlash>0){ctx.fillStyle='rgba(228,43,43,'+(redFlash/10*.35)+')';ctx.fillRect(0,0,960,420)}
   // شريط المسافة: فاضل قد إيه على الباب
   if(W>32){let f=Math.min(1,Math.max(0,(p.x+p.w/2)/(door.c*T+15)));
@@ -639,7 +715,7 @@ function applyLang(){
   const b=$('bLang');b.textContent=isAr()?'English':'عربي';b.lang=isAr()?'en':'ar';
   setMute(muted);setMusic(musicOn);renderSkins();$('hint').dataset.open='';ui()}
 // لوحة شكل بندق
-const HAT_ICON={'':'—',cap:'🧢',party:'🥳',cowboy:'🤠',wizard:'🧙',crown:'👑'};
+const HAT_ICON={'':'—',cap:'🧢',party:'🥳',cowboy:'🤠',wizard:'🧙',crown:'👑',tarboosh:'🎩',halo:'😇'};
 function renderSkins(){
   const box=$('skins'),I=tx('items'),btn=(kind,id,i)=>{
     const locked=i>=0&&i>=SKIN.unl,on=kind==='color'?SKIN.color===id:SKIN.hat===id,name=id?I[id]:tx('skNone');
