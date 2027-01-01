@@ -94,4 +94,29 @@ On phones there are on-screen buttons.
 
 ## Run it locally
 
-The game is a single file: open `index.html` in any browser, nothing to install.
+Open `index.html` in any browser, nothing to install.
+
+To try it from a phone on the same Wi-Fi:
+
+```bash
+./tools/serve.sh
+```
+
+then open the address it prints on your phone.
+
+## Files
+
+| File | What's in it |
+|---|---|
+| `index.html` | The page |
+| `style.css` | Styles and colors |
+| `game.js` | All the game code: levels, physics, drawing, sound, music and languages |
+| `tools/check_translations.py` | Checks every text has Arabic and English |
+| `tools/make_strip.py` | Joins screenshots side by side for the README |
+| `tools/serve.sh` | Serves the game on a small local server |
+
+Before adding new text to the game, run:
+
+```bash
+python3 tools/check_translations.py
+```
